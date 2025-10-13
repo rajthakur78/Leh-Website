@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .dashboard-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            padding: 25px;
+            max-width: 1200px;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid #4f46e5;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-top: 3px solid transparent;
+        }
+
+        .quiz-card {
+            border-top-color: #10b981;
+        }
+
+        .certificate-card {
+            border-top-color: #f59e0b;
+        }
+
+        .links-card {
+            border-top-color: #06b6d4;
+        }
+
+        .btn-modern {
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+        }
+
+        .btn-success {
+            background: #10b981;
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+        }
+
+        .btn-modern:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-info {
+            background: #cffafe;
+            color: #155e75;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .quiz-completed .stat-value {
+            color: #10b981;
+        }
+
+        .quiz-pending .stat-value {
+            color: #f59e0b;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .form-control {
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            padding: 10px 12px;
+        }
+
+        .form-control:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+        }
+
+        .social-btn {
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .linkedin-btn {
+            background: #0077b5;
+        }
+
+        .github-btn {
+            background: #333;
+        }
+
+        .social-btn:hover {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+        }
+
+        .alert-modern {
+            border-radius: 8px;
+            border: none;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+
+        .nav-custom {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light nav-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="fas fa-graduation-cap me-2"></i>Student Portal
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a th:href="@{/}" class="btn btn-danger btn-modern">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="dashboard-container">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h5 class="fw-bold mb-1">Welcome, <span th:text="${student.username}">Student</span>!</h5>
+                        <p class="mb-0 small opacity-90">Continue your learning journey</p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <span class="status-badge badge-info">
+                            <span th:text="${student.course}">Course</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-item" th:classappend="${student.quizCompleted} ? 'quiz-completed' : 'quiz-pending'">
+                    <div class="stat-value">
+                        <span th:if="${student.quizCompleted}">✅</span>
+                        <span th:unless="${student.quizCompleted}">⏳</span>
+                    </div>
+                    <div class="stat-label">Quiz Status</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">
+                        <span th:if="${student.certificateAllowed}">✅</span>
+                        <span th:unless="${student.certificateAllowed}">⏳</span>
+                    </div>
+                    <div class="stat-label">Certificate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value small" th:text="${student.referenceId}">ID</div>
+                    <div class="stat-label">Student ID</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-lg-6">
+                    <!-- Personal Information -->
+                    <div class="profile-card">
+                        <h6 class="fw-bold mb-3 text-dark">
+                            <i class="fas fa-user me-2 text-primary"></i>
+                            Student Information
+                        </h6>
+                        <div class="row small">
+                            <div class="col-6 mb-2">
+                                <span class="text-muted">ID:</span>
+                                <div class="fw-semibold" th:text="${student.referenceId}"></div>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <span class="text-muted">Course:</span>
+                                <div class="fw-semibold" th:text="${student.course}"></div>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <span class="text-muted">Duration:</span>
+                                <div class="fw-semibold" th:text="${student.duration}"></div>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <span class="text-muted">Batch:</span>
+                                <div class="fw-semibold" th:text="${student.batchTime}"></div>
+                            </div>
+                            <div class="col-12">
+                                <span class="text-muted">DOB:</span>
+                                <div class="fw-semibold" th:text="${student.dob}"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="feature-card links-card">
+                        <h6 class="fw-bold mb-3 text-dark">
+                            <i class="fas fa-share-alt me-2 text-info"></i>
+                            Social Profiles
+                        </h6>
+                        
+                        <form th:action="@{/update-links}" method="post" class="mb-3">
+                            <input type="hidden" name="referenceId" th:value="${student.referenceId}">
+                            
+                            <div class="mb-2">
+                                <label class="form-label small text-muted mb-1">LinkedIn</label>
+                                <input type="url" name="linkedInLink" class="form-control form-control-sm" 
+                                       th:value="${student.linkedInLink}"
+                                       placeholder="LinkedIn URL">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label small text-muted mb-1">GitHub</label>
+                                <input type="url" name="githubLink" class="form-control form-control-sm" 
+                                       th:value="${student.githubLink}"
+                                       placeholder="GitHub URL">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-modern btn-sm w-100">
+                                <i class="fas fa-save me-1"></i>Update
+                            </button>
+                        </form>
+
+                        <div th:if="${student.linkedInLink != null or student.githubLink != null}">
+                            <h6 class="small fw-semibold mb-2">Your Links:</h6>
+                            <div class="d-flex gap-2">
+                                <a th:if="${student.linkedInLink != null}" th:href="${student.linkedInLink}" 
+                                   target="_blank" class="social-btn linkedin-btn">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a th:if="${student.githubLink != null}" th:href="${student.githubLink}" 
+                                   target="_blank" class="social-btn github-btn">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-lg-6">
+                    <!-- Quiz Section -->
+                    <div class="feature-card quiz-card">
+                        <h6 class="fw-bold mb-3 text-dark">
+                            <i class="fas fa-brain me-2 text-success"></i>
+                            Quiz Section
+                        </h6>
+
+                        <div th:if="${isQuizEnabled}">
+                            <div th:if="${student.quizCompleted}">
+                                <div class="alert-modern alert-success">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        <div>
+                                            <small class="fw-semibold">Completed</small>
+                                            <p class="mb-0 small">You've finished the quiz</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div th:unless="${student.quizCompleted}">
+                                <div class="alert-modern alert-info">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-play-circle text-info me-2"></i>
+                                        <div>
+                                            <small class="fw-semibold">Ready to start?</small>
+                                            <p class="mb-2 small">Take the quiz now</p>
+                                            <a th:href="@{/quiz}" class="btn btn-success btn-modern btn-sm">
+                                                Start Quiz
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div th:unless="${isQuizEnabled}">
+                            <div class="alert-modern alert-warning">
+                                <i class="fas fa-pause-circle text-warning me-2"></i>
+                                <small th:text="${quizMessage}">Quiz unavailable</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificate Section -->
+                    <div class="feature-card certificate-card">
+                        <h6 class="fw-bold mb-3 text-dark">
+                            <i class="fas fa-award me-2 text-warning"></i>
+                            Certificate
+                        </h6>
+
+                        <div th:if="${student.certificateAllowed}">
+                            <div class="alert-modern alert-success">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-certificate text-warning me-2"></i>
+                                    <div>
+                                        <small class="fw-semibold">Available</small>
+                                        <p class="mb-2 small">Download your certificate</p>
+                                        <a th:href="@{'/certificate/' + ${student.referenceId}}" 
+                                           class="btn btn-warning btn-modern btn-sm"
+                                           target="_blank">
+                                            Download
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div th:unless="${student.certificateAllowed}">
+                            <div class="alert-modern alert-secondary">
+                                <i class="fas fa-clock text-muted me-2"></i>
+                                <small>Certificate pending</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

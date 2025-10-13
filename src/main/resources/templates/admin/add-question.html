@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Question - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .navbar {
+            background-color: #2c3e50;
+            padding: 16px 40px;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .action-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Simple Navbar -->
+    <div class="navbar">
+        <span>Add New Question</span>
+        <div>
+            <a th:href="@{/admin-quiz}" class="action-btn" style="background-color: #e74c3c;">
+                ← Back to Quiz Management
+            </a>
+            <a th:href="@{/admin-certificates}" class="action-btn" style="background-color: #2ecc71;">
+                📋 Certificates
+            </a>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4>Add New Quiz Question</h4>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/admin/add-question}" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Question Text</label>
+                                <textarea name="questionText" class="form-control" rows="3" 
+                                          placeholder="Enter the question..." required></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Options</label>
+                                <input type="text" name="option1" class="form-control mb-2" 
+                                       placeholder="Option 1" required>
+                                <input type="text" name="option2" class="form-control mb-2" 
+                                       placeholder="Option 2" required>
+                                <input type="text" name="option3" class="form-control mb-2" 
+                                       placeholder="Option 3" required>
+                                <input type="text" name="option4" class="form-control mb-2" 
+                                       placeholder="Option 4" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Correct Option Index (0-3)</label>
+                                <input type="number" name="correctOptionIndex" class="form-control" 
+                                       min="0" max="3" value="0" required>
+                                <small class="form-text text-muted">
+                                    0 = First option, 1 = Second option, etc.
+                                </small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Course Code</label>
+                                <input type="text" name="course" class="form-control" 
+                                       placeholder="e.g., PYDS, JAVA, WEB" required>
+                                <small class="form-text text-muted">
+                                    This will determine which students see this question
+                                </small>
+                            </div>
+                            
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success">Add Question</button>
+                                <a th:href="@{/admin-quiz}" class="btn btn-secondary">Back to Quiz Management</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

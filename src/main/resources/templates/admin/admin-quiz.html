@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Management - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .navbar {
+            background-color: #2c3e50;
+            padding: 16px 40px;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .quiz-management-btn {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+        .status-enabled { color: green; font-weight: bold; }
+        .status-disabled { color: red; font-weight: bold; }
+        .quiz-card { border-left: 4px solid #007bff; }
+        .student-card { border-left: 4px solid #28a745; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div>
+            <span>Admin Quiz Management</span>
+            <a th:href="@{/admin-certificates}" class="quiz-management-btn" style="background-color: #3498db;">
+                📋 Certificate Management
+            </a>
+        </div>
+        <div>
+            <a th:href="@{/add-member}" class="quiz-management-btn" style="background-color: #2ecc71;">
+                ➕ Add Student
+            </a>
+            <a th:href="@{/}" class="quiz-management-btn" style="background-color: #95a5a6;">
+                🏠 Home
+            </a>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <h2>Quiz Management Panel</h2>
+
+        <!-- Global Quiz Settings -->
+        <div class="card quiz-card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4>Global Quiz Settings</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Current Status:</h5>
+                        <p th:if="${appConfig.quizEnabled}" class="status-enabled">✅ QUIZ ENABLED</p>
+                        <p th:unless="${appConfig.quizEnabled}" class="status-disabled">⛔ QUIZ DISABLED</p>
+                        <p><strong>Message when disabled:</strong></p>
+                        <p th:text="${appConfig.quizMessage}"></p>
+                    </div>
+                    <div class="col-md-6">
+                        <form th:action="@{/admin/toggle-quiz}" method="post" class="mb-3">
+                            <label class="form-label"><strong>Quiz Status Control</strong></label>
+                            <div>
+                                <button type="submit" name="quizEnabled" value="true" class="btn btn-success me-2" th:disabled="${appConfig.quizEnabled}">
+                                    🟢 Enable Quiz for All Students
+                                </button>
+                                <button type="submit" name="quizEnabled" value="false" class="btn btn-danger" th:disabled="${!appConfig.quizEnabled}">
+                                    🔴 Disable Quiz for All Students
+                                </button>
+                            </div>
+                            <div class="mb-3 mt-3">
+                                <label class="form-label">Custom Message (when disabled)</label>
+                                <input type="text" name="quizMessage" class="form-control" th:value="${appConfig.quizMessage}" placeholder="Enter message to show when quiz is disabled">
+                            </div>
+                        </form>
+
+                        <!-- Reset All Quizzes -->
+                        <form th:action="@{/admin/reset-all-quizzes}" method="post" onsubmit="return confirm('Are you sure you want to reset ALL quiz attempts? This cannot be undone.')">
+                            <button type="submit" class="btn btn-warning">🔄 Reset All Quiz Attempts</button>
+                            <small class="form-text text-muted d-block">This will allow all students to retake the quiz.</small>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Quiz Status Table -->
+        <div class="card student-card">
+            <div class="card-header bg-success text-white">
+                <h4>Student Quiz Status</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Reference ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Quiz Status</th>
+                                <th>Score</th>
+                                <th>Actions</th>
+                                <th>History</th> <!-- ✅ New Column -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="student : ${students}">
+                                <td th:text="${student.referenceId}"></td>
+                                <td th:text="${student.username}"></td>
+                                <td th:text="${student.course}"></td>
+                                <td>
+                                    <span th:if="${student.quizCompleted}" class="badge bg-success">Completed</span>
+                                    <span th:unless="${student.quizCompleted}" class="badge bg-warning">Pending</span>
+                                </td>
+                                <td>
+                                    <span th:if="${student.quizScore != null}" th:text="${student.quizScore}" class="fw-bold"></span>
+                                    <span th:unless="${student.quizScore != null}" class="text-muted">N/A</span>
+                                </td>
+                                <td>
+                                    <form th:action="@{/admin/reset-student-quiz}" method="post" th:if="${student.quizCompleted}" onsubmit="return confirm('Reset quiz for ' + [[${student.referenceId}]] + '?')">
+                                        <input type="hidden" name="referenceId" th:value="${student.referenceId}">
+                                        <button type="submit" class="btn btn-sm btn-outline-warning">🔄 Reset</button>
+                                    </form>
+                                    <span th:unless="${student.quizCompleted}" class="text-muted">No action</span>
+                                </td>
+                                <td>
+                                    <form th:action="@{/admin/view-history}" method="get" th:if="${student.quizCompleted}">
+                                        <input type="hidden" name="referenceId" th:value="${student.referenceId}">
+                                        <button type="submit" class="btn btn-sm btn-outline-info">📊 View</button>
+                                    </form>
+                                    <span th:unless="${student.quizCompleted}" class="text-muted">N/A</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Question Section -->
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4>Manage Questions</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Current Questions: <span th:text="${questions.size()}"></span></h5>
+                        <a th:href="@{/admin/add-question}" class="btn btn-primary">➕ Add New Question</a>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="list-group">
+                            <div th:each="question : ${questions}" class="list-group-item">
+                                <h6 th:text="${question.questionText}"></h6>
+                                <small class="text-muted">Course: <span th:text="${question.course}"></span></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Questions</title>
+</head>
+<body>
+    <h1>All Questions</h1>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Course</th>
+            <th>Question</th>
+            <th>Correct Index</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="q : ${questions}">
+            <td th:text="${q.id}"></td>
+            <td th:text="${q.courseCode}"></td>
+            <td th:text="${q.questionText}"></td>
+            <td th:text="${q.correctOptionIndex}"></td>
+            <td>
+                <a th:href="@{'/admin/edit/' + ${q.id}}">Edit</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

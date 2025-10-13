@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Student</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f2f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 26px;
+            color: #1e2a38;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            padding: 14px;
+            border: 1px solid #d0d7de;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: #f9fafb;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background-color: #ffffff;
+        }
+
+        button {
+            padding: 14px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2563eb;
+        }
+
+        .link-button {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .link-button a {
+            text-decoration: none;
+            color: #1e2a38;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .link-button a:hover {
+            color: #3b82f6;
+        }
+
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>➕ Add New Student</h2>
+		<form th:action="@{/add-member}" method="post">
+
+            <div>
+                <label>Reference ID</label>
+                <input type="text" name="referenceId" required>
+            </div>
+
+            <div>
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div>
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <div>
+                <label>Course</label>
+                <input type="text" name="course">
+            </div>
+
+            <div>
+                <label>Date of Birth</label>
+                <input type="text" name="dob">
+            </div>
+
+            <div>
+                <label>Duration</label>
+                <input type="text" name="duration">
+            </div>
+
+            <div>
+                <label>Batch Time</label>
+                <input type="text" name="batchTime">
+            </div>
+
+            <button type="submit">Add Student</button>
+
+            <div class="link-button">
+                <a href="/admin-certificates">📜 View Certificate Status</a>
+            </div>
+			
+			<div th:if="${successMessage}" class="alert alert-success" style="margin-bottom: 20px;">
+			    <span th:text="${successMessage}"></span>
+			</div>
+
+        </form>
+    </div>
+</body>
+</html>

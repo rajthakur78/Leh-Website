@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quiz Result</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(to right, var(--primary), #3a0ca3);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .result-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .summary-card {
+            flex: 1;
+            min-width: 200px;
+            background: var(--light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .summary-card h3 {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .summary-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .correct .value {
+            color: var(--success);
+        }
+        
+        .wrong .value {
+            color: var(--danger);
+        }
+        
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: conic-gradient(var(--success) 0% 75%, var(--light) 75% 100%);
+            position: relative;
+        }
+        
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .score-circle span {
+            z-index: 1;
+        }
+        
+        .redirect-notice {
+            background: #e7f5ff;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin: 25px 0;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .redirect-notice i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .countdown {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 600px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .result-summary {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h1>Quiz Submitted Successfully!</h1>
+            <p>Thank you for completing the quiz. Here are your results.</p>
+        </div>
+        
+        <div class="content">
+            <div class="result-summary">
+                <div class="summary-card">
+                    <h3>Reference ID</h3>
+                    <div class="value" th:text="${referenceId}">REF-12345</div>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>Total Questions</h3>
+                    <div class="value" th:text="${total}">15</div>
+                </div>
+                
+              <!--  <div class="summary-card correct">
+                    <h3>Correct Answers</h3>
+                    <div class="value">12</div>
+                </div>
+                
+                <div class="summary-card wrong">
+                    <h3>Wrong Answers</h3>
+                    <div class="value">3</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <div class="score-circle">
+                    <span>80%</span>
+                </div>
+                <h2>Your Score: 12/15</h2>
+                <p style="color: var(--gray); margin-top: 10px;">Well done! You passed the quiz.</p>
+            </div>-->
+            
+            <div class="redirect-notice">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <p>You will be automatically redirected to the dashboard in <span class="countdown">5</span> seconds.</p>
+                    <p><small>For security reasons, you cannot go back to the quiz page.</small></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2019 Quiz Application. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        // 🔒 Block browser back button
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            history.go(1);
+        };
+
+        // ⏳ Auto redirect after 5 seconds with countdown
+        let countdown = 5;
+        const countdownElement = document.querySelector('.countdown');
+        
+        const countdownInterval = setInterval(function() {
+            countdown--;
+            countdownElement.textContent = countdown;
+            
+            if (countdown <= 0) {
+                clearInterval(countdownInterval);
+                window.location.replace("/dashboard");
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
