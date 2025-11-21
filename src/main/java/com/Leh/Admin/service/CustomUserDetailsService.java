@@ -1,4 +1,4 @@
-//package com.Leh.Admin;
+//package com.Leh.Admin.service;
 //
 //import org.springframework.security.core.userdetails.User;
 //import org.springframework.security.core.userdetails.UserDetails;
@@ -6,6 +6,9 @@
 //import org.springframework.security.core.userdetails.UsernameNotFoundException;
 //import org.springframework.security.crypto.password.PasswordEncoder;
 //import org.springframework.stereotype.Service;
+//
+//import com.Leh.Admin.model.Student;
+//import com.Leh.Admin.repository.StudentRepository;
 //
 //import java.util.Optional;
 //
@@ -26,7 +29,7 @@
 //        if ("Leh".equals(referenceId)) {
 //            return User.builder()
 //                    .username("Leh")
-//                    .password(passwordEncoder.encode("Leh123")) // Encoded password
+//                    .password(passwordEncoder.encode("$2a$10$7sU9xgKj1ZpQeYzFvT1iUuEJZxK9nUOQwX9dJZzFvT1iUuEJZxK9nU")) // Encoded password
 //                    .roles("ADMIN")
 //                    .build();
 //        }
@@ -46,5 +49,5 @@
 //                .build();
 //    }
 //}
-
-
+//
+//

@@ -2,275 +2,579 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Courses Offered - Learning Education Hub</title>
-    
-    <!-- Tailwind CSS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Education Hub - Courses</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
     <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --secondary: #f59e0b;
+            --accent: #10b981;
+            --dark: #1e1b4b;
+            --light: #f8fafc;
+        }
+        
         body {
             font-family: 'Poppins', sans-serif;
-            color: #1a237e;
+            color: var(--dark);
             overflow-x: hidden;
+            background-color: var(--light);
         }
 
         .gradient-text {
-            background: linear-gradient(90deg, #1e88e5, #42a5f5);
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Animation classes for fade-in effect on scroll */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        .accent-gradient {
+            background: linear-gradient(90deg, var(--secondary), #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .fade-in.is-visible {
+        .nav-link-effect:hover {
+            transform: translateY(-2px);
+            color: var(--primary-light);
+        }
+
+        /* Animation classes */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-section.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* Enforce Uniform Card Height and Image Container Size */
-        .course-card {
-            min-height: 420px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
+        /* Staggered animation for hero text */
+        .hero-title, .hero-subtitle, .hero-button {
+            opacity: 0;
+            transform: translateY(20px);
         }
 
-        .card-img-container {
-            width: 220px; 
-            height: 220px; 
-            margin-bottom: 1.5rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border: 8px solid #3b82f6; 
-            overflow: hidden; 
-            background-color: #f3f4f6; 
-            border-radius: 0.5rem; 
-        }
-        
-        .card-img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain; 
-            border-radius: 0.25rem;
+        .hero-title { transition: opacity 0.8s ease-out 0.2s, transform 0.8s ease-out 0.2s; }
+        .hero-subtitle { transition: opacity 0.8s ease-out 0.4s, transform 0.8s ease-out 0.4s; }
+        .hero-button { transition: opacity 0.8s ease-out 0.6s, transform 0.8s ease-out 0.6s; }
+
+        .hero-title.is-visible, .hero-subtitle.is-visible, .hero-button.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        /* Ensure the main h3 titles are consistent in size */
-        .course-title {
-            font-size: 1.875rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #1a237e;
-        }
-        
-        /* Adjust for long titles like Communication */
-        .course-title.text-xl {
-             font-size: 1.25rem;
+        /* Slide-in animations */
+        .slide-in-left,
+        .slide-in-right {
+            opacity: 0;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
         }
 
-        /* Navigation link hover effects */
-        .nav-link-effect:hover {
-            transform: translateY(-2px);
-            color: #1e88e5;
+        .slide-in-left {
+            transform: translateX(-50px);
         }
 
-        /* Header hide/show effect */
+        .slide-in-right {
+            transform: translateX(50px);
+        }
+
+        .fade-in-section.is-visible .slide-in-left,
+        .fade-in-section.is-visible .slide-in-right {
+            opacity: 1;
+            transform: translateX(0);
+            transition-delay: 0.2s; 
+        }
+
+        /* New CSS for Hide-on-Scroll Effect */
         .header-hidden {
             transform: translateY(-100%);
             transition: transform 0.3s ease-in-out;
         }
 
+        /* Ensure the header uses a fast transition for the hide/show effect */
         header {
             transition: transform 0.3s ease-in-out, background 0.3s ease;
         }
+
+        /* ------------------------------------------------------------------ */
+        /* MOBILE MENU STYLES */
+        /* ------------------------------------------------------------------ */
+        .mobile-menu-overlay {
+            background-color: rgba(0, 0, 0, 0.75);
+        }
+        
+        .mobile-menu {
+            /* Using custom dark blue for opaque background */
+            background-color: var(--dark); /* #1e1b4b */
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .mobile-menu-header {
+            background-color: var(--dark);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .mobile-nav-links {
+            background-color: var(--dark);
+            flex-grow: 1; /* Allow navigation area to expand */
+        }
+        
+        .mobile-buttons {
+            background-color: var(--dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 1.5rem;
+            flex-shrink: 0; /* Prevent buttons area from shrinking */
+        }
+
+        .mobile-nav-item {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+        }
+
+        .mobile-nav-item:hover {
+            background-color: var(--primary); /* Highlight on hover */
+            transform: translateX(5px);
+        }
+        /* ------------------------------------------------------------------ */
+
+
+        /* Hackathon badge */
+        .hackathon-badge {
+            background: linear-gradient(90deg, var(--secondary), #f97316);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(90deg, var(--secondary), #f97316);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        /* Header styles */
+        .main-header {
+            background: rgba(30, 27, 75, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Footer styles */
+        .main-footer {
+            background: var(--dark);
+            color: white;
+        }
+
+        /* Course card styles */
+        .course-card {
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Mobile responsive updates */
+        @media (max-width: 1023px) {
+            .tracks-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                justify-items: center;
+                max-width: 90%;
+                margin: 0 auto;
+            }
+            
+            .track-card {
+                width: 100%;
+                max-width: 160px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .tracks-container {
+                display: flex;
+                flex-wrap: nowrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .track-card {
+                width: 144px;
+            }
+        }
+
+        /* Scrollbar hiding */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
+<body class="bg-white">
 
-<body class="bg-gray-100">
+<header id="main-header" class="main-header sticky top-0 z-50">
+    <nav class="container mx-auto flex items-center justify-between p-4 text-white">
+        
+        <a th:href="@{/}" class="flex items-center space-x-2">
+            <span class="text-2xl font-bold text-white">Learning Education Hub</span>
+        </a>
 
-    <header id="main-header" class="bg-blue-800 bg-opacity-30 backdrop-blur-md sticky top-0 z-50">
-        <nav class="container mx-auto flex flex-col sm:flex-row items-center justify-between p-4">
-            <a th:href="@{/}" class="flex items-center space-x-2 mb-4 sm:mb-0">
-                <span class="text-2xl font-bold text-white">Learning Education Hub</span>
+        <div class="hidden sm:flex items-center space-x-8 text-lg font-semibold">
+            <a th:href="@{/}" class="hover:text-indigo-300 transition-colors duration-300">Home</a>
+            <a th:href="@{/hackathon}" class="hover:text-indigo-300 transition-colors duration-300">Hackathon <span class="hackathon-badge">New</span></a>
+            <a th:href="@{/aboutus}" class="hover:text-indigo-300 transition-colors duration-300">About Us</a>
+            <a th:href="@{/course}" class="hover:text-indigo-300 transition-colors duration-300">Courses</a>
+            <a th:href="@{/services}" class="hover:text-indigo-300 transition-colors duration-300">Our Service</a>
+            <a th:href="@{/contactus}" class="hover:text-indigo-300 transition-colors duration-300">Contact Us</a>
+        </div>
+        
+        <div class="hidden sm:flex items-center space-x-4">
+            <a th:href="@{/student-login}" class="btn-primary">Student Login</a>
+            <!--<a href="#" class="btn-secondary">Join Us</a>-->
+        </div>
+
+        <div class="sm:hidden">
+            <button id="hamburger-btn" class="focus:outline-none" aria-label="Open menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay fixed inset-0 z-30 hidden"></div>
+
+    <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-3/4 max-w-sm h-full text-white p-6 space-y-6
+                 transform -translate-x-full transition-transform duration-300 ease-in-out z-40
+                 flex flex-col">
+        
+        <div class="mobile-menu-header flex items-center justify-between pb-4">
+            <span class="text-2xl font-bold">Menu</span>
+            <button id="close-menu-btn" class="focus:outline-none hover:bg-white hover:bg-opacity-10 rounded-full p-1 transition-colors" aria-label="Close menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="mobile-nav-links flex flex-col space-y-2 text-lg font-medium">
+            <a th:href="@{/}" class="mobile-nav-item hover:text-indigo-300">Home</a>
+            <a th:href="@{/hackathon}" class="mobile-nav-item hover:text-indigo-300 flex items-center justify-between">
+                <span>Hackathon</span>
+                <span class="hackathon-badge">New</span>
             </a>
-            <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-8 text-lg font-semibold text-white">
-                <a th:href="@{/}" class="nav-link-effect transition-all duration-300">Home</a>
-                <a th:href="@{/aboutus}" class="nav-link-effect transition-all duration-300">About Us</a>
-                <a th:href="@{/course}" class="nav-link-effect transition-all duration-300">Courses</a>
-                <a th:href="@{/services}" class="nav-link-effect transition-all duration-300">Our Service</a>
-                <a href="#contact" class="nav-link-effect transition-all duration-300">Contact Us</a>
-                <a th:href="@{/student-login}" class="nav-link-effect transition-all duration-300">Student Login</a>
-            </div>
-            <a th:href="@{/student-login}" class="mt-4 sm:mt-0 px-6 py-2 bg-blue-600 text-white font-bold rounded-full hover:scale-105 transition-transform duration-300">Join Us</a>
+            <a th:href="@{/aboutus}" class="mobile-nav-item hover:text-indigo-300">About Us</a>
+            <a th:href="@{/course}" class="mobile-nav-item hover:text-indigo-300">Courses</a>
+            <a th:href="@{/services}" class="mobile-nav-item hover:text-indigo-300">Our Service</a>
+            <a th:href="@{/contactus}" class="mobile-nav-item hover:text-indigo-300">Contact Us</a>
         </nav>
-    </header>
+
+        <div class="mobile-buttons flex flex-col space-y-3 mt-auto">
+            <a th:href="@{/login}" class="btn-primary text-center py-3">Student Login</a>
+            <a href="#" class="btn-secondary text-center py-3">Join Us</a>
+        </div>
+    </div>
+</header>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.remove('-translate-x-full');
+            mobileMenuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.add('-translate-x-full');
+            mobileMenuOverlay.classList.add('hidden');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        hamburgerBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        mobileMenuOverlay.addEventListener('click', closeMenu);
+    });
+</script>
 
     <main class="py-10">
-        <div class="text-center">
-            <h1 class="text-5xl font-extrabold mb-8 gradient-text">Courses Offered</h1>
-        </div>
-
-        <div class="container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-4">
-            
-            <!-- Python -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/python.png}" alt="Python" class="static-image">
-                </div>
-                <h3 class="course-title">Python</h3>
-            </div>
-
-            <!-- C -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/c.png}" alt="C" class="static-image">
-                </div>
-                <h3 class="course-title">C</h3>
-            </div>
-
-            <!-- C++ -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/c+.png}" alt="C++" class="static-image">
-                </div>
-                <h3 class="course-title">C++</h3>
-            </div>
-
-            <!-- Java -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/j1.png}" alt="Java" class="static-image">
-                </div>
-                <h3 class="course-title">Java</h3>
-            </div>
-            
-            <!-- ReactJS -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/r.png}" alt="ReactJS" class="static-image">
-                </div>
-                <h3 class="course-title">ReactJS</h3>
-            </div>
-
-            <!-- Data Analytics -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/da.png}" alt="Data Analytics" class="static-image">
-                </div>
-                <h3 class="course-title">Data Analytics</h3>
-            </div>
-
-            <!-- Django -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/dj1.webp}" alt="Django" class="static-image">
-                </div>
-                <h3 class="course-title">Django</h3>
-            </div>
-
-            <!-- PHP -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/p1.webp}" alt="PHP" class="static-image">
-                </div>
-                <h3 class="course-title">PHP</h3>
-            </div>
-            
-            <!-- Tally -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/t1.webp}" alt="Tally" class="static-image">
-                </div>
-                <h3 class="course-title">Tally</h3>
-            </div>
-
-            <!-- MS Office -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/ms.webp}" alt="MS Office" class="static-image">
-                </div>
-                <h3 class="course-title">MS Office</h3>
-            </div>
-
-            <!-- Web Design -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/wd.webp}" alt="Web Design" class="static-image">
-                </div>
-                <h3 class="course-title">Web Design</h3>
-            </div>
-
-            <!-- Library -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/li.png}" alt="Library" class="static-image">
-                </div>
-                <h3 class="course-title">Library</h3>
-            </div>
-            
-            <!-- AI/ML -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/aai.webp}" alt="AI/ML" class="static-image">
-                </div>
-                <h3 class="course-title">AI/ML</h3>
-            </div>
-
-            <!-- Power BI -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/bi.webp}" alt="Power BI" class="static-image">
-                </div>
-                <h3 class="course-title">Power BI</h3>
-            </div>
-
-            <!-- Communication -->
-            <div class="card bg-white p-6 rounded-xl text-center transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-700 fade-in course-card">
-                <div class="card-img-container rounded-lg">
-                    <img th:src="@{/images/comm.webp}" alt="Communication" class="static-image">
-                </div>
-                <h3 class="course-title text-xl">Communication</h3>
+        <div class="container mx-auto px-4 fade-in-section">
+            <div class="text-center py-10">
+                <h1 class="text-5xl sm:text-6xl font-extrabold mb-4 text-blue-900">Our Courses</h1>
+                <p class="text-lg sm:text-xl font-light text-gray-600 max-w-4xl mx-auto">
+                    Discover our comprehensive range of tech courses designed to launch your career in the digital world.
+                </p>
             </div>
         </div>
 
-        <!-- Back to Home Button -->
-        <div class="text-center mt-12">
-            <a th:href="@{/}" class="inline-block px-8 py-3 bg-blue-600 text-white font-bold rounded-full shadow-lg hover:bg-blue-700 transition-colors duration-300 transform hover:scale-105">
-                Back to Home
-            </a>
-        </div>
+        <section class="container mx-auto px-4 py-10 fade-in-section">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-10 text-center gradient-text">Featured Programs</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-48 bg-blue-600 flex items-center justify-center overflow-hidden">
+                        <img th:src="@{/images/webdev.webp}" alt="Full Stack Development" class="course-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Full Stack Web Development</h3>
+                        <p class="text-gray-600 mb-4">Master both front-end and back-end technologies to become a complete web developer.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-600 font-bold">6 Months</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Popular</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-48 bg-green-600 flex items-center justify-center overflow-hidden">
+                        <img th:src="@{/images/datascience.webp}" alt="Data Science" class="course-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Data Science & Analytics</h3>
+                        <p class="text-gray-600 mb-4">Learn to extract insights from data using Python, ML algorithms, and visualization tools.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-600 font-bold">5 Months</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">High Demand</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-48 bg-purple-600 flex items-center justify-center overflow-hidden">
+                        <img th:src="@{/images/aiml.webp}" alt="AI & ML" class="course-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Artificial Intelligence</h3>
+                        <p class="text-gray-600 mb-4">Dive into the world of AI, neural networks, and machine learning applications.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-600 font-bold">8 Months</span>
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Advanced</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-48 bg-red-600 flex items-center justify-center overflow-hidden">
+                        <img th:src="@{/images/cyber.webp}" alt="Cyber Security" class="course-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Cyber Security</h3>
+                        <p class="text-gray-600 mb-4">Learn to protect systems and networks from digital attacks and threats.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-600 font-bold">4 Months</span>
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Essential</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-48 bg-yellow-600 flex items-center justify-center overflow-hidden">
+                        <img th:src="@{/images/cloud.webp}" alt="Cloud Computing" class="course-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Cloud Computing</h3>
+                        <p class="text-gray-600 mb-4">Master AWS, Azure, and Google Cloud platforms for modern infrastructure solutions.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-600 font-bold">5 Months</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">Growing Field</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-48 bg-indigo-600 flex items-center justify-center overflow-hidden">
+                        <img th:src="@{/images/android.webp}" alt="Mobile Development" class="course-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Mobile App Development</h3>
+                        <p class="text-gray-600 mb-4">Build cross-platform mobile applications using React Native and Flutter.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-600 font-bold">4 Months</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm">Popular</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container mx-auto px-4 py-10 fade-in-section">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-10 text-center gradient-text">Learning Paths</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex items-start mb-4">
+                        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Beginner Friendly</h3>
+                            <p class="text-gray-600">No prior experience needed. Start from scratch and build a solid foundation in programming.</p>
+                        </div>
+                    </div>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2 mt-4">
+                        <li>Introduction to Programming</li>
+                        <li>Web Development Basics</li>
+                        <li>Database Fundamentals</li>
+                        <li>Version Control with Git</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex items-start mb-4">
+                        <div class="bg-green-100 p-3 rounded-lg mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Intermediate Level</h3>
+                            <p class="text-gray-600">For those with basic knowledge looking to specialize and advance their skills.</p>
+                        </div>
+                    </div>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2 mt-4">
+                        <li>Advanced Web Frameworks</li>
+                        <li>API Development</li>
+                        <li>Software Architecture</li>
+                        <li>DevOps Practices</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex items-start mb-4">
+                        <div class="bg-purple-100 p-3 rounded-lg mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Advanced Specialization</h3>
+                            <p class="text-gray-600">Deep dive into specialized areas for experienced developers.</p>
+                        </div>
+                    </div>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2 mt-4">
+                        <li>Machine Learning Engineering</li>
+                        <li>Cloud Architecture</li>
+                        <li>Cybersecurity Analysis</li>
+                        <li>Blockchain Development</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex items-start mb-4">
+                        <div class="bg-yellow-100 p-3 rounded-lg mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Career Support</h3>
+                            <p class="text-gray-600">We help you transition into your dream tech career.</p>
+                        </div>
+                    </div>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2 mt-4">
+                        <li>Resume & Portfolio Building</li>
+                        <li>Interview Preparation</li>
+                        <li>Industry Networking</li>
+                        <li>Internship Opportunities</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="container mx-auto px-4 py-10 text-center fade-in-section">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-10 gradient-text">Why Choose Our Courses?</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <div class="flex flex-col items-center p-6 rounded-xl bg-white shadow-md">
+                    <div class="text-blue-500 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Industry-Relevant Curriculum</h3>
+                    <p class="text-sm text-gray-500">Our courses are designed with input from industry experts to ensure you learn the most in-demand skills.</p>
+                </div>
+                <div class="flex flex-col items-center p-6 rounded-xl bg-white shadow-md">
+                    <div class="text-blue-500 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Hands-On Projects</h3>
+                    <p class="text-sm text-gray-500">Build real-world projects that you can showcase in your portfolio to potential employers.</p>
+                </div>
+                <div class="flex flex-col items-center p-6 rounded-xl bg-white shadow-md">
+                    <div class="text-blue-500 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Mentorship & Community</h3>
+                    <p class="text-sm text-gray-500">Get guidance from experienced instructors and connect with a community of like-minded learners.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Commented out section as per original template -->
+        <!-- <section class="container mx-auto px-4 py-10 fade-in-section">
+            <div class="bg-blue-50 rounded-2xl p-8 md:p-12 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 gradient-text">Ready to Start Your Tech Journey?</h2>
+                <p class="text-lg text-gray-600 mb-6 max-w-2xl mx-auto">Join thousands of students who have transformed their careers with our industry-leading courses.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#" class="px-8 py-3 bg-blue-600 text-white font-bold rounded-full hover:scale-105 transition-transform duration-300">Browse All Courses</a>
+                    <a th:href="@{/contactus}" class="px-8 py-3 bg-white text-blue-600 font-bold rounded-full border border-blue-600 hover:scale-105 transition-transform duration-300">Book a Consultation</a>
+                </div>
+            </div>
+        </section> -->
     </main>
 
-    <!-- Contact Section -->
-    <section id="contact" class="bg-blue-950 text-white py-20 mt-12">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl sm:text-4xl font-bold mb-10 text-center">Contact</h2>
-            <div class="flex flex-col lg:flex-row items-center lg:space-x-12">
-                <div class="w-full lg:w-1/2 mb-8 lg:mb-0">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3356.0789932196903!2d77.43299727483033!3d23.22907250859143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c437a23cca1b1%3A0x1ab63361ba57714c!2sLEARNING%20EDUCATION%20HUB%20-%20C%20%26%20C%2B%2B%20Language%20Institute%20%2CPython%20Java%20Institute%20In%20Bhopal%20%2CTally%2CMSOffice%20Coaching%20In%20Bhopal!5e1!3m2!1sen!2sin!4v1749475109065!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="rounded-xl shadow-lg"></iframe>
-                </div>
-                <div class="w-full lg:w-1/2 text-center lg:text-left">
-                    <p class="mb-4 text-xl"><span class="font-bold">📩:</span> learningeducationhub@gmail.com</p>
-                    <p class="mb-4 text-xl"><span class="font-bold">📞:</span> 7470610859</p>
-                    <p class="mb-4 text-xl"><span class="font-bold">📍 :</span> Kalpataru Tower, 131/16, Opp.Mahendra Coaching, Near Pragati Petrol Pump, Zone-II, Maharana Pratap Nagar, Bhopal, MP 462011</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer class="bg-blue-900 text-white py-8 text-center">
         <div class="container mx-auto px-4">
             <small class="text-gray-300">Copyright © 2024 All rights reserved with LEH | Made in INDIA</small>
@@ -279,7 +583,31 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            // Fade-in animation for course cards
+            // Mobile menu functionality
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+            function openMenu() {
+                mobileMenu.classList.remove('-translate-x-full');
+                mobileMenuOverlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; 
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.add('-translate-x-full');
+                mobileMenuOverlay.classList.add('hidden');
+                document.body.style.overflow = ''; 
+            }
+
+            if (hamburgerBtn && closeMenuBtn && mobileMenu) {
+                hamburgerBtn.addEventListener('click', openMenu);
+                closeMenuBtn.addEventListener('click', closeMenu);
+                mobileMenuOverlay.addEventListener('click', closeMenu);
+            }
+
+            // Enhanced scroll animations
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
@@ -290,12 +618,23 @@
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
+                        entry.target.classList.remove('is-hidden');
+                        
+                        // Animate course cards with staggered delay
+                        if (entry.target.querySelector('.course-card')) {
+                            const cards = entry.target.querySelectorAll('.course-card');
+                            cards.forEach(card => {
+                                card.classList.add('animated');
+                            });
+                        }
+                    } else {
+                        entry.target.classList.add('is-hidden');
+                        entry.target.classList.remove('is-visible');
                     }
                 });
             }, observerOptions);
 
-            const fadeElements = document.querySelectorAll('.fade-in');
+            const fadeElements = document.querySelectorAll('.fade-in-section');
             fadeElements.forEach(el => {
                 observer.observe(el);
             });

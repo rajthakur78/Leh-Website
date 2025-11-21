@@ -22,612 +22,614 @@ public class DataLoader implements CommandLineRunner {
         Map<String, List<Question>> courseQuestions = new HashMap<>();
 
         courseQuestions.put("ADJV", List.of(
-        	    new Question("What is a lambda expression in Java?",
-        	        List.of("Anonymous function", "Named function", "Static method", "Constructor"), 0, "ADJV"),
+        		
+        		new Question("Which class in Java represents immutable character sequences?",
+        			    List.of("String", "StringBuilder", "StringBuffer", "CharSequence"), 0, "ADJV"),
 
-        	    new Question("What is the purpose of Optional class?",
-        	        List.of("To handle null values", "For mathematical operations", "For string manipulation", "For file handling"), 0, "ADJV"),
+        			new Question("Which method is used to get the length of a String?",
+        			    List.of("size()", "length()", "count()", "getLength()"), 1, "ADJV"),
+        			
+        			new Question("Which method of Thread is used to check whether a thread is still running?",
+        			        List.of("isAlive()", "active()", "isRunning()", "isWorking()"), 0, "ADJV"),
 
-        	    new Question("What is stream pipeline in Java?",
-        	        List.of("Sequence of stream operations", "File stream", "Network stream", "Byte stream"), 1, "ADJV"),
+        			new Question("Which class is used to create a thread-safe dynamic array in Java?",
+        			        List.of("ArrayList", "Vector", "LinkedList", "CopyOnWriteArrayList"), 1, "ADJV"),
 
-        	    new Question("What is method reference in Java 8?",
-        	        List.of(":: operator", "-> operator", ". operator", "=> operator"), 1, "ADJV"),
 
-        	    new Question("What is the difference between map() and flatMap()?",
-        	        List.of("map transforms, flatMap transforms and flattens", "Both are same", "map flattens", "flatMap only transforms"), 2, "ADJV"),
+        			new Question("Which operator is used for String concatenation?",
+        			    List.of("+", "&&", "||", "*"), 0, "ADJV"),
 
-        	    new Question("What is CompletableFuture in Java?",
-        	        List.of("For asynchronous programming", "For synchronous programming", "For file operations", "For database operations"), 2, "ADJV"),
+        			new Question("Which method compares two strings lexicographically?",
+        			    List.of("equals()", "equalsIgnoreCase()", "compareTo()", "match()"), 2, "ADJV"),
 
-        	    new Question("What is the purpose of @FunctionalInterface?",
-        	        List.of("Indicates functional interface", "Makes interface abstract", "Creates lambda", "Prevents inheritance"), 3, "ADJV"),
+        			new Question("Which method checks if two strings have the same content?",
+        			    List.of("==", "equals()", "compare()", "same()"), 1, "ADJV"),
 
-        	    new Question("What is type inference in Java?",
-        	        List.of("Compiler infers type", "Manual type declaration", "Runtime type checking", "Dynamic typing"), 3, "ADJV"),
+        			new Question("Which method returns a substring from a String?",
+        			    List.of("cut()", "sub()", "substring()", "slice()"), 2, "ADJV"),
 
-        	    new Question("What is the diamond operator in generics?",
-        	        List.of("<> for type inference", "** for exponentiation", "-> for lambda", ":: for method reference"), 0, "ADJV"),
+        			new Question("Which method converts all characters of a string to uppercase?",
+        			    List.of("toUpper()", "upper()", "toUpperCase()", "makeUpper()"), 2, "ADJV"),
 
-        	    new Question("What is type erasure in generics?",
-        	        List.of("Type info removed at runtime", "Type info kept at runtime", "Compile-time checking", "Runtime checking"), 1, "ADJV"),
+        			new Question("Which method trims leading and trailing spaces?",
+        			    List.of("stripSpaces()", "trim()", "clean()", "removeSpace()"), 1, "ADJV"),
 
-        	    new Question("What is wildcard in generics?",
-        	        List.of("? for unknown type", "* for all types", "& for multiple types", "# for specific type"), 1, "ADJV"),
+        			new Question("Which method checks whether a string starts with a given prefix?",
+        			    List.of("beginsWith()", "starts()", "startsWith()", "prefix()"), 2, "ADJV"),
 
-        	    new Question("What is bounded wildcard?",
-        	        List.of("? extends/super Type", "? only", "? any", "? static"), 2, "ADJV"),
+        			new Question("Which method returns true if a string contains a sequence of characters?",
+        			    List.of("includes()", "has()", "contains()", "inside()"), 2, "ADJV"),
 
-        	    new Question("What is annotation in Java?",
-        	        List.of("Metadata about code", "Comment", "Documentation", "Variable declaration"), 2, "ADJV"),
+        			new Question("Which method is used to replace characters in a string?",
+        			    List.of("swap()", "replace()", "change()", "modify()"), 1, "ADJV"),
 
-        	    new Question("What is @Override annotation?",
-        	        List.of("Indicates method overriding", "Indicates overloading", "Creates new method", "Deletes method"), 3, "ADJV"),
+        			new Question("Which method splits a string into an array?",
+        			    List.of("cut()", "separate()", "split()", "slice()"), 2, "ADJV"),
 
-        	    new Question("What is @Deprecated annotation?",
-        	        List.of("Marks obsolete code", "Marks new code", "Marks private code", "Marks static code"), 3, "ADJV"),
+        			new Question("Which method returns the character at a specific index?",
+        			    List.of("charAt()", "getChar()", "index()", "get()"), 0, "ADJV"),
 
-        	    new Question("What is custom annotation?",
-        	        List.of("User-defined annotation", "Built-in annotation", "System annotation", "Compiler annotation"), 0, "ADJV"),
+        			new Question("Which class provides mutable string operations?",
+        			    List.of("String", "StringTokenizer", "StringBuilder", "Character"), 2, "ADJV"),
 
-        	    new Question("What is retention policy of annotation?",
-        	        List.of("How long annotation is retained", "Where annotation is used", "Who can use annotation", "When annotation is created"), 1, "ADJV"),
+        			new Question("Which String method compares ignoring case?",
+        			    List.of("equals()", "matchIgnoreCase()", "equalsIgnoreCase()", "compareIgnoreCase()"), 2, "ADJV"),
 
-        	    new Question("What is module system in Java?",
-        	        List.of("JPMS for modularity", "Package system", "Class system", "Interface system"), 1, "ADJV"),
+        			new Question("\"Java\".intern() returns?",
+        			    List.of("New String", "String literal reference", "Null", "A boolean"), 1, "ADJV"),
 
-        	    new Question("What is module-info.java?",
-        	        List.of("Module declaration file", "Package declaration", "Class declaration", "Interface declaration"), 2, "ADJV"),
+        			new Question("Which method concatenates two strings?",
+        			    List.of("add()", "concat()", "join()", "append()"), 1, "ADJV"),
 
-        	    new Question("What is requires in module?",
-        	        List.of("Declares dependency", "Exports package", "Opens package", "Provides service"), 2, "ADJV"),
+        			new Question("Which of these is NOT a String method?",
+        			    List.of("valueOf()", "charAt()", "append()", "substring()"), 2, "ADJV"),
 
-        	    new Question("What is exports in module?",
-        	        List.of("Makes package available", "Hides package", "Requires package", "Uses package"), 3, "ADJV"),
+        			new Question("What is the index of the first character in a string?",
+        			    List.of("1", "0", "-1", "Depends on JVM"), 1, "ADJV"),
 
-        	    new Question("What is the purpose of var keyword?",
-        	        List.of("Local variable type inference", "Global variable", "Constant variable", "Static variable"), 3, "ADJV"),
+        			new Question("What does equals() compare?",
+        			    List.of("Memory address", "Content", "Hashcode only", "Object type"), 1, "ADJV"),
 
-        	    new Question("What is pattern matching for instanceof?",
-        	        List.of("Simplifies type checking", "Complex type checking", "Runtime checking", "Compile-time checking"), 0, "ADJV"),
+        			new Question("What does '==' compare for Strings?",
+        			    List.of("Content", "Length", "Reference", "Unicode value"), 2, "ADJV"),
 
-        	    new Question("What is text blocks in Java?",
-        	        List.of("Multi-line strings", "Single-line strings", "Character arrays", "Byte arrays"), 0, "ADJV"),
+        			new Question("Which method converts a primitive to String?",
+        			    List.of("String.value()", "valueOf()", "convert()", "parseString()"), 1, "ADJV"),
 
-        	    new Question("What is record in Java?",
-        	        List.of("Immutable data carrier", "Mutable data class", "Abstract class", "Interface"), 1, "ADJV"),
+        			new Question("Which method returns string hash value?",
+        			    List.of("getHash()", "hash()", "hashCode()", "code()"), 2, "ADJV"),
 
-        	    new Question("What is sealed class in Java?",
-        	        List.of("Restricts inheritance", "Allows all inheritance", "Prevents all inheritance", "Dynamic inheritance"), 1, "ADJV"),
+        			new Question("Which class is thread-safe?",
+        			    List.of("StringBuilder", "StringBuffer", "String", "CharSequence"), 1, "ADJV"),
 
-        	    new Question("What is the purpose of permits keyword?",
-        	        List.of("Specifies allowed subclasses", "Prevents subclasses", "Allows all subclasses", "Creates subclasses"), 2, "ADJV"),
+        			new Question("What is the default value of a String reference?",
+        			    List.of("Empty string", "null", "undefined", "0"), 1, "ADJV"),
 
-        	    new Question("What is interface evolution?",
-        	        List.of("Adding methods to interface", "Removing methods", "Changing methods", "Deleting interface"), 2, "ADJV"),
+        			new Question("Which method checks if a string ends with a suffix?",
+        			    List.of("ends()", "finishWith()", "endsWith()", "tail()"), 2, "ADJV"),
 
-        	    new Question("What is default method in interface?",
-        	        List.of("Provides implementation", "Abstract method", "Static method", "Private method"), 3, "ADJV"),
+        			new Question("Which method converts all characters to lowercase?",
+        			    List.of("low()", "lower()", "toLowerCase()", "downCase()"), 2, "ADJV"),
 
-        	    new Question("What is static method in interface?",
-        	        List.of("Method with implementation", "Abstract method", "Default method", "Private method"), 3, "ADJV"),
+        			new Question("String is part of which package?",
+        			    List.of("java.util", "java.lang", "java.io", "java.string"), 1, "ADJV"),
 
-        	    new Question("What is private method in interface?",
-        	        List.of("Helper method in interface", "Public method", "Protected method", "Abstract method"), 0, "ADJV"),
+        			new Question("Which method compares two strings ignoring case and lexicographically?",
+        			    List.of("compareToIgnoreCase()", "equalsIgnoreCase()", "matchIgnoreCase()", "lexIgnore()"), 0, "ADJV"),
 
-        	    new Question("What is the purpose of Collectors class?",
-        	        List.of("Utility methods for streams", "Collection classes", "Array utilities", "String utilities"), 0, "ADJV"),
+        			new Question("Which method returns index of a character?",
+        			    List.of("find()", "search()", "indexOf()", "locate()"), 2, "ADJV"),
 
-        	    new Question("What is groupingBy collector?",
-        	        List.of("Groups elements by classifier", "Filters elements", "Maps elements", "Sorts elements"), 1, "ADJV"),
+        			new Question("Which method returns last index of a character?",
+        			    List.of("indexOf()", "findLast()", "lastIndex()", "lastIndexOf()"), 3, "ADJV"),
 
-        	    new Question("What is partitioningBy collector?",
-        	        List.of("Partitions by predicate", "Groups by key", "Sorts by comparator", "Filters by condition"), 1, "ADJV"),
+        			new Question("Which operator creates a new String object when applied on strings?",
+        			    List.of("+", "-", "=", "*"), 0, "ADJV"),
 
-        	    new Question("What is method reference types?",
-        	        List.of("Static, instance, constructor", "Only static", "Only instance", "Only constructor"), 2, "ADJV"),
+        			new Question("Which method checks if string is empty?",
+        			    List.of("isBlank()", "isNull()", "isEmpty()", "empty()"), 2, "ADJV"),
 
-        	    new Question("What is constructor reference?",
-        	        List.of("ClassName::new", "ClassName()", "new ClassName", "ClassName.create"), 2, "ADJV"),
+        			new Question("Which method removes leading and trailing whitespace in Java 11?",
+        			    List.of("clean()", "strip()", "trimAll()", "sliceSpace()"), 1, "ADJV"),
 
-        	    new Question("What is the purpose of Predicate interface?",
-        	        List.of("Represents boolean function", "Represents supplier", "Represents consumer", "Represents function"), 3, "ADJV"),
+        			new Question("String pool exists in?",
+        			    List.of("Heap", "Stack", "Method area", "Native memory"), 0, "ADJV"),
 
-        	    new Question("What is Function interface?",
-        	        List.of("Represents function T->R", "Represents supplier", "Represents consumer", "Represents predicate"), 3, "ADJV"),
+        			new Question("new String(\"abc\") creates?",
+        			    List.of("1 object", "2 objects", "0 objects", "3 objects"), 1, "ADJV"),
 
-        	    new Question("What is Consumer interface?",
-        	        List.of("Accepts input, returns void", "Returns output", "Tests condition", "Supplies value"), 0, "ADJV"),
+        			new Question("Which string method joins multiple strings?",
+        			    List.of("merge()", "join()", "pack()", "concatAll()"), 1, "ADJV"),
 
-        	    new Question("What is Supplier interface?",
-        	        List.of("Supplies values", "Consumes values", "Tests values", "Transforms values"), 0, "ADJV"),
+        			new Question("Which class can tokenize strings?",
+        			    List.of("StringParser", "StringTokenizer", "StringDecoder", "Splitter"), 1, "ADJV"),
 
-        	    new Question("What is UnaryOperator interface?",
-        	        List.of("Function where input=output", "Function input!=output", "Consumer", "Supplier"), 1, "ADJV"),
+        			new Question("Which method matches string using regex?",
+        			    List.of("regex()", "pattern()", "matches()", "like()"), 2, "ADJV"),
 
-        	    new Question("What is BinaryOperator interface?",
-        	        List.of("Function with two same inputs", "Function with different inputs", "Consumer with two inputs", "Supplier with output"), 1, "ADJV"),
+        			new Question("Which format is valid for a string literal?",
+        			    List.of("'Hello'", "\"Hello\"", "`Hello`", "$Hello$"), 1, "ADJV"),
 
-        	    new Question("What is parallel stream?",
-        	        List.of("Executes operations in parallel", "Executes sequentially", "Single-threaded", "Blocking operations"), 2, "ADJV"),
+        			new Question("Which escape sequence represents a newline?",
+        			    List.of("\\n", "\\t", "\\r", "\\s"), 0, "ADJV"),
 
-        	    new Question("What is the purpose of ForkJoinPool?",
-        	        List.of("For parallel processing", "For sequential processing", "For file I/O", "For networking"), 2, "ADJV"),
+        			new Question("Which escape sequence represents a tab?",
+        			    List.of("\\n", "\\t", "\\r", "\\b"), 1, "ADJV"),
 
-        	    new Question("What is work-stealing algorithm?",
-        	        List.of("Idle threads steal work", "All threads share work", "Single thread does all work", "No work sharing"), 3, "ADJV"),
+        			new Question("Which converts String to char array?",
+        			    List.of("toCharArray()", "charArray()", "splitChars()", "chars()"), 0, "ADJV"),
 
-        	    new Question("What is CompletableFuture.supplyAsync()?",
-        	        List.of("Runs task asynchronously", "Runs synchronously", "Blocks thread", "Cancels task"), 3, "ADJV"),
+        			new Question("Which method returns a formatted string?",
+        			    List.of("format()", "printf()", "design()", "build()"), 0, "ADJV"),
 
-        	    new Question("What is thenApply() in CompletableFuture?",
-        	        List.of("Transforms result", "Consumes result", "Supplies result", "Handles exception"), 0, "ADJV"),
+        			new Question("Which method creates string from bytes?",
+        			    List.of("fromBytes()", "byteString()", "String()", "makeBytes()"), 2, "ADJV"),
 
-        	    new Question("What is thenAccept() in CompletableFuture?",
-        	        List.of("Consumes result", "Transforms result", "Supplies result", "Composes futures"), 0, "ADJV"),
+        			new Question("Which method removes only leading spaces? (Java 11)",
+        			    List.of("strip()", "stripLeading()", "trimLeading()", "cutLeading()"), 1, "ADJV"),
 
-        	    new Question("What is exceptionally() in CompletableFuture?",
-        	        List.of("Handles exceptions", "Transforms result", "Consumes result", "Supplies result"), 1, "ADJV"),
+        			new Question("Which method repeats a string n times?",
+        			    List.of("multiply()", "repeat()", "duplicate()", "times()"), 1, "ADJV"),
 
-        	    new Question("What is CompletableFuture.allOf()?",
-        	        List.of("Waits for all futures", "Waits for any future", "Cancels all futures", "Completes any future"), 1, "ADJV"),
-        	    new Question("What is the Java Memory Model?",
-        	            List.of("Specification for thread interaction", "Garbage collection algorithm", "Heap memory structure", "Stack memory management"), 0, "ADJV"),
+        			new Question("Which method converts string to stream of chars?",
+        			    List.of("chars()", "toStream()", "charStream()", "getChars()"), 0, "ADJV"),
 
-        	        new Question("What is happens-before relationship?",
-        	            List.of("Memory visibility guarantee", "Thread execution order", "Method invocation order", "Class loading order"), 0, "ADJV"),
+        			new Question("Which method checks if string is blank?",
+        			    List.of("isEmpty()", "isBlank()", "isNull()", "isSpace()"), 1, "ADJV"),
+        			new Question("Which method compares two strings and returns 0 if they are equal?",
+        				    List.of("compare()", "compareTo()", "equals()", "match()"), 1, "ADJV"),
 
-        	        new Question("What is the purpose of synchronized keyword?",
-        	            List.of("Prevents race conditions", "Improves performance", "Reduces memory usage", "Speeds up execution"), 1, "ADJV"),
+        				new Question("Which method creates a new String by removing all whitespace?",
+        				    List.of("strip()", "removeSpaces()", "replaceAll(\" \", \"\")", "compress()"), 2, "ADJV"),
 
-        	        new Question("What is reentrant synchronization?",
-        	            List.of("Same thread can reacquire lock", "Different threads share lock", "Lock cannot be reacquired", "Automatic lock release"), 1, "ADJV"),
+        				new Question("Which method returns the Unicode value of a character at an index?",
+        				    List.of("charAt()", "codePointAt()", "unicode()", "getCode()"), 1, "ADJV"),
 
-        	        new Question("What is intrinsic lock in Java?",
-        	            List.of("Monitor lock on object", "External lock", "Database lock", "File lock"), 2, "ADJV"),
+        				new Question("Which method returns a byte array of a String?",
+        				    List.of("getBytes()", "toBytes()", "bytes()", "byteValue()"), 0, "ADJV"),
 
-        	        new Question("What is lock contention?",
-        	            List.of("Multiple threads competing for lock", "Single thread holding lock", "No threads using lock", "Lock is available"), 2, "ADJV"),
+        				new Question("Which String method tells whether it matches a regex completely?",
+        				    List.of("match()", "fit()", "matches()", "regex()"), 2, "ADJV"),
 
-        	        new Question("What is deadlock in Java?",
-        	            List.of("Circular wait for resources", "Single thread blocking", "All threads running", "No threads waiting"), 3, "ADJV"),
+        				new Question("Strings in Java are stored as a sequence of?",
+        				    List.of("int", "char", "byte", "float"), 1, "ADJV"),
 
-        	        new Question("What is livelock in Java?",
-        	            List.of("Threads keep retrying but make no progress", "Threads are blocked", "Threads are sleeping", "Threads are terminated"), 3, "ADJV"),
+        				new Question("Which method extracts a character sequence between indexes?",
+        				    List.of("region()", "subSequence()", "cut()", "fragment()"), 1, "ADJV"),
 
-        	        new Question("What is thread starvation?",
-        	            List.of("Thread never gets CPU time", "Thread gets too much CPU", "Thread is terminated", "Thread is sleeping"), 0, "ADJV"),
+        				new Question("Finding index of substring from a specific position uses?",
+        				    List.of("indexOf(sub, fromIndex)", "locate()", "findFrom()", "scan()"), 0, "ADJV"),
 
-        	        new Question("What is thread pool in Java?",
-        	            List.of("Reuses threads for multiple tasks", "Creates new thread for each task", "Single thread for all tasks", "No thread management"), 0, "ADJV"),
+        				new Question("String literal values are stored where?",
+        				    List.of("Stack", "Method area", "String pool", "Native heap"), 2, "ADJV"),
 
-        	        new Question("What is Executor framework?",
-        	            List.of("For thread management", "For file operations", "For database operations", "For network operations"), 1, "ADJV"),
+        				new Question("\"abc\" == new String(\"abc\") results in?",
+        				    List.of("true", "false", "depends", "error"), 1, "ADJV"),
 
-        	        new Question("What is Callable interface?",
-        	            List.of("Returns result and throws exceptions", "Returns void", "Only throws exceptions", "No return type"), 1, "ADJV"),
+        				new Question("Which method returns a copy of the string with replaced regex?",
+        				    List.of("replace()", "change()", "replaceAll()", "update()"), 2, "ADJV"),
 
-        	        new Question("What is Future in Java?",
-        	            List.of("Represents async computation result", "Represents current computation", "Represents past computation", "Represents synchronous computation"), 2, "ADJV"),
+        				new Question("Which method returns only the first regex replacement?",
+        				    List.of("replace()", "replaceFirst()", "replaceOne()", "replaceBegin()"), 1, "ADJV"),
 
-        	        new Question("What is ScheduledExecutorService?",
-        	            List.of("For scheduled task execution", "For immediate execution", "For one-time execution", "For manual execution"), 2, "ADJV"),
+        				new Question("How many objects created? String s = \"hi\" + \"bye\";",
+        				    List.of("1", "2", "0", "3"), 0, "ADJV"),
 
-        	        new Question("What is ThreadLocal in Java?",
-        	            List.of("Thread-specific variables", "Global variables", "Shared variables", "Static variables"), 3, "ADJV"),
+        				new Question("StringBuffer is?",
+        				    List.of("Immutable", "Mutable & thread-safe", "Mutable & not thread-safe", "Neither"), 1, "ADJV"),
 
-        	        new Question("What is atomic variable in Java?",
-        	            List.of("Thread-safe without locking", "Thread-safe with locking", "Not thread-safe", "Synchronized variable"), 3, "ADJV"),
+        				new Question("Which class implements CharSequence?",
+        				    List.of("String", "StringBuilder", "StringBuffer", "All of these"), 3, "ADJV"),
 
-        	        new Question("What is AtomicInteger?",
-        	            List.of("Thread-safe integer", "Regular integer", "Synchronized integer", "Volatile integer"), 0, "ADJV"),
+        				new Question("Which method returns a string representation of an int?",
+        				    List.of("String.int()", "parseInt()", "String.valueOf()", "toString()"), 2, "ADJV"),
 
-        	        new Question("What is compareAndSet in atomic classes?",
-        	            List.of("Atomic compare-and-swap", "Simple assignment", "Increment operation", "Decrement operation"), 0, "ADJV"),
+        				new Question("Which method checks if a string contains only whitespace?",
+        				    List.of("isWhitespace()", "isBlank()", "isEmpty()", "isSpace()"), 1, "ADJV"),
 
-        	        new Question("What is Lock interface in Java?",
-        	            List.of("More flexible than synchronized", "Less flexible than synchronized", "Same as synchronized", "Replaces volatile"), 1, "ADJV"),
+        				new Question("Which statement is true about StringBuilder?",
+        				    List.of("It is immutable", "It is synchronized", "It is faster than StringBuffer", "It is deprecated"), 2, "ADJV"),
 
-        	        new Question("What is ReentrantLock?",
-        	            List.of("Implementation of Lock interface", "Implementation of synchronized", "Volatile variable", "Atomic variable"), 1, "ADJV"),
+        				new Question("Which method finds index of last occurrence of substring?",
+        				    List.of("lastIndexOf()", "endIndex()", "locateLast()", "searchEnd()"), 0, "ADJV"),
 
-        	        new Question("What is ReadWriteLock?",
-        	            List.of("Allows multiple readers", "Allows multiple writers", "Single reader/writer", "No concurrent access"), 2, "ADJV"),
+        				new Question("Which String method returns a formatted value?",
+        				    List.of("template()", "format()", "build()", "structure()"), 1, "ADJV"),
 
-        	        new Question("What is Condition interface?",
-        	            List.of("Replacement for wait/notify", "Replacement for synchronized", "Replacement for volatile", "Replacement for atomic"), 2, "ADJV"),
+        				new Question("Which method returns array of characters?",
+        				    List.of("getChars()", "toCharArray()", "charArray()", "splitChars()"), 1, "ADJV"),
 
-        	        new Question("What is CountDownLatch?",
-        	            List.of("Waits for set of operations", "Counts up operations", "Synchronizes two threads", "Manages thread pool"), 3, "ADJV"),
+        				new Question("Which constructor converts char array to String?",
+        				    List.of("String(char[])", "String.array()", "Chars.toString()", "convert()"), 0, "ADJV"),
 
-        	        new Question("What is CyclicBarrier?",
-        	            List.of("Waits for threads at barrier", "Counts down operations", "Single thread synchronization", "Asynchronous operation"), 3, "ADJV"),
+        				new Question("Which method copies characters into an array?",
+        				    List.of("copyChars()", "extract()", "getChars()", "charCopy()"), 2, "ADJV"),
 
-        	        new Question("What is Semaphore in Java?",
-        	            List.of("Controls access to resources", "Increases performance", "Reduces memory usage", "Manages thread creation"), 0, "ADJV"),
+        				new Question("Which method appends a boolean to StringBuilder?",
+        				    List.of("add()", "append()", "push()", "put()"), 1, "ADJV"),
 
-        	        new Question("What is Phaser in Java?",
-        	            List.of("Reusable synchronization barrier", "One-time barrier", "Thread counter", "Resource manager"), 0, "ADJV"),
+        				new Question("Which statement about StringBuilder capacity is true?",
+        				    List.of("Capacity is equal to length", "Capacity grows automatically", "Capacity never changes", "Capacity must be set manually"), 1, "ADJV"),
 
-        	        new Question("What is Exchanger in Java?",
-        	            List.of("Exchanges data between threads", "Shares data among threads", "Copies data between threads", "Transforms data in threads"), 1, "ADJV"),
+        				new Question("Which method ensures StringBuilder has at least given capacity?",
+        				    List.of("reserve()", "ensureCapacity()", "capacity()", "expand()"), 1, "ADJV"),
 
-        	        new Question("What is ThreadFactory in Java?",
-        	            List.of("Customizes thread creation", "Manages thread execution", "Terminates threads", "Synchronizes threads"), 1, "ADJV"),
+        				new Question("Which method reverses characters in StringBuilder?",
+        				    List.of("reverse()", "invert()", "flip()", "rotate()"), 0, "ADJV"),
 
-        	        new Question("What is ForkJoinPool?",
-        	            List.of("For divide-and-conquer tasks", "For sequential tasks", "For I/O tasks", "For database tasks"), 2, "ADJV"),
+        				new Question("Which String method returns a char stream?",
+        				    List.of("stream()", "chars()", "toStream()", "getChars()"), 1, "ADJV"),
 
-        	        new Question("What is RecursiveTask?",
-        	            List.of("Returns result in ForkJoin", "Returns void in ForkJoin", "Throws exception", "No return type"), 2, "ADJV"),
+        				new Question("Which method returns number of Unicode code points?",
+        				    List.of("length()", "charCount()", "codePointCount()", "unicodeCount()"), 2, "ADJV"),
 
-        	        new Question("What is RecursiveAction?",
-        	            List.of("No result in ForkJoin", "Returns result in ForkJoin", "Throws exception", "Returns boolean"), 3, "ADJV"),
+        				new Question("What does trim() remove?",
+        				    List.of("Tabs only", "Spaces only", "Leading & trailing whitespace", "All whitespace everywhere"), 2, "ADJV"),
 
-        	        new Question("What is work-stealing in ForkJoinPool?",
-        	            List.of("Idle threads steal work", "All threads share work equally", "Single thread does all work", "Work is distributed randomly"), 3, "ADJV"),
+        				new Question("Which method compares strings lexicographically ignoring case?",
+        				    List.of("compareIgnoreCase()", "compareToIgnoreCase()", "equalsIgnoreCase()", "matchIgnoreCase()"), 1, "ADJV"),
 
-        	        new Question("What is CompletableFuture?",
-        	            List.of("Composable async computations", "Simple Future replacement", "Synchronous computations", "Blocking computations"), 0, "ADJV"),
+        				new Question("Which constructor takes StringBuilder to create String?",
+        				    List.of("String(StringBuilder)", "StringBuilder.toString()", "copy()", "buildString()"), 0, "ADJV"),
 
-        	        new Question("What is thenCompose() in CompletableFuture?",
-        	            List.of("Chains dependent futures", "Chains independent futures", "Combines futures", "Cancels futures"), 0, "ADJV"),
+        				new Question("Which method returns true if string ends with given suffix?",
+        				    List.of("finish()", "tail()", "endsWith()", "endMatch()"), 2, "ADJV"),
 
-        	        new Question("What is thenCombine() in CompletableFuture?",
-        	            List.of("Combines two independent futures", "Chains dependent futures", "Cancels futures", "Transforms futures"), 1, "ADJV"),
+        				new Question("Which StringBuffer method inserts text at position?",
+        				    List.of("put()", "add()", "insert()", "place()"), 2, "ADJV"),
 
-        	        new Question("What is allOf() in CompletableFuture?",
-        	            List.of("Waits for all futures", "Waits for any future", "Cancels all futures", "Completes first future"), 1, "ADJV"),
+        				new Question("Which method deletes characters in StringBuilder?",
+        				    List.of("erase()", "delete()", "remove()", "cut()"), 1, "ADJV"),
 
-        	        new Question("What is anyOf() in CompletableFuture?",
-        	            List.of("Waits for any future", "Waits for all futures", "Cancels all futures", "Completes all futures"), 2, "ADJV"),
+        				new Question("Which method deletes a single character in StringBuilder?",
+        				    List.of("delete()", "deleteCharAt()", "erase()", "removeAt()"), 1, "ADJV"),
 
-        	        new Question("What is handle() in CompletableFuture?",
-        	            List.of("Handles result and exception", "Handles only result", "Handles only exception", "Cancels on exception"), 2, "ADJV"),
+        				new Question("Which method replaces characters in StringBuilder?",
+        				    List.of("change()", "update()", "replace()", "modify()"), 2, "ADJV"),
 
-        	        new Question("What is whenComplete() in CompletableFuture?",
-        	            List.of("Executes on completion", "Executes on start", "Executes on cancellation", "Executes on exception"), 3, "ADJV"),
+        				new Question("Which constructor converts byte array to String?",
+        				    List.of("String(bytes)", "String(byte[])", "byteToString()", "Bytes.toString()"), 1, "ADJV"),
 
-        	        new Question("What is completeOnTimeout() in CompletableFuture?",
-        	            List.of("Completes with value on timeout", "Cancels on timeout", "Throws exception on timeout", "Retries on timeout"), 3, "ADJV"),
+        				new Question("Which method returns substring using begin & end?",
+        				    List.of("cut()", "split()", "substring(begin,end)", "slice()"), 2, "ADJV"),
 
-        	        new Question("What is Java Flight Recorder?",
-        	            List.of("Low-overhead profiling", "High-overhead profiling", "Memory analyzer", "Code coverage tool"), 0, "ADJV"),
+        				new Question("Which String method checks region match?",
+        				    List.of("regionMatch()", "regionMatches()", "matchRegion()", "match()"), 1, "ADJV"),
 
-        	        new Question("What is Java Mission Control?",
-        	            List.of("JMX management console", "Code editor", "Debugging tool", "Performance monitor"), 0, "ADJV"),
+        				new Question("Which creates string literal?",
+        				    List.of("String var = new String();", "String var = \"text\";", "String var = String();", "String var = literal(\"text\");"), 1, "ADJV"),
 
-        	        new Question("What is JMX in Java?",
-        	            List.of("Java Management Extensions", "Java Memory Extensions", "Java Module Extensions", "Java Method Extensions"), 1, "ADJV"),
+        				new Question("Length of string \"\\n\\tA\"?",
+        				    List.of("1", "2", "3", "4"), 2, "ADJV"),
 
-        	        new Question("What is MBean in JMX?",
-        	            List.of("Managed Bean", "Memory Bean", "Method Bean", "Module Bean"), 1, "ADJV"),
+        				new Question("Which method converts String to IntStream?",
+        				    List.of("chars()", "stream()", "toStream()", "charStream()"), 0, "ADJV"),
 
-        	        new Question("What is JConsole?",
-        	            List.of("JMX monitoring tool", "Code debugging tool", "Performance profiling tool", "Memory analysis tool"), 2, "ADJV"),
+        				new Question("Which method returns canonical representation from pool?",
+        				    List.of("canonical()", "represent()", "intern()", "pool()"), 2, "ADJV"),
 
-        	        new Question("What is VisualVM?",
-        	            List.of("All-in-one troubleshooting tool", "Code editor", "Build tool", "Testing tool"), 2, "ADJV"),
+        				new Question("Which literal is valid?",
+        				    List.of("“Java”", "'Java'", "\"Java\"", "`Java`"), 2, "ADJV"),
 
-        	        new Question("What is Java Profiler?",
-        	            List.of("Performance analysis tool", "Code coverage tool", "Static analysis tool", "Debugging tool"), 3, "ADJV"),
+        				new Question("Which escape represents backslash?",
+        				    List.of("\\\\", "\\b", "\\s", "\\v"), 0, "ADJV"),
 
-        	        new Question("What is heap dump?",
-        	            List.of("Snapshot of heap memory", "Snapshot of stack memory", "Snapshot of CPU usage", "Snapshot of thread states"), 3, "ADJV"),
+        				new Question("Which StringBuilder method returns capacity?",
+        				    List.of("size()", "capacity()", "length()", "getCap()"), 1, "ADJV"),
 
-        	        new Question("What is thread dump?",
-        	            List.of("Snapshot of thread states", "Snapshot of heap memory", "Snapshot of stack memory", "Snapshot of CPU usage"), 0, "ADJV"),
+        				new Question("Which StringBuffer method appends string?",
+        				    List.of("push()", "add()", "append()", "place()"), 2, "ADJV"),
 
-        	        new Question("What is garbage collection tuning?",
-        	            List.of("Optimizing GC performance", "Disabling GC", "Speeding up application", "Reducing memory usage"), 0, "ADJV")
-        	    ));
-        	
+        				new Question("Which method checks if two string regions are equal?",
+        				    List.of("matchRegion()", "equals()", "regionMatches()", "equalsRegion()"), 2, "ADJV")
+
+        	));
+        
+        courseQuestions.put("PYDS", List.of(
+        		new Question("Which function is used to create a NumPy array?",
+        			    List.of("np.array()", "np.create()", "np.make()", "np.build()"), 0, "PYDS"),
+
+        			new Question("Which function creates an array of zeros?",
+        			    List.of("np.zeros()", "np.blank()", "np.empty()", "np.none()"), 0, "PYDS"),
+        			new Question("Which NumPy function returns the indices of non-zero elements in an array?",
+        			        List.of("np.where()", "np.nonzero()", "np.argwhere()", "np.find()"), 1, "PYDS"),
+
+        			new Question("Which NumPy function is used to stack arrays vertically?",
+        			        List.of("np.vstack()", "np.hstack()", "np.append()", "np.stack_vertical()"), 0, "PYDS"),
+
+        			new Question("Which parameter in np.reshape() allows NumPy to compute the dimension automatically?",
+        			        List.of("None", "-1", "auto", "np.inf"), 1, "PYDS"),
+
+
+        			new Question("Which function returns an array of ones?",
+        			    List.of("np.full()", "np.ones()", "np.single()", "np.onearray()"), 1, "PYDS"),
+
+        			new Question("Which function is used to check NumPy version?",
+        			    List.of("np.version()", "np.__version__", "np.getversion()", "np.v()"), 1, "PYDS"),
+
+        			new Question("Which function creates a sequence with steps?",
+        			    List.of("np.range()", "np.linspace()", "np.arange()", "np.steps()"), 2, "PYDS"),
+
+        			new Question("Which function creates evenly spaced numbers between two values?",
+        			    List.of("np.lines()", "np.linspace()", "np.arange()", "np.uniform()"), 1, "PYDS"),
+
+        			new Question("Which attribute returns number of dimensions?",
+        			    List.of("shape", "size", "ndim", "dtype"), 2, "PYDS"),
+
+        			new Question("Which function returns identity matrix?",
+        			    List.of("np.eye()", "np.ident()", "np.identity()", "np.unit()"), 0, "PYDS"),
+
+        			new Question("What does np.random.rand() return?",
+        			    List.of("Integers", "Floats between 0 and 1", "Booleans", "Zeros"), 1, "PYDS"),
+
+        			new Question("Which function generates random integers?",
+        			    List.of("np.random.int()", "np.random.randint()", "np.random.number()", "np.random.rand()"), 1, "PYDS"),
+
+        			new Question("Which attribute gives array shape?",
+        			    List.of("shape", "ndim", "size", "length"), 0, "PYDS"),
+
+        			new Question("How to reshape an array?",
+        			    List.of("a.modify()", "a.reshape()", "a.rebuild()", "a.resize()"), 1, "PYDS"),
+
+        			new Question("Which function stacks arrays vertically?",
+        			    List.of("np.vstack()", "np.hstack()", "np.vmerge()", "np.concat_v()"), 0, "PYDS"),
+
+        			new Question("Which function stacks arrays horizontally?",
+        			    List.of("np.hstack()", "np.vstack()", "np.row_stack()", "np.append()"), 0, "PYDS"),
+
+        			new Question("Which function creates an empty array?",
+        			    List.of("np.null()", "np.empty()", "np.zeros()", "np.none()"), 1, "PYDS"),
+
+        			new Question("Which property gives array data type?",
+        			    List.of("dtype", "type", "datatype", "data"), 0, "PYDS"),
+
+        			new Question("Which function converts data type?",
+        			    List.of("astype()", "convert()", "changetype()", "totype()"), 0, "PYDS"),
+
+        			new Question("Which function returns maximum value?",
+        			    List.of("np.max()", "np.maximum()", "np.high()", "np.top()"), 0, "PYDS"),
+
+        			new Question("Which function returns minimum value?",
+        			    List.of("np.min()", "np.minimum()", "np.low()", "np.bottom()"), 0, "PYDS"),
+
+        			new Question("Which function returns mean?",
+        			    List.of("np.mean()", "np.average()", "np.mid()", "np.med()"), 0, "PYDS"),
+
+        			new Question("Which function returns median?",
+        			    List.of("np.middle()", "np.mean()", "np.median()", "np.center()"), 2, "PYDS"),
+
+        			new Question("Which function returns standard deviation?",
+        			    List.of("np.std()", "np.deviation()", "np.sdev()", "np.sd()"), 0, "PYDS"),
+
+        			new Question("Which function returns variance?",
+        			    List.of("np.var()", "np.variance()", "np.diff()", "np.dev()"), 0, "PYDS"),
+
+        			new Question("Which function finds index of max value?",
+        			    List.of("np.argmax()", "np.maxindex()", "np.indexmax()", "np.locmax()"), 0, "PYDS"),
+
+        			new Question("Which function finds index of minimum value?",
+        			    List.of("np.argmin()", "np.minindex()", "np.indexmin()", "np.locmin()"), 0, "PYDS"),
+
+        			new Question("Which function concatenates arrays?",
+        			    List.of("np.merge()", "np.concat()", "np.concatenate()", "np.link()"), 2, "PYDS"),
+
+        			new Question("Which function calculates dot product?",
+        			    List.of("np.dot()", "np.product()", "np.multiply()", "np.vector_dot()"), 0, "PYDS"),
+
+        			new Question("Which function performs matrix multiplication?",
+        			    List.of("np.matmul()", "np.matrix()", "np.multiply()", "np.dotmat()"), 0, "PYDS"),
+
+        			new Question("Which function returns transpose?",
+        			    List.of("T", "transpose()", "swap_axis()", "flip()"), 0, "PYDS"),
+
+        			new Question("Which function flattens array?",
+        			    List.of("flat()", "ravel()", "unroll()", "flatten()"), 1, "PYDS"),
+
+        			new Question("Which function converts list to numpy array?",
+        			    List.of("np.array()", "np.convert()", "np.tolist()", "np.matrix()"), 0, "PYDS"),
+
+        			new Question("np.zeros((2,3)) returns?",
+        			    List.of("2x3 array of zeros", "3x2 zeros", "2 zeros", "3 zeros"), 0, "PYDS"),
+
+        			new Question("Which function creates diagonal matrix?",
+        			    List.of("np.diag()", "np.diagonal()", "np.line()", "np.grid()"), 0, "PYDS"),
+
+        			new Question("Which function repeats array elements?",
+        			    List.of("np.repeat()", "np.tile()", "np.copy()", "np.fill()"), 0, "PYDS"),
+
+        			new Question("Which function tiles an array?",
+        			    List.of("np.tile()", "np.repeat()", "np.grid()", "np.mul()"), 0, "PYDS"),
+
+        			new Question("Which function returns cumulative sum?",
+        			    List.of("np.sumcum()", "np.cumsum()", "np.cum()", "np.totals()"), 1, "PYDS"),
+
+        			new Question("Which function returns cumulative product?",
+        			    List.of("np.cumprod()", "np.prod_cum()", "np.product()", "np.multic()"), 0, "PYDS"),
+
+        			new Question("Which function returns unique values?",
+        			    List.of("np.distinct()", "np.unique()", "np.only()", "np.single()"), 1, "PYDS"),
+
+        			new Question("Which function sorts an array?",
+        			    List.of("np.arrange()", "np.sort()", "np.order()", "np.sorted()"), 1, "PYDS"),
+
+        			new Question("Which function loads array from file?",
+        			    List.of("np.load()", "np.read()", "np.import()", "np.fileload()"), 0, "PYDS"),
+
+        			new Question("Which function saves array to file?",
+        			    List.of("np.save()", "np.store()", "np.dump()", "np.write()"), 0, "PYDS"),
+
+        			new Question("Which function creates random normal distribution?",
+        			    List.of("np.random.norm()", "np.random.gauss()", "np.random.normal()", "np.random.std()"), 2, "PYDS"),
+
+        			new Question("Which attribute gives total number of elements?",
+        			    List.of("size", "count", "length", "total"), 0, "PYDS"),
+
+        			new Question("Which attribute gives bytes per element?",
+        			    List.of("itemsize", "byte", "sizeof", "chunksize"), 0, "PYDS"),
+
+        			new Question("Which function joins arrays along new axis?",
+        			    List.of("np.merge()", "np.stack()", "np.newaxis()", "np.reshape()"), 1, "PYDS"),
+
+        			new Question("Which function converts numpy array to list?",
+        			    List.of("tolist()", "list()", "to_array()", "tolistarray()"), 0, "PYDS"),
+
+        			new Question("Which indexing is valid in NumPy?",
+        			    List.of("a(1)", "a.1", "a[1]", "a->1"), 2, "PYDS"),
+
+        			new Question("Which function returns boolean array for condition?",
+        			    List.of("np.filter()", "np.boolmap()", "np.where()", "np.map()"), 2, "PYDS"),
+
+        			new Question("Which method extracts diagonal elements?",
+        			    List.of("diag()", "np.diag()", "diagonal()", "extract_diag()"), 1, "PYDS"),
+        			new Question("Which NumPy function performs element-wise comparison and returns a boolean array?",
+        				    List.of("np.equal()", "np.compare()", "np.bool()", "np.logic()"), 0, "PYDS"),
+
+        				new Question("Which function is used to create an array view without copying data?",
+        				    List.of("np.copy()", "np.view()", "np.asarray()", "np.clone()"), 1, "PYDS"),
+
+        				new Question("Which statement about np.copy() is true?",
+        				    List.of("Creates a deep copy", "Creates a shallow copy", "Creates a reference", "Modifies original array"), 0, "PYDS"),
+
+        				new Question("Which function broadcasts two arrays to a common shape?",
+        				    List.of("np.shape()", "np.broadcast()", "np.match()", "np.align()"), 1, "PYDS"),
+
+        				new Question("Which function returns memory address of array data?",
+        				    List.of("a.address", "a.ptr()", "a.ctypes.data", "a.memory"), 2, "PYDS"),
+
+        				new Question("Which NumPy function performs matrix determinant?",
+        				    List.of("np.det()", "np.linalg.det()", "np.matrix.det()", "np.math.det()"), 1, "PYDS"),
+
+        				new Question("Which function computes eigenvalues of a matrix?",
+        				    List.of("np.linalg.eig()", "np.eigen()", "np.mat_eig()", "np.values()"), 0, "PYDS"),
+
+        				new Question("Which function solves a system of linear equations?",
+        				    List.of("np.solve()", "np.linalg.solve()", "np.lin.solve()", "np.matrix.solve()"), 1, "PYDS"),
+
+        				new Question("np.linalg.inv() is used to compute?",
+        				    List.of("Matrix inverse", "Matrix transpose", "Matrix rank", "Matrix sum"), 0, "PYDS"),
+
+        				new Question("Which function computes QR decomposition?",
+        				    List.of("np.decomp.qr()", "np.linalg.qr()", "np.qr()", "np.factor()"), 1, "PYDS"),
+
+        				new Question("Which function finds Singular Value Decomposition (SVD)?",
+        				    List.of("np.linalg.svd()", "np.decomp()", "np.matrix.svd()", "np.linalg.dec()"), 0, "PYDS"),
+
+        				new Question("Which NumPy function returns matrix rank?",
+        				    List.of("np.rank()", "np.linalg.rank()", "np.linalg.matrix_rank()", "np.rnk()"), 2, "PYDS"),
+
+        				new Question("Which method returns the strides of a NumPy array?",
+        				    List.of("a.steps", "a.strides", "a.walk()", "a.blocksize"), 1, "PYDS"),
+
+        				new Question("The term 'broadcasting' refers to?",
+        				    List.of("Expanding arrays to same shape", "Copying arrays", "Flattening arrays", "Aligning indexes"), 0, "PYDS"),
+
+        				new Question("Which function tests element-wise a > b?",
+        				    List.of("np.greater()", "np.more()", "np.higher()", "np.gt()"), 0, "PYDS"),
+
+        				new Question("Which function stacks arrays along a new dimension?",
+        				    List.of("np.vstack()", "np.hstack()", "np.stack()", "np.combine()"), 2, "PYDS"),
+
+        				new Question("Which function splits array into multiple sub-arrays?",
+        				    List.of("np.break()", "np.divide()", "np.split()", "np.partition()"), 2, "PYDS"),
+
+        				new Question("Which function repeats array blocks?",
+        				    List.of("np.block()", "np.repeat()", "np.tile()", "np.cluster()"), 2, "PYDS"),
+
+        				new Question("Which function computes the Kronecker product?",
+        				    List.of("np.matmul()", "np.dot()", "np.kron()", "np.tensorprod()"), 2, "PYDS"),
+
+        				new Question("Which describes a view compared to a copy?",
+        				    List.of("View shares memory", "View is slower", "View creates new memory", "View is immutable"), 0, "PYDS"),
+
+        				new Question("Which attribute gives number of bytes consumed by array?",
+        				    List.of("nbytes", "bytes", "size", "total_bytes"), 0, "PYDS"),
+
+        				new Question("Which function converts array to Fortran-contiguous layout?",
+        				    List.of("np.asfortranarray()", "np.fortran()", "np.layout('F')", "np.toF()"), 0, "PYDS"),
+
+        				new Question("Which function flips array vertically?",
+        				    List.of("np.vflip()", "np.flip()", "np.flipud()", "np.vertical()"), 2, "PYDS"),
+
+        				new Question("Which function flips array horizontally?",
+        				    List.of("np.fliplr()", "np.flip()", "np.rotate()", "np.hflip()"), 0, "PYDS"),
+
+        				new Question("Which function rotates array 90 degrees?",
+        				    List.of("np.rot()", "np.rotate()", "np.rot90()", "np.flip()"), 2, "PYDS"),
+
+        				new Question("Which function checks if two arrays have same shape and elements?",
+        				    List.of("np.array_equal()", "np.compare()", "np.same()", "np.equal_all()"), 0, "PYDS"),
+
+        				new Question("Which NumPy function checks if any element is True?",
+        				    List.of("np.any()", "np.some()", "np.check()", "np.boolany()"), 0, "PYDS"),
+
+        				new Question("Which NumPy function checks if all elements are True?",
+        				    List.of("np.all()", "np.every()", "np.alltrue()", "np.complete()"), 0, "PYDS"),
+
+        				new Question("Which function returns sorted unique elements?",
+        				    List.of("np.unique()", "np.sortunique()", "np.distinct()", "np.uniquesort()"), 0, "PYDS"),
+
+        				new Question("Which function extracts lower triangle of matrix?",
+        				    List.of("np.tril()", "np.low()", "np.lower()", "np.lowertri()"), 0, "PYDS"),
+
+        				new Question("Which function extracts upper triangle of matrix?",
+        				    List.of("np.toptri()", "np.upper()", "np.triu()", "np.triangle_upper()"), 2, "PYDS"),
+
+        				new Question("Which function computes element-wise logical AND?",
+        				    List.of("np.logical_and()", "np.and()", "np.bitwise_and()", "np.bool_and()"), 0, "PYDS"),
+
+        				new Question("Which function computes bitwise AND?",
+        				    List.of("np.logical()", "np.and()", "np.bitwise_and()", "np.booland()"), 2, "PYDS"),
+
+        				new Question("Which function finds non-zero indexes?",
+        				    List.of("np.where()", "np.nonzero()", "np.index()", "np.active()"), 1, "PYDS"),
+
+        				new Question("Which NumPy function pads arrays?",
+        				    List.of("np.pad()", "np.addpad()", "np.fillpad()", "np.buffer()"), 0, "PYDS"),
+
+        				new Question("Which NumPy function computes histogram?",
+        				    List.of("np.hist()", "np.histogram()", "np.bin()", "np.graph()"), 1, "PYDS"),
+
+        				new Question("Which function returns cumulative max?",
+        				    List.of("np.maximum.acc()", "np.cummax()", "np.maxsum()", "np.incmax()"), 1, "PYDS"),
+
+        				new Question("Which function returns cumulative min?",
+        				    List.of("np.cumlow()", "np.cummin()", "np.min_acc()", "np.lowcum()"), 1, "PYDS"),
+
+        				new Question("Which function compresses array along an axis using boolean mask?",
+        				    List.of("np.compress()", "np.where()", "np.mask()", "np.logical_compress()"), 0, "PYDS"),
+
+        				new Question("Which function inserts values along axis?",
+        				    List.of("np.put()", "np.insert()", "np.append()", "np.addaxis()"), 1, "PYDS"),
+
+        				new Question("Which function removes elements from array?",
+        				    List.of("np.cut()", "np.remove()", "np.delete()", "np.drop()"), 2, "PYDS"),
+
+        				new Question("Which function finds gradient of array?",
+        				    List.of("np.gradient()", "np.diff()", "np.derivative()", "np.change()"), 0, "PYDS"),
+
+        				new Question("Which function computes differences between elements?",
+        				    List.of("np.delta()", "np.diff()", "np.change()", "np.shift()"), 1, "PYDS"),
+
+        				new Question("Which function rotates axes?",
+        				    List.of("np.switch()", "np.rotate()", "np.swapaxes()", "np.flip()"), 2, "PYDS"),
+
+        				new Question("Which function changes dimension order?",
+        				    List.of("np.transpose()", "np.swap()", "np.reorder()", "np.axes()"), 0, "PYDS"),
+
+        				new Question("Which function broadcasts shapes together?",
+        				    List.of("np.common()", "np.merge()", "np.broadcast_shapes()", "np.unify()"), 2, "PYDS"),
+
+        				new Question("Which NumPy object represents a buffer of binary data?",
+        				    List.of("np.bytes()", "np.mem()", "np.ndarray()", "np.memmap()"), 3, "PYDS"),
+
+        				new Question("np.linalg.norm() is used to compute?",
+        				    List.of("Matrix inverse", "Vector norm", "Matrix determinant", "Eigenvalue"), 1, "PYDS")
+
+ 	));
 
         
         		
-        				courseQuestions.put("PYDS", List.of(
-        					    new Question("Which SQL command is used to retrieve data from a database?",
-        					        List.of("GET", "SELECT", "FETCH", "RETRIEVE"), 1, "PYDS"),
-
-        					    new Question("What is the purpose of WHERE clause in SQL?",
-        					        List.of("Sort records", "Group records", "Join tables", "Filter records"), 3, "PYDS"),
-
-        					    new Question("Which clause is used to sort the result set?",
-        					        List.of("ORDER BY", "SORT BY", "ARRANGE BY", "GROUP BY"), 0, "PYDS"),
-
-        					    new Question("What does SQL stand for?",
-        					        List.of("Simple Query Language", "Structured Query Language", "Standard Query Language", "System Query Language"), 1, "PYDS"),
-
-        					    new Question("Which command is used to insert new data into a table?",
-        					        List.of("ADD INTO", "CREATE INTO", "INSERT INTO", "PUT INTO"), 2, "PYDS"),
-
-        					    new Question("What is the purpose of GROUP BY clause?",
-        					        List.of("Sort the result set", "Filter records", "Group rows that have same values", "Join multiple tables"), 2, "PYDS"),
-
-        					    new Question("Which operator is used to combine multiple conditions?",
-        					        List.of("PLUS", "AND", "WITH", "COMBINE"), 1, "PYDS"),
-
-        					    new Question("What does the LIKE operator do?",
-        					        List.of("Compare values", "Check equality", "Search for a pattern", "Perform calculations"), 2, "PYDS"),
-
-        					    new Question("Which command is used to update existing records?",
-        					        List.of("MODIFY", "CHANGE", "UPDATE", "ALTER"), 2, "PYDS"),
-
-        					    new Question("What is the purpose of JOIN in SQL?",
-        					        List.of("Create new tables", "Combine rows from multiple tables", "Delete tables", "Backup data"), 1, "PYDS"),
-
-        					    new Question("Which function returns the number of rows?",
-        					        List.of("SUM()", "TOTAL()", "COUNT()", "NUMBER()"), 2, "PYDS"),
-
-        					    new Question("What does PRIMARY KEY constraint do?",
-        					        List.of("Links two tables", "Sets default value", "Allows NULL values", "Uniquely identifies each record"), 3, "PYDS"),
-
-        					    new Question("Which command is used to delete a table?",
-        					        List.of("DELETE TABLE", "DROP TABLE", "REMOVE TABLE", "ERASE TABLE"), 1, "PYDS"),
-
-        					    new Question("What is the purpose of HAVING clause?",
-        					        List.of("Filter rows", "Sort groups", "Create groups", "Filter groups"), 3, "PYDS"),
-
-        					    new Question("Which JOIN returns all rows from both tables?",
-        					        List.of("INNER JOIN", "LEFT JOIN", "FULL OUTER JOIN", "RIGHT JOIN"), 2, "PYDS"),
-
-        					    new Question("What does the BETWEEN operator do?",
-        					        List.of("Compare two values", "Select values within a range", "Check for NULL", "Search patterns"), 1, "PYDS"),
-
-        					    new Question("Which command is used to create a new database?",
-        					        List.of("MAKE DATABASE", "NEW DATABASE", "CREATE DATABASE", "BUILD DATABASE"), 2, "PYDS"),
-
-        					    new Question("What is the purpose of DISTINCT keyword?",
-        					        List.of("Sort values", "Count values", "Sum values", "Return unique values"), 3, "PYDS"),
-
-        					    new Question("Which function returns the average value?",
-        					        List.of("AVERAGE()", "MEAN()", "MEDIAN()", "AVG()"), 3, "PYDS"),
-
-        					    new Question("What does FOREIGN KEY constraint do?",
-        					        List.of("Uniquely identifies records", "Prevents NULL values", "Sets default values", "Links two tables together"), 3, "PYDS"),
-
-        					    new Question("SELECT * FROM employees WHERE salary > 50000;",
-        					        List.of("All employees", "Employees with salary less than 50000", "Employees with salary greater than 50000", "First 50000 employees"), 2, "PYDS"),
-
-        					    new Question("SELECT name, department FROM employees ORDER BY name DESC;",
-        					        List.of("Names in ascending order", "Departments in descending order", "Random order", "Names in descending order"), 3, "PYDS"),
-
-        					    new Question("SELECT COUNT(*) FROM orders WHERE status = 'Shipped';",
-        					        List.of("Total orders", "Pending orders count", "Order IDs", "Number of shipped orders"), 3, "PYDS"),
-
-        					    new Question("SELECT department, AVG(salary) FROM employees GROUP BY department;",
-        					        List.of("Total salary per department", "Department names only", "Employee count per department", "Average salary per department"), 3, "PYDS"),
-
-        					    new Question("UPDATE products SET price = price * 1.1 WHERE category = 'Electronics';",
-        					        List.of("Decrease electronics prices", "Set all prices to 10", "Update product names", "Increase electronics prices by 10%"), 3, "PYDS"),
-
-        					    new Question("DELETE FROM customers WHERE last_purchase < '2023-01-01';",
-        					        List.of("Add new customers", "Update customer dates", "Backup customer data", "Remove customers who haven't purchased since 2023"), 3, "PYDS"),
-
-        					    new Question("SELECT name FROM students WHERE age BETWEEN 18 AND 25;",
-        					        List.of("Students under 18", "Students over 25", "All students", "Students aged 18 to 25"), 3, "PYDS"),
-
-        					    new Question("SELECT product_name, price FROM products ORDER BY price LIMIT 5;",
-        					        List.of("5 most expensive products", "First 5 products", "Last 5 products", "5 cheapest products"), 3, "PYDS"),
-
-        					    new Question("SELECT customer_id, COUNT() FROM orders GROUP BY customer_id HAVING COUNT() > 5;",
-        					        List.of("All customers", "Customers with exactly 5 orders", "Order details", "Customers with more than 5 orders"), 3, "PYDS"),
-
-        					    new Question("INSERT INTO employees (name, salary) VALUES ('John Doe', 60000);",
-        					        List.of("Update employee salary", "Delete employee", "Create new table", "Add new employee John Doe"), 3, "PYDS"),
-
-        					    new Question("Which SQL statement is correct for selecting all columns from 'users' table?",
-        					        List.of("SELECT ALL FROM users;", "GET * FROM users;", "SELECT users.*;", "SELECT * FROM users;"), 3, "PYDS"),
-
-        					    new Question("What will this query return: SELECT name FROM customers WHERE city = 'London';",
-        					        List.of("All customer names", "London city names", "Customer addresses", "Names of customers from London"), 3, "PYDS"),
-
-        					    new Question("Which query finds products with price between 100 and 500?",
-        					        List.of("SELECT * FROM products WHERE price IN (100,500);", "Both 1 and 2", "SELECT * FROM products WHERE price BETWEEN 100 AND 500;", "SELECT * FROM products WHERE price >= 100 AND price <= 500;"), 2, "PYDS"),
-
-        					    new Question("What does this query do: SELECT DISTINCT country FROM suppliers;",
-        					        List.of("Shows all supplier countries", "Counts different countries", "Sorts countries", "Shows unique countries from suppliers"), 3, "PYDS"),
-
-        					    new Question("Which query calculates total sales amount?",
-        					        List.of("SELECT TOTAL(amount) FROM sales;", "SELECT COUNT(amount) FROM sales;", "SELECT ADD(amount) FROM sales;", "SELECT SUM(amount) FROM sales;"), 3, "PYDS"),
-
-        					    new Question("What is the result of: SELECT UPPER('hello');",
-        					        List.of("hello", "Hello", "Error", "HELLO"), 3, "PYDS"),
-
-        					    new Question("Which query finds employees whose name starts with 'A'?",
-        					        List.of("SELECT * FROM employees WHERE name = 'A%';", "SELECT * FROM employees WHERE name STARTWITH 'A';", "SELECT * FROM employees WHERE name BEGIN 'A';", "SELECT * FROM employees WHERE name LIKE 'A%';"), 3, "PYDS"),
-
-        					    new Question("What does this query do: SELECT * FROM orders ORDER BY order_date DESC LIMIT 10;",
-        					        List.of("10 oldest orders", "First 10 orders", "Last 10 orders by ID", "10 most recent orders"), 3, "PYDS"),
-
-        					    new Question("Which query joins customers and orders tables?",
-        					        List.of("SELECT * FROM customers, orders WHERE customers.id = orders.customer_id;", "SELECT * FROM customers LINK orders ON customers.id;", "Both 1 and 2", "SELECT * FROM customers JOIN orders ON customers.id = orders.customer_id;"), 3, "PYDS"),
-
-        					    new Question("What is the purpose of: CREATE INDEX idx_name ON employees(name);",
-        					        List.of("Create new table", "Add new column", "Backup data", "Improve search performance on name column"), 3, "PYDS"),
-
-        					    new Question("Which query finds the highest salary?",
-        					        List.of("SELECT TOP(salary) FROM employees;", "SELECT HIGHEST(salary) FROM employees;", "SELECT PEAK(salary) FROM employees;", "SELECT MAX(salary) FROM employees;"), 3, "PYDS"),
-
-        					    new Question("What does ALTER TABLE employees ADD COLUMN phone VARCHAR(15); do?",
-        					        List.of("Creates new table", "Deletes phone column", "Changes table name", "Adds phone column to employees table"), 3, "PYDS"),
-
-        					    new Question("Which query counts employees in each department?",
-        					        List.of("SELECT COUNT() FROM employees GROUP BY department;", "SELECT department, SUM(*) FROM employees;", "SELECT department, TOTAL() FROM employees;", "SELECT department, COUNT() FROM employees GROUP BY department;"), 3, "PYDS"),
-
-        					    new Question("What is NULL in SQL?",
-        					        List.of("Zero value", "Empty string", "False value", "Missing or unknown value"), 3, "PYDS"),
-
-        					    new Question("Which query finds customers without phone numbers?",
-        					        List.of("SELECT * FROM customers WHERE phone = NULL;", "SELECT * FROM customers WHERE phone = '';", "SELECT * FROM customers WHERE NO phone;", "SELECT * FROM customers WHERE phone IS NULL;"), 3, "PYDS"),
-
-        					    new Question("What does COMMIT do in SQL?",
-        					        List.of("Undoes transactions", "Starts transaction", "Ends connection", "Saves transactions permanently"), 3, "PYDS"),
-
-        					    new Question("Which query finds the second highest salary?",
-        					        List.of("SELECT SECOND(salary) FROM employees;", "SELECT salary FROM employees ORDER BY salary DESC LIMIT 1,1;", "Both 1 and 3", "SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees);"), 3, "PYDS"),
-
-        					    new Question("What is a subquery?",
-        					        List.of("Simple query", "Main query", "Joined query", "Query within another query"), 3, "PYDS"),
-
-        					    new Question("Which query deletes duplicate emails from customers table?",
-        					        List.of("DELETE DUPLICATES FROM customers;", "REMOVE DUPLICATE emails FROM customers;", "DELETE FROM customers WHERE email COUNT > 1;", "DELETE c1 FROM customers c1, customers c2 WHERE c1.id > c2.id AND c1.email = c2.email;"), 3, "PYDS"),
-
-        					    new Question("What does UNION do?",
-        					        List.of("Joins two tables", "Creates backup", "Merges databases", "Combines results of two SELECT statements"), 3, "PYDS"),
-
-        					    new Question("Which query finds employees hired in last 30 days?",
-        					        List.of("SELECT * FROM employees WHERE hire_date > TODAY - 30;", "SELECT * FROM employees WHERE hire_date LAST 30 DAYS;", "SELECT * FROM employees WHERE hire_date RECENT;", "SELECT * FROM employees WHERE hire_date >= CURDATE() - INTERVAL 30 DAY;"), 3, "PYDS"),
-
-        					    new Question("What is the difference between WHERE and HAVING?",
-        					        List.of("WHERE filters groups, HAVING filters rows", "Both are same", "WHERE for SELECT, HAVING for UPDATE", "WHERE filters rows, HAVING filters groups"), 3, "PYDS"),
-
-        					    new Question("Which query creates a backup of customers table?",
-        					        List.of("BACKUP TABLE customers;", "COPY customers TO customers_backup;", "SAVE TABLE customers AS backup;", "CREATE TABLE customers_backup AS SELECT * FROM customers;"), 3, "PYDS"),
-
-        					    new Question("What does TRANSACTION ensure?",
-        					        List.of("Only some operations complete", "Automatic backup", "Faster execution", "Atomicity - all or nothing"), 3, "PYDS"),
-
-        					    new Question("Which query finds products that have never been ordered?",
-        					        List.of("SELECT * FROM products LEFT JOIN orders ON products.id = orders.product_id WHERE orders.id IS NULL;", "SELECT * FROM products WHERE orders_count = 0;", "Both 1 and 2", "SELECT * FROM products WHERE id NOT IN (SELECT product_id FROM orders);"), 3, "PYDS"),
-
-        					    new Question("What is a view in SQL?",
-        					        List.of("Physical table", "Temporary table", "Backup table", "Virtual table based on result set"), 3, "PYDS"),
-
-        					    new Question("Which query calculates running total of sales?",
-        					        List.of("SELECT date, amount, TOTAL(amount) AS running_total FROM sales;", "SELECT date, amount, ACCUMULATE(amount) FROM sales;", "SELECT date, amount, RUNNING(amount) FROM sales;", "SELECT date, amount, SUM(amount) OVER (ORDER BY date) AS running_total FROM sales;"), 3, "PYDS"),
-
-        					    new Question("What does NORMALIZATION do?",
-        					        List.of("Increases data redundancy", "Makes database slower", "Deletes old data", "Reduces data redundancy"), 3, "PYDS"),
-
-        					    new Question("Which query finds departments with average salary > 50000?",
-        					        List.of("SELECT department FROM employees WHERE AVG(salary) > 50000 GROUP BY department;", "SELECT department FROM employees HAVING AVG(salary) > 50000;", "SELECT department FROM employees GROUP BY department WHERE AVG(salary) > 50000;", "SELECT department FROM employees GROUP BY department HAVING AVG(salary) > 50000;"), 3, "PYDS"),
-
-        					    new Question("What is ACID properties in databases?",
-        					        List.of("Access, Control, Integrity, Data", "Add, Create, Insert, Delete", "All, Common, Internal, Data", "Atomicity, Consistency, Isolation, Durability"), 3, "PYDS"),
-
-        					    new Question("Which query finds the 3rd highest salary?",
-        					        List.of("SELECT salary FROM employees ORDER BY salary DESC OFFSET 2 LIMIT 1;", "SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees));", "All of the above", "SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 2,1;"), 3, "PYDS"),
-
-        					    new Question("What does FOREIGN KEY constraint ensure?",
-        					        List.of("Unique values", "No NULL values", "Default values", "Referential integrity"), 3, "PYDS"),
-
-        					    new Question("Which query calculates percentage of total for each product?",
-        					        List.of("SELECT product, amount, PERCENT(amount) FROM sales;", "SELECT product, amount, amount/TOTAL(amount) FROM sales;", "SELECT product, amount, RATIO(amount) FROM sales;", "SELECT product, amount, amount/(SELECT SUM(amount) FROM sales)*100 AS percentage FROM sales;"), 3, "PYDS"),
-
-        					    new Question("What is the purpose of INDEX?",
-        					        List.of("Store backup data", "Enforce constraints", "Create relationships", "Improve query performance"), 3, "PYDS"),
-
-        					    new Question("Which query finds employees with same salary?",
-        					        List.of("SELECT name FROM employees GROUP BY salary HAVING COUNT(*) > 1;", "SELECT name FROM employees WHERE salary = salary;", "Both 1 and 2", "SELECT e1.name, e2.name FROM employees e1, employees e2 WHERE e1.salary = e2.salary AND e1.id != e2.id;"), 3, "PYDS"),
-
-        					    new Question("What does CASCADE do in FOREIGN KEY?",
-        					        List.of("Prevent deletion", "Create backup", "Log changes", "Automatically update/delete related records"), 3, "PYDS"),
-
-        					    new Question("Which query finds the most frequent customer?",
-        					        List.of("SELECT customer_id FROM orders WHERE COUNT = MAX;", "SELECT customer_id, MAX(COUNT) FROM orders;", "SELECT TOP customer_id FROM orders;", "SELECT customer_id, COUNT() FROM orders GROUP BY customer_id ORDER BY COUNT() DESC LIMIT 1;"), 3, "PYDS"),
-
-        					    new Question("What is a stored procedure?",
-        					        List.of("Temporary query", "View definition", "Backup script", "Prepared SQL code that can be saved and reused"), 3, "PYDS"),
-
-        					    new Question("Which query finds employees with salary greater than their manager?",
-        					        List.of("SELECT name FROM employees WHERE salary > manager_salary;", "SELECT name FROM employees COMPARE salary WITH manager;", "SELECT name FROM employees WHERE salary > (SELECT salary FROM managers);", "SELECT e.name FROM employees e, employees m WHERE e.manager_id = m.id AND e.salary > m.salary;"), 3, "PYDS"),
-
-        					    new Question("What is the purpose of TRIGGER?",
-        					        List.of("Manually run queries", "Create backups", "Monitor performance", "Automatically execute when certain events occur"), 3, "PYDS"),
-
-        					    new Question("Which query finds customers who ordered all products?",
-        					        List.of("SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(DISTINCT product_id) = (SELECT COUNT(*) FROM products);", "SELECT customer_id FROM orders WHERE product_id = ALL;", "Both 1 and 2", "SELECT customer_id FROM customers c WHERE NOT EXISTS (SELECT product_id FROM products EXCEPT SELECT product_id FROM orders WHERE customer_id = c.customer_id);"), 3, "PYDS"),
-
-        					    new Question("What does SQL injection mean?",
-        					        List.of("Method to insert data", "Way to backup data", "Query optimization technique", "Security vulnerability allowing malicious SQL execution"), 3, "PYDS"),
-
-        					    new Question("Which query finds monthly sales totals?",
-        					        List.of("SELECT MONTH(order_date), TOTAL(amount) FROM sales;", "SELECT order_date, SUM(amount) FROM sales GROUP BY order_date;", "SELECT MONTHLY(order_date), amount FROM sales;", "SELECT YEAR(order_date), MONTH(order_date), SUM(amount) FROM sales GROUP BY YEAR(order_date), MONTH(order_date);"), 3, "PYDS"),
-
-        					    new Question("What is a correlated subquery?",
-        					        List.of("Independent subquery", "Simple subquery", "Joined subquery", "Subquery that depends on outer query"), 3, "PYDS"),
-
-        					    new Question("Which query finds employees with top 3 salaries in each department?",
-        					        List.of("SELECT name, department, salary FROM employees GROUP BY department HAVING salary IN TOP 3;", "SELECT name, department, salary FROM employees ORDER BY department, salary DESC LIMIT 3;", "SELECT name, department, MAX(salary) FROM employees GROUP BY department LIMIT 3;", "SELECT name, department, salary FROM (SELECT name, department, salary, DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) as rank FROM employees) WHERE rank <= 3;"), 3, "PYDS"),
-
-        					    new Question("What does EXPLAIN do in MySQL?",
-        					        List.of("Executes the query", "Explains SQL syntax", "Displays table structure", "Shows query execution plan"), 3, "PYDS"),
-
-        					    new Question("Which query finds consecutive login days for users?",
-        					        List.of("SELECT user_id FROM logins GROUP BY user_id HAVING COUNT(DISTINCT login_date) >= 3;", "SELECT user_id FROM logins WHERE login_date IN (CURRENT_DATE, CURRENT_DATE-1, CURRENT_DATE-2);", "SELECT user_id FROM logins ORDER BY login_date GROUP BY user_id;", "SELECT user_id, MIN(login_date) start_date, MAX(login_date) end_date FROM (SELECT user_id, login_date, login_date - INTERVAL (DENSE_RANK() OVER (PARTITION BY user_id ORDER BY login_date)) DAY as grp FROM logins) GROUP BY user_id, grp HAVING COUNT(*) >= 3;"), 3, "PYDS"),
-
-        					    new Question("What is the difference between CHAR and VARCHAR?",
-        					        List.of("VARCHAR is fixed length, CHAR is variable length", "Both are same", "CHAR for numbers, VARCHAR for text", "CHAR is fixed length, VARCHAR is variable length"), 3, "PYDS"),
-
-        					    new Question("Which query finds manager hierarchy for an employee?",
-        					        List.of("SELECT name FROM employees WHERE level = manager;", "SELECT manager_tree FROM employees;", "SELECT name, MANAGERS() FROM employees;", "WITH RECURSIVE emp_hierarchy AS (SELECT id, name, manager_id FROM employees WHERE id = 1 UNION ALL SELECT e.id, e.name, e.manager_id FROM employees e INNER JOIN emp_hierarchy eh ON e.manager_id = eh.id) SELECT * FROM emp_hierarchy;"), 3, "PYDS"),
-
-        					    new Question("What is deadlock in databases?",
-        					        List.of("When database crashes", "When query times out", "When index is corrupted", "When two transactions wait for each other"), 3, "PYDS"),
-
-        					    new Question("Which query finds products with price higher than average?",
-        					        List.of("SELECT * FROM products WHERE price > AVG(price);", "SELECT * FROM products HAVING price > AVG(price);", "SELECT * FROM products COMPARE price WITH AVG;", "SELECT * FROM products WHERE price > (SELECT AVG(price) FROM products);"), 3, "PYDS"),
-
-        					    new Question("What does NOLOCK hint do?",
-        					        List.of("Prevents all reads", "Locks the table", "Creates backup", "Allows dirty reads"), 3, "PYDS"),
-
-        					    new Question("Which query finds customers with same name but different cities?",
-        					        List.of("SELECT c1.name, c1.city, c2.city FROM customers c1, customers c2 WHERE c1.name = c2.name AND c1.city != c2.city;", "SELECT name FROM customers WHERE city != city GROUP BY name;", "Both 1 and 2", "SELECT name FROM customers GROUP BY name HAVING COUNT(DISTINCT city) > 1;"), 3, "PYDS"),
-
-        					    new Question("What is database sharding?",
-        					        List.of("Vertical partitioning", "Data compression", "Backup strategy", "Horizontal partitioning across multiple servers"), 3, "PYDS"),
-
-        					    new Question("Which query finds employees with no manager (top level)?",
-        					        List.of("SELECT * FROM employees WHERE manager_id = 0;", "SELECT * FROM employees WHERE manager_id = '';", "SELECT * FROM employees WHERE manager_id = NULL;", "SELECT * FROM employees WHERE manager_id IS NULL;"), 3, "PYDS"),
-
-        					    new Question("What is the purpose of CASE statement?",
-        					        List.of("Case conversion", "Error handling", "Loop execution", "Conditional logic in SQL"), 3, "PYDS"),
-
-        					    new Question("Which query pivots rows to columns?",
-        					        List.of("SELECT product, TURN(month, sales) FROM sales;", "SELECT product, PIVOT(sales) FOR month FROM sales;", "SELECT product, CONVERT(month, sales) FROM sales;", "SELECT product, MAX(CASE WHEN month = 'Jan' THEN sales END) as Jan_Sales FROM sales GROUP BY product;"), 3, "PYDS"),
-
-        					    new Question("What does database replication do?",
-        					        List.of("Compresses data", "Backs up data", "Deletes old data", "Copies data to multiple servers"), 3, "PYDS"),
-
-        					    new Question("Which query finds duplicate records?",
-        					        List.of("SELECT * FROM users WHERE duplicate = true;", "SELECT DUPLICATE(name, email) FROM users;", "SELECT name, email FROM users MARK DUPLICATES;", "SELECT name, email, COUNT() FROM users GROUP BY name, email HAVING COUNT() > 1;"), 3, "PYDS"),
-
-        					    new Question("What is database indexing?",
-        					        List.of("Creating backup", "Compressing data", "Encrypting data", "Creating data structure for faster retrieval"), 3, "PYDS"),
-
-        					    new Question("Which query calculates year-over-year growth?",
-        					        List.of("SELECT year, sales, (sales - PREVIOUS(sales)) / PREVIOUS(sales) FROM yearly_sales;", "SELECT year, sales, GROWTH(sales) FROM yearly_sales;", "SELECT year, sales, COMPARE(sales) FROM yearly_sales;", "SELECT year, sales, (sales - LAG(sales) OVER (ORDER BY year)) / LAG(sales) OVER (ORDER BY year) * 100 as growth FROM yearly_sales;"), 3, "PYDS"),
-
-        					    new Question("What is database normalization?",
-        					        List.of("Making database faster", "Creating backups", "Adding indexes", "Organizing data to reduce redundancy"), 3, "PYDS"),
-
-        					    new Question("Which query finds products never sold?",
-        					        List.of("SELECT * FROM products WHERE sold = false;", "SELECT * FROM products WHERE id NOT IN sold_products;", "SELECT * FROM products EXCEPT SELECT product_id FROM order_items;", "SELECT * FROM products p LEFT JOIN order_items oi ON p.id = oi.product_id WHERE oi.product_id IS NULL;"), 3, "PYDS"),
-
-        					    new Question("What does SQL transaction provide?",
-        					        List.of("Faster execution", "Automatic backup", "Data compression", "ACID properties"), 3, "PYDS"),
-
-        					    new Question("Which query finds customers with most orders?",
-        					        List.of("SELECT customer_id FROM orders WHERE COUNT = MAX;", "SELECT customer_id, MAX(COUNT()) FROM orders;", "SELECT TOP 1 customer_id FROM orders;", "SELECT customer_id, COUNT() as order_count FROM orders GROUP BY customer_id ORDER BY order_count DESC LIMIT 1;"), 3, "PYDS"),
-
-        					    new Question("What is the default port for MySQL?",
-        					        List.of("8080", "1433", "5432", "3306"), 3, "PYDS"),
-
-        					    new Question("Which SQL function returns current date?",
-        					        List.of("NOW()", "TODAY()", "CURRENT_DATE()", "GETDATE()"), 2, "PYDS"),
-
-        					    new Question("What is the purpose of ROLLBACK?",
-        					        List.of("Save changes", "Start transaction", "Undo changes", "Commit changes"), 2, "PYDS"),
-
-        					    new Question("Which constraint ensures column cannot have NULL values?",
-        					        List.of("UNIQUE", "PRIMARY KEY", "CHECK", "NOT NULL"), 3, "PYDS"),
-
-        					    new Question("What does the COALESCE function do?",
-        					        List.of("Combines strings", "Returns first non-null value", "Counts values", "Calculates average"), 1, "PYDS")
         				
-        			
-        ));
 
         courseQuestions.put("Web-Development", List.of(
         		new Question("What does HTML stand for?",
@@ -934,607 +936,614 @@ public class DataLoader implements CommandLineRunner {
 
         
       
-        		courseQuestions.put("python-basic", List.of(
-        			    new Question("Which of these is a valid variable name in Python?",
-        			        List.of("my-variable", "123variable", "my variable", "my_variable"), 3, "python-basic"),
+    	courseQuestions.put("Java-core", List.of(
+    			new Question("Which statement is used to test a condition in Java?",
+    				    List.of("if", "switch", "case", "loop"), 0, "Java-core"),
 
-        			    new Question("What data type is 3.14 in Python?",
-        			        List.of("int", "double", "float", "decimal"), 2, "python-basic"),
-        			    
-        			    new Question("Which operator is used for exponentiation in Python?",
-        			        List.of("^", "**", "//", "%%"), 1, "python-basic"),
+    				new Question("Which loop executes at least once regardless of condition?",
+    				    List.of("for loop", "while loop", "do-while loop", "foreach loop"), 2, "Java-core"),
 
-        			    new Question("What is the output of: print(5 // 2)?",
-        			        List.of("2.5", "3", "2", "2.0"), 2, "python-basic"),
+    				new Question("Which keyword exits the current loop immediately?",
+    				    List.of("stop", "exit", "break", "end"), 2, "Java-core"),
 
-        			    new Question("Which loop is used to iterate over a sequence in Python?",
-        			        List.of("while", "do-while", "for", "repeat"), 2, "python-basic"),
+    				new Question("Which keyword skips the current iteration of a loop?",
+    				    List.of("skip", "continue", "break", "pass"), 1, "Java-core"),
 
-        			    new Question("What is the result of: 'hello' + 'world'?",
-        			        List.of("'hello world'", "'helloworld'", "Error", "'helloworld '"), 1, "python-basic"),
+    				new Question("Which of these is a valid switch statement expression type?",
+    				    List.of("float", "double", "String", "long"), 2, "Java-core"),
 
-        			    new Question("What does the 'else' clause with a loop do?",
-        			        List.of("Executes when loop breaks", "Always executes", "Executes when loop completes normally", "Never executes"), 2, "python-basic"),
+    				new Question("Which block executes when no switch case matches?",
+    				    List.of("else", "other", "default", "none"), 2, "Java-core"),
 
-        			    new Question("Which method converts a list to a tuple?",
-        			        List.of("list_to_tuple()", "tuple()", "convert()", "to_tuple()"), 1, "python-basic"),
+    				new Question("Which loop is best suited when the number of iterations is known?",
+    				    List.of("while loop", "for loop", "do-while loop", "switch loop"), 1, "Java-core"),
 
-        			    new Question("What is the output of: print(10 != 10)?",
-        			        List.of("True", "False", "Error", "None"), 1, "python-basic"),
+    				new Question("Which operator is used for equality comparison?",
+    				    List.of("=", "equals", "==", ">="), 2, "Java-core"),
 
-        			    new Question("Which operator is used for string formatting with f-strings?",
-        			        List.of("format", "str", "f", "print"), 2, "python-basic"),
+    				new Question("What is the output of: if(false) {System.out.print(1);} else {System.out.print(2);}?",
+    				    List.of("1", "2", "0", "Compilation error"), 1, "Java-core"),
 
-        			    new Question("What is the data type of [1, 2, 3]?",
-        			        List.of("tuple", "array", "list", "set"), 2, "python-basic"),
+    				new Question("What is the purpose of the else block?",
+    				    List.of("Runs when condition is true", "Runs when condition is false", "Runs always", "Ends the loop"), 1, "Java-core"),
 
-        			    new Question("What does the 'strip()' method do?",
-        			        List.of("Adds whitespace", "Splits string", "Removes whitespace", "Joins strings"), 2, "python-basic"),
+    				new Question("Which loop would you use to iterate through an array?",
+    				    List.of("switch", "foreach", "jump", "select"), 1, "Java-core"),
 
-        			    new Question("Which loop is guaranteed to execute at least once?",
-        			        List.of("while", "for", "Python doesn't have such loop", "do-while"), 2, "python-basic"),
+    				new Question("Which keyword marks an infinite loop intentionally?",
+    				    List.of("while(true)", "loop()", "for(endless)", "cycle"), 0, "Java-core"),
 
-        			    new Question("What is the result of: 'Python'.lower()?",
-        			        List.of("'PYTHON'", "'python'", "'Python'", "Error"), 1, "python-basic"),
+    				new Question("Which operator is logical AND?",
+    				    List.of("&", "&&", "||", "^"), 1, "Java-core"),
 
-        			    new Question("Which operator performs logical AND?",
-        			        List.of("&", "and", "&&", "AND"), 1, "python-basic"),
+    				new Question("Which operator is logical OR?",
+    				    List.of("&&", "||", "&", "|"), 1, "Java-core"),
 
-        			    new Question("What is the output of: print(type(5))?",
-        			        List.of("<class 'float'>", "<class 'int'>", "<class 'number'>", "<class 'integer'>"), 1, "python-basic"),
+    				new Question("Which loop condition determines exit?",
+    				    List.of("Loop counter", "Boolean expression", "Switch case", "Variable type"), 1, "Java-core"),
 
-        			    new Question("Which method finds the maximum value in a list?",
-        			        List.of("maximum()", "largest()", "max()", "biggest()"), 2, "python-basic"),
+    				new Question("Which keyword forces immediate exit from switch?",
+    				    List.of("stop", "exit", "break", "close"), 2, "Java-core"),
 
-        			    new Question("What does the 'end' parameter in print() control?",
-        			        List.of("When to end the program", "Line ending character", "What to print at the end", "Program termination"), 2, "python-basic"),
+    				new Question("What is the starting index in most loops?",
+    				    List.of("1", "0", "-1", "Depends on loop type"), 1, "Java-core"),
 
-        			    new Question("Which data type is used for true/false values?",
-        			        List.of("boolean", "int", "bool", "flag"), 2, "python-basic"),
+    				new Question("What will break do inside nested loops?",
+    				    List.of("Exit all loops", "Exit inner loop only", "Restart outer loop", "Exit program"), 1, "Java-core"),
 
-        			    new Question("What is the result of: 10 > 5 and 3 < 2?",
-        			        List.of("True", "False", "Error", "None"), 1, "python-basic"),
+    				new Question("Which statement is used for decision making?",
+    				    List.of("for", "switch", "if-else", "loop"), 2, "Java-core"),
 
-        			    new Question("Which function returns the length of a list?",
-        			        List.of("length()", "size()", "len()", "count()"), 2, "python-basic"),
+    				new Question("Which condition evaluates first in if-else ladder?",
+    				    List.of("else", "second if", "first if", "default"), 2, "Java-core"),
 
-        			    new Question("What is the output of: print(2 + 2 == 4)?",
-        			        List.of("False", "4", "True", "Error"), 2, "python-basic"),
+    				new Question("Which symbol denotes NOT operator?",
+    				    List.of("&", "|", "!", "~"), 2, "Java-core"),
 
-        			    new Question("Which operator performs membership test?",
-        			        List.of("member", "contains", "in", "has"), 2, "python-basic"),
+    				new Question("What does continue do inside a loop?",
+    				    List.of("Ends loop", "Skips to next iteration", "Restarts program", "Stops JVM"), 1, "Java-core"),
 
-        			    new Question("What does the 'split()' method return?",
-        			        List.of("single string", "tuple", "list of strings", "dictionary"), 2, "python-basic"),
+    				new Question("Which part of for loop runs after each iteration?",
+    				    List.of("Update expression", "Condition", "Initialization", "Return"), 0, "Java-core"),
 
-        			    new Question("Which keyword is used to define a constant?",
-        			        List.of("const", "constant", "Python doesn't have constants", "final"), 2, "python-basic"),
+    				new Question("Which part of for loop checks loop termination?",
+    				    List.of("Initialization", "Condition", "Update", "Body"), 1, "Java-core"),
 
-        			    new Question("What is the result of: bool('False')?",
-        			        List.of("False", "True", "Error", "None"), 1, "python-basic"),
+    				new Question("Which part of for loop runs first?",
+    				    List.of("Update", "Condition", "Initialization", "Break"), 2, "Java-core"),
 
-        			    new Question("Which method adds an element at specific position in list?",
-        			        List.of("append()", "add()", "insert()", "push()"), 2, "python-basic"),
+    				new Question("Which code creates an infinite loop?",
+    				    List.of("for(int i=0;i<10;i++)", "while(true)", "do{}while(false)", "if(true)"), 1, "Java-core"),
 
-        			    new Question("What is the output of: print(not True)?",
-        			        List.of("True", "False", "Error", "None"), 1, "python-basic"),
+    				new Question("Which statement handles multiple fixed values?",
+    				    List.of("if", "else", "switch", "continue"), 2, "Java-core"),
 
-        			    new Question("Which operator performs bitwise AND?",
-        			        List.of("and", "&", "&&", "AND"), 1, "python-basic"),
+    				new Question("Can switch work with char type?",
+    				    List.of("Yes", "No", "Only in Java 8+", "Only static char"), 0, "Java-core"),
 
-        			    new Question("What does the 'upper()' method do?",
-        			        List.of("Converts to lowercase", "Capitalizes first letter", "Converts to uppercase", "Makes title case"), 2, "python-basic"),
+    				new Question("Which expression is valid inside for loop?",
+    				    List.of("for(;;)", "for()", "for(endless)", "for(loop)"), 0, "Java-core"),
 
-        			    new Question("Which loop construct is used with an else clause?",
-        			        List.of("Only for", "Only while", "Both for and while", "Neither"), 2, "python-basic"),
+    				new Question("Which statement returns control to caller method?",
+    				    List.of("exit", "return", "stop", "break"), 1, "Java-core"),
 
-        			    new Question("What is the result of: 15 // 4?",
-        			        List.of("3.75", "4", "3", "3.0"), 2, "python-basic"),
+    				new Question("Which loop guarantees at least one execution?",
+    				    List.of("for", "while", "do-while", "foreach"), 2, "Java-core"),
 
-        			    new Question("Which function returns the smallest value?",
-        			        List.of("minimum()", "smallest()", "min()", "least()"), 2, "python-basic"),
+    				new Question("Which block is optional in if-else?",
+    				    List.of("if", "else", "Loop counter", "Condition"), 1, "Java-core"),
 
-        			    new Question("What is the output of: print('a' in 'apple')?",
-        			        List.of("False", "True", "Error", "None"), 1, "python-basic"),
+    				new Question("Which is evaluated only when previous if condition fails?",
+    				    List.of("switch", "else-if", "default", "case"), 1, "Java-core"),
 
-        			    new Question("Which data type is created using {}?",
-        			        List.of("list", "tuple", "dict or set", "array"), 2, "python-basic"),
+    				new Question("Which symbols denote conditional operator?",
+    				    List.of("?:", "??", "::", "@@"), 0, "Java-core"),
 
-        			    new Question("What does the 'replace()' method do?",
-        			        List.of("Changes data type", "Swaps variables", "Replaces substring", "Updates value"), 2, "python-basic"),
+    				new Question("What does i++ do?",
+    				    List.of("Decrements i", "Increments i", "Multiplies i", "Divides i"), 1, "Java-core"),
 
-        			    new Question("Which operator has the lowest precedence?",
-        			        List.of("and", "not", "or", "=="), 2, "python-basic"),
+    				new Question("Which loop is used to iterate through collections?",
+    				    List.of("while", "for-each", "switch", "jump"), 1, "Java-core"),
 
-        			    new Question("What is the result of: 4 ** 0.5?",
-        			        List.of("2", "0.5", "2.0", "1.0"), 2, "python-basic"),
+    				new Question("Which operator compares both value and type?",
+    				    List.of("=", "!=", "==", "==="), 2, "Java-core"),
 
-        			    new Question("Which method removes all elements from a list?",
-        			        List.of("remove()", "delete()", "clear()", "empty()"), 2, "python-basic"),
+    				new Question("What is the output of: while(false){System.out.println(\"A\");}?",
+    				    List.of("A", "Compilation error", "No output", "Runs infinitely"), 2, "Java-core"),
 
-        			    new Question("What is the output of: print(bool([]))?",
-        			        List.of("True", "False", "Error", "None"), 1, "python-basic"),
+    				new Question("Which variable controls loop progress?",
+    				    List.of("static variable", "loop counter", "switch label", "return value"), 1, "Java-core"),
 
-        			    new Question("Which operator performs identity comparison?",
-        			        List.of("==", "=", "is", "==="), 2, "python-basic"),
+    				new Question("Which statement ends only the current case.",
+    				    List.of("stop", "break", "return", "pass"), 1, "Java-core"),
 
-        			    new Question("What does the 'find()' method return if substring not found?",
-        			        List.of("0", "False", "-1", "None"), 2, "python-basic"),
+    				new Question("Which keyword is used in switch to define options?",
+    				    List.of("case", "if", "option", "check"), 0, "Java-core"),
 
-        			    new Question("Which keyword is used to exit a function?",
-        			        List.of("exit", "break", "return", "stop"), 2, "python-basic"),
+    				new Question("What will while(i<0) execute?",
+    				    List.of("Always", "Never if i>=0", "Twice", "Compiles but errors"), 1, "Java-core"),
 
-        			    new Question("What is the result of: 'hello'.upper()?",
-        			        List.of("'Hello'", "'hello'", "'HELLO'", "Error"), 2, "python-basic"),
+    				new Question("Which loop allows skipping initialization?",
+    				    List.of("for loop", "while loop", "do-while loop", "if-else"), 0, "Java-core"),
 
-        			    new Question("Which method returns the index of an element in list?",
-        			        List.of("find()", "search()", "index()", "locate()"), 2, "python-basic"),
+    				new Question("Which loop continues until condition becomes false?",
+    				    List.of("if", "while", "switch", "case"), 1, "Java-core"),
 
-        			    new Question("What is the output of: print(10 if 5>3 else 20)?",
-        			        List.of("20", "5", "10", "3"), 2, "python-basic"),
+    				new Question("Which statement tests multiple ranges?",
+    				    List.of("switch", "if-else", "break", "continue"), 1, "Java-core"),
 
-        			    new Question("Which operator performs floor division?",
-        			        List.of("/", "//", "%", "**"), 1, "python-basic"),
+    				new Question("Which case ends without break?",
+    				    List.of("fall-through", "exit-case", "next-case", "finish-case"), 0, "Java-core"),
 
-        			    new Question("What does the 'join()' method do?",
-        			        List.of("Splits strings", "Combines lists", "Joins strings with separator", "Merges dictionaries"), 2, "python-basic"),
+    				new Question("Which operator inverts boolean value?",
+    				    List.of("&", "|", "!", "%"), 2, "Java-core"),
 
-        			    new Question("Which data type is immutable and ordered?",
-        			        List.of("list", "dict", "tuple", "set"), 2, "python-basic"),
+    				new Question("Which loop syntax is correct?",
+    				    List.of("for(i=0;i<5;i++)", "for i<5()", "loop(i<5)", "for:loop"), 0, "Java-core"),
+    				new Question("Which logical operator returns true only if both conditions are true?",
+    					    List.of("||", "&&", "&", "!"), 1, "Java-core"),
 
-        			    new Question("What is the result of: 3 + 4 * 2 ** 2?",
-        			        List.of("28", "49", "19", "22"), 2, "python-basic"),
+    					new Question("Which operator is used for NOT equal comparison?",
+    					    List.of("!=", "==", "=", "<>"), 0, "Java-core"),
+    					
+    					new Question("Which keyword is used to prevent a method from being overridden in Java?",
+    					        List.of("static", "final", "private", "protected"), 1, "Java-core"),
 
-        			    new Question("x = 5\ny = 2\nprint(x ** y)",
-        			        List.of("10", "7", "25", "52"), 2, "python-basic"),
 
-        			    new Question("numbers = [1, 2, 3, 4, 5]\nprint(numbers[1:4])",
-        			        List.of("[1, 2, 3]", "[2, 3, 4]", "[2, 3, 4, 5]", "[1, 2, 3, 4]"), 1, "python-basic"),
+    					new Question("Which loop checks the condition before executing the block?",
+    					    List.of("do-while", "for", "switch", "if"), 1, "Java-core"),
+    					new Question("Which method is used to convert a string to an integer in Java?",
+    					        List.of("Integer.parseInt()", "String.toInt()", "Integer.toString()", "parse.Int()"), 0, "Java-core"),
 
-        			    new Question("x = 10\nif x > 5:\n    print('A')\nelif x > 8:\n    print('B')\nelse:\n    print('C')",
-        			        List.of("B", "C", "A", "Error"), 2, "python-basic"),
+    					new Question("Which operator is used to compare two object references in Java?",
+    					        List.of("equals()", "==", "compare()", "compareTo()"), 1, "Java-core"),
 
-        			    new Question("for i in range(3):\n    print(i, end=' ')",
-        			        List.of("1 2 3", "0 1 2", "0 1 2 3", "1 2"), 1, "python-basic"),
 
-        			    new Question("a = 'Hello'\nprint(a.lower())",
-        			        List.of("HELLO", "hello", "Hello", "Error"), 1, "python-basic"),
+    					new Question("Which keyword is used to define an alternative condition in if block?",
+    					    List.of("elseif", "else-if", "elif", "else if"), 1, "Java-core"),
 
-        			    new Question("x = 15\ny = 4\nprint(x // y)",
-        			        List.of("3.75", "3", "4", "3.0"), 1, "python-basic"),
+    					new Question("Which statement inside switch must have a constant value?",
+    					    List.of("case", "else", "if", "default"), 0, "Java-core"),
 
-        			    new Question("numbers = [1, 2, 3]\nnumbers.append(4)\nprint(len(numbers))",
-        			        List.of("3", "4", "5", "Error"), 1, "python-basic"),
+    					new Question("Which loop is best suited for reading input until user stops?",
+    					    List.of("for", "while", "switch", "case"), 1, "Java-core"),
 
-        			    new Question("i = 0\nwhile i < 3:\n    print(i)\n    i += 1",
-        			        List.of("1 2 3", "0 1 2", "0 1 2 3", "1 2"), 1, "python-basic"),
+    					new Question("Which operator is used in ternary operations?",
+    					    List.of("?:", "::", "??", "::?"), 0, "Java-core"),
 
-        			    new Question("x = 5\ny = '10'\nprint(x + int(y))",
-        			        List.of("510", "15", "Error", "15.0"), 1, "python-basic"),
+    					new Question("In which loop can initialization be optional?",
+    					    List.of("while", "do-while", "for", "switch"), 2, "Java-core"),
 
-        			    new Question("text = 'python'\nprint(text[1:4])",
-        			        List.of("pyt", "yth", "thon", "pyth"), 1, "python-basic"),
+    					new Question("Which symbol is used for OR logical operation?",
+    					    List.of("&&", "||", "!", "^"), 1, "Java-core"),
 
-        			    new Question("a = 10\nb = 5\nprint(a > b and b < 3)",
-        			        List.of("True", "False", "Error", "None"), 1, "python-basic"),
+    					new Question("Which statement is mandatory in a switch block?",
+    					    List.of("case", "default", "break", "none"), 3, "Java-core"),
 
-        			    new Question("for i in range(1, 5, 2):\n    print(i, end=' ')",
-        			        List.of("1 2 3 4", "1 3", "1 3 5", "2 4"), 1, "python-basic"),
+    					new Question("Which operator checks if both conditions are false?",
+    					    List.of("!", "||", "&&", "=="), 1, "Java-core"),
 
-        			    new Question("x = [1, 2, 3]\ny = x\nprint(y is x)",
-        			        List.of("False", "True", "Error", "None"), 1, "python-basic"),
+    					new Question("Which block executes only if if-condition is false?",
+    					    List.of("else", "switch", "default", "case"), 0, "Java-core"),
 
-        			    new Question("age = 20\nresult = 'Adult' if age >= 18 else 'Minor'\nprint(result)",
-        			        List.of("Minor", "Adult", "Error", "None"), 1, "python-basic"),
+    					new Question("What does 'break' inside a switch do?",
+    					    List.of("Ends switch", "Skips next case", "Exits program", "Restarts loop"), 0, "Java-core"),
 
-        			    new Question("numbers = [1, 2, 3, 4, 5]\nprint(numbers[-1])",
-        			        List.of("1", "5", "4", "Error"), 1, "python-basic"),
+    					new Question("Which loop is commonly used for menu-driven programs?",
+    					    List.of("for", "switch", "do-while", "foreach"), 2, "Java-core"),
 
-        			    new Question("x = 7\nif x % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')",
-        			        List.of("Even", "Odd", "Error", "None"), 1, "python-basic"),
+    					new Question("Which loop is better for reading a file until EOF?",
+    					    List.of("for", "while", "switch", "if"), 1, "Java-core"),
 
-        			    new Question("s = 'hello'\nprint(s.upper())",
-        			        List.of("hello", "HELLO", "Hello", "ERROR"), 1, "python-basic"),
+    					new Question("What is true about nested if statements?",
+    					    List.of("Not allowed", "Allowed", "Cause compile error", "Execute in parallel"), 1, "Java-core"),
 
-        			    new Question("a = 10\nb = 3\nprint(a % b)",
-        			        List.of("3", "1", "0", "3.33"), 1, "python-basic"),
+    					new Question("Which operator checks if two values are unequal?",
+    					    List.of("==", "!=", "<=", "="), 1, "Java-core"),
 
-        			    new Question("lst = [1, 2, 3]\nlst.insert(1, 5)\nprint(lst)",
-        			        List.of("[5, 1, 2, 3]", "[1, 5, 2, 3]", "[1, 2, 5, 3]", "Error"), 1, "python-basic"),
+    					new Question("Which is a valid switch data type?",
+    					    List.of("boolean", "String", "float", "double"), 1, "Java-core"),
 
-        			    new Question("count = 0\nwhile count < 3:\n    print(count)\n    count += 1\nelse:\n    print('Done')",
-        			        List.of("0 1 2", "0 1 2 Done", "1 2 3 Done", "Error"), 1, "python-basic"),
+    					new Question("What happens if break is missing in a switch case?",
+    					    List.of("Compilation error", "Fall-through", "Exit program", "Restart JVM"), 1, "Java-core"),
 
-        			    new Question("x = '5'\ny = 2\nprint(x * y)",
-        			        List.of("7", "55", "52", "Error"), 1, "python-basic"),
+    					new Question("Which operator returns true if any one of the conditions is true?",
+    					    List.of("&&", "||", "==", "!="), 1, "Java-core"),
 
-        			    new Question("text = 'programming'\nprint(text.find('g'))",
-        			        List.of("0", "3", "10", "2"), 1, "python-basic"),
+    					new Question("Which keyword is used to continue to the next loop cycle?",
+    					    List.of("jump", "exit", "continue", "skip"), 2, "Java-core"),
 
-        			    new Question("a = True\nb = False\nprint(not a or b)",
-        			        List.of("True", "False", "Error", "None"), 1, "python-basic"),
+    					new Question("In for loop, which part is optional?",
+    					    List.of("Initialization", "Condition", "Update", "All of these"), 3, "Java-core"),
 
-        			    new Question("for i in range(5, 0, -1):\n    print(i, end=' ')",
-        			        List.of("1 2 3 4 5", "5 4 3 2 1", "5 4 3 2", "0 1 2 3 4"), 1, "python-basic"),
+    					new Question("Which operator is used to compare values?",
+    					    List.of("=", "==", "===", "<"), 1, "Java-core"),
 
-        			    new Question("x = [1, 2]\ny = [1, 2]\nprint(x == y)",
-        			        List.of("False", "True", "Error", "None"), 1, "python-basic"),
+    					new Question("Which is a valid if syntax?",
+    					    List.of("if condition {}", "if (condition) {}", "if:condition{}", "if=>{}"), 1, "Java-core"),
 
-        			    new Question("num = 25\nif num > 10 and num < 30:\n    print('In range')\nelse:\n    print('Out of range')",
-        			        List.of("Out of range", "In range", "Error", "None"), 1, "python-basic"),
+    					new Question("Which loop executes until a condition becomes false?",
+    					    List.of("switch", "for", "if", "case"), 1, "Java-core"),
 
-        			    new Question("numbers = [5, 2, 8, 1]\nprint(min(numbers))",
-        			        List.of("2", "1", "5", "8"), 1, "python-basic"),
+    					new Question("Which statement evaluates multiple conditions sequentially?",
+    					    List.of("switch-case", "for-loop", "if-else-if ladder", "break-case"), 2, "Java-core"),
 
-        			    new Question("x = 10\ny = '20'\nprint(str(x) + y)",
-        			        List.of("30", "1020", "Error", "1020.0"), 1, "python-basic"),
+    					new Question("Which is the entry-controlled loop?",
+    					    List.of("do-while", "foreach", "while", "switch"), 2, "Java-core"),
 
-        			    new Question("s = 'hello world'\nprint(s.split())",
-        			        List.of("['hello world']", "['hello', 'world']", "'hello world'", "Error"), 1, "python-basic"),
+    					new Question("Which block is optional in switch-case?",
+    					    List.of("case", "break", "default", "switch"), 2, "Java-core"),
 
-        			    new Question("a = 15\nb = 4\nprint(a / b)",
-        			        List.of("3", "3.75", "3.0", "4"), 1, "python-basic"),
+    					new Question("Which operator is used for short-circuit AND?",
+    					    List.of("&", "&&", "|", "||"), 1, "Java-core"),
 
-        			    new Question("lst = [1, 2, 3]\nlst.pop()\nprint(lst)",
-        			        List.of("[2, 3]", "[1, 2]", "[1, 3]", "Error"), 1, "python-basic"),
+    					new Question("Which statement is executed regardless of all conditions?",
+    					    List.of("default", "case", "else", "break"), 0, "Java-core"),
 
-        			    new Question("i = 5\nwhile i > 0:\n    print(i)\n    i -= 1\n    if i == 2:\n        break",
-        			        List.of("5 4 3 2", "5 4 3", "5 4", "5 4 3 2 1"), 1, "python-basic"),
+    					new Question("Which loop is suitable for indefinite repetitions?",
+    					    List.of("for", "while", "switch", "case"), 1, "Java-core"),
 
-        			    new Question("x = 3.7\nprint(round(x))",
-        			        List.of("3", "4", "3.7", "3.0"), 1, "python-basic"),
+    					new Question("Which operator negates a boolean value?",
+    					    List.of("!", "~", "-", "&"), 0, "Java-core"),
 
-        			    new Question("text = 'PYTHON'\nprint(text.lower())",
-        			        List.of("PYTHON", "python", "Python", "Error"), 1, "python-basic"),
+    					new Question("What does 'i--' do?",
+    					    List.of("Increments i", "Decrements i", "Multiplies i", "Assigns i to zero"), 1, "Java-core"),
 
-        			    new Question("a = 8\nb = 3\nprint(a // b + a % b)",
-        			        List.of("3", "4", "5", "2"), 1, "python-basic"),
+    					new Question("Which operator checks relational comparison?",
+    					    List.of("++", "--", "<=", "%"), 2, "Java-core"),
 
-        			    new Question("colors = ['red', 'green', 'blue']\nprint('red' in colors)",
-        			        List.of("False", "True", "Error", "None"), 1, "python-basic"),
+    					new Question("Which keyword is used inside loop to end its execution?",
+    					    List.of("finish", "stop", "break", "exit"), 2, "Java-core"),
 
-        			    new Question("x = 0\nfor i in range(3):\n    x += i\nprint(x)",
-        			        List.of("0", "3", "6", "1"), 1, "python-basic"),
+    					new Question("Which statement chooses between multiple fixed values?",
+    					    List.of("if", "switch", "else", "while"), 1, "Java-core"),
 
-        			    new Question("a = [1, 2]\nb = a.copy()\nprint(b is a)",
-        			        List.of("True", "False", "Error", "None"), 1, "python-basic"),
+    					new Question("Which operator is used for XOR?",
+    					    List.of("&", "~", "^", "|"), 2, "Java-core"),
 
-        			    new Question("score = 85\nif score >= 90:\n    grade = 'A'\nelif score >= 80:\n    grade = 'B'\nelse:\n    grade = 'C'\nprint(grade)",
-        			        List.of("A", "B", "C", "Error"), 1, "python-basic"),
+    					new Question("Which operator checks greater than?",
+    					    List.of("<", "==", ">", "<="), 2, "Java-core"),
 
-        			    new Question("numbers = [1, 2, 3, 4, 5]\nprint(sum(numbers))",
-        			        List.of("10", "15", "5", "Error"), 1, "python-basic"),
+    					new Question("Which loop condition executes zero or more times?",
+    					    List.of("do-while", "while", "switch", "case"), 1, "Java-core"),
 
-        			    new Question("x = '10'\ny = 5\nprint(int(x) + y)",
-        			        List.of("105", "15", "Error", "15.0"), 1, "python-basic"),
+    					new Question("Which loop condition executes one or more times?",
+    					    List.of("do-while", "while", "for", "foreach"), 0, "Java-core"),
 
-        			    new Question("s = ' hello '\nprint(s.strip())",
-        			        List.of("' hello'", "'hello '", "'hello'", "' hello '"), 1, "python-basic"),
+    					new Question("Which loop type allows multiple variables in initialization?",
+    					    List.of("for", "while", "switch", "do-while"), 0, "Java-core"),
 
-        			    new Question("a = 12\nb = 5\nprint(a & b)",
-        			        List.of("17", "4", "7", "Error"), 1, "python-basic"),
+    					new Question("Which part of for loop is executed after each iteration?",
+    					    List.of("Initialization", "Condition check", "Update expression", "Break"), 2, "Java-core"),
 
-        			    new Question("lst = [3, 1, 4, 2]\nlst.sort()\nprint(lst)",
-        			        List.of("[3, 1, 4, 2]", "[1, 2, 3, 4]", "[4, 3, 2, 1]", "Error"), 1, "python-basic"),
+    					new Question("Which operator verifies less than?",
+    					    List.of("<", ">", "!=", ">="), 0, "Java-core"),
 
-        			    new Question("count = 0\nwhile True:\n    count += 1\n    if count >= 3:\n        break\nprint(count)",
-        			        List.of("2", "3", "1", "0"), 1, "python-basic"),
+    					new Question("What is required in for loop condition?",
+    					    List.of("Integer", "Boolean expression", "String", "Float"), 1, "Java-core"),
 
-        			    new Question("x = 2.5\nprint(int(x))",
-        			        List.of("3", "2", "2.5", "2.0"), 1, "python-basic"),
+    					new Question("Which statement stops loop execution?",
+    					    List.of("continue", "break", "next", "switch"), 1, "Java-core"),
 
-        			    new Question("text = 'Python Programming'\nprint(text.count('m'))",
-        			        List.of("1", "2", "3", "0"), 1, "python-basic"),
+    					new Question("Which allows executing a block when no if-condition is true?",
+    					    List.of("else", "switch", "default", "break"), 0, "Java-core"),
 
-        			    new Question("a = 6\nb = 2\nprint(a ** b // a)",
-        			        List.of("3", "6", "12", "36"), 1, "python-basic"),
+    					new Question("Which statement supports fall-through behavior?",
+    					    List.of("if", "while", "switch-case", "for"), 2, "Java-core"),
 
-        			    new Question("fruits = ['apple', 'banana', 'cherry']\nprint(fruits.index('banana'))",
-        			        List.of("0", "1", "2", "Error"), 1, "python-basic"),
+    					new Question("Which loop structure contains initialization, condition, update in one line?",
+    					    List.of("for", "while", "do-while", "foreach"), 0, "Java-core"),
 
-        			    new Question("total = 0\nfor i in range(1, 6):\n    if i % 2 == 0:\n        continue\n    total += i\nprint(total)",
-        			        List.of("6", "9", "15", "3"), 1, "python-basic")
+    					new Question("Which statement is evaluated only when the previous condition fails?",
+    					    List.of("if", "else-if", "switch", "continue"), 1, "Java-core")
+
+
         			
             ));
 
         		
         		courseQuestions.put("C-C++", List.of(
-        			    new Question("What is a class in C++?",
-        			        List.of("A user-defined data type", "A built-in data type", "A function", "A memory address"), 0, "C-C++"),
+        			    
+        				new Question("Which keyword is used to define a class in C++?",
+        					    List.of("object", "class", "structure", "type"), 1, "C-C++"),
 
-        			    new Question("What is an object in C++?",
-        			        List.of("A blueprint of a class", "An instance of a class", "A function member", "A data type"), 1, "C-C++"),
+        					new Question("What is an instance of a class called?",
+        					    List.of("method", "object", "module", "package"), 1, "C-C++"),
 
-        			    new Question("Which keyword is used to create a class in C++?",
-        			        List.of("object", "new", "class", "struct"), 2, "C-C++"),
+        					new Question("Which feature binds data and functions together?",
+        					    List.of("Inheritance", "Encapsulation", "Abstraction", "Polymorphism"), 1, "C-C++"),
 
-        			    new Question("What is data abstraction in C++?",
-        			        List.of("Showing all details", "Memory management", "Function overloading", "Hiding implementation details"), 3, "C-C++"),
+        					new Question("Which concept allows using the same function name with different parameters?",
+        					    List.of("Overloading", "Overriding", "Shadowing", "Inline function"), 0, "C-C++"),
 
-        			    new Question("How many objects can be created from a single class?",
-        			        List.of("Exactly 10", "Only one", "Maximum 100", "As many as needed"), 3, "C-C++"),
+        					new Question("Which keyword is used to inherit a class in C++?",
+        					    List.of("inherits", "extends", "public", "base"), 2, "C-C++"),
 
-        			    new Question("What is a constructor?",
-        			        List.of("A normal function", "A special member function", "A friend function", "A destructor function"), 1, "C-C++"),
+        					new Question("Which is invoked when an object is created?",
+        					    List.of("Destructor", "Constructor", "Virtual function", "Template"), 1, "C-C++"),
 
-        			    new Question("When is a constructor called?",
-        			        List.of("When object is created", "When object is destroyed", "When program ends", "When function returns"), 0, "C-C++"),
+        					new Question("Which symbol represents scope resolution?",
+        					    List.of("::", "->", ".", ":"), 0, "C-C++"),
 
-        			    new Question("What is a default constructor?",
-        			        List.of("Constructor with no parameters", "Constructor with all parameters", "Copy constructor", "Destructor"), 0, "C-C++"),
+        					new Question("Which function automatically destroys an object?",
+        					    List.of("Destructor", "Constructor", "Free()", "Delete()"), 0, "C-C++"),
 
-        			    new Question("What is a parameterized constructor?",
-        			        List.of("Constructor with parameters", "Copy constructor", "Static constructor", "Constructor without parameters"), 0, "C-C++"),
+        					new Question("Which access specifier allows access only inside the class?",
+        					    List.of("public", "private", "protected", "global"), 1, "C-C++"),
 
-        			    new Question("What is a copy constructor?",
-        			        List.of("Copies files", "Initializes object from another object", "Allocates memory", "Destroys objects"), 1, "C-C++"),
+        					new Question("Which access specifier is used for inheritance chain?",
+        					    List.of("public", "global", "friend", "virtual"), 0, "C-C++"),
 
-        			    new Question("Can constructors be overloaded?",
-        			        List.of("No", "Only in derived classes", "Only with static keyword", "Yes"), 3, "C-C++"),
+        					new Question("What is a class?",
+        					    List.of("Variable", "Object", "User-defined data type", "Function"), 2, "C-C++"),
 
-        			    new Question("What is constructor chaining?",
-        			        List.of("Calling one constructor from another", "Linking multiple classes", "Destroying constructors", "Memory allocation"), 0, "C-C++"),
+        					new Question("Which function has the same name as the class?",
+        					    List.of("Constructor", "Destructor", "Getter", "Setter"), 0, "C-C++"),
 
-        			    new Question("Can a constructor be virtual?",
-        			        List.of("Only in base class", "Yes", "Only with parameters", "No"), 3, "C-C++"),
+        					new Question("Which operator is used to access class members?",
+        					    List.of(".", ":", "::", "->"), 0, "C-C++"),
 
-        			    new Question("What is a conversion constructor?",
-        			        List.of("Constructor with single parameter", "Destructor", "Constructor with no parameters", "Copy constructor"), 0, "C-C++"),
+        					new Question("Which operator accesses members using pointer object?",
+        					    List.of("::", ".", "->", ":"), 2, "C-C++"),
 
-        			    new Question("What is a destructor?",
-        			        List.of("Initializes objects", "Cleans up when object is destroyed", "Creates objects", "Copies objects"), 1, "C-C++"),
+        					new Question("Which keyword prevents inheritance?",
+        					    List.of("stop", "final", "sealed", "private"), 1, "C-C++"),
 
-        			    new Question("When is a destructor called?",
-        			        List.of("During compilation", "When program starts", "When object goes out of scope", "When object is created"), 2, "C-C++"),
+        					new Question("Which keyword grants access to private members?",
+        					    List.of("protected", "friend", "virtual", "inline"), 1, "C-C++"),
 
-        			    new Question("Can destructors take parameters?",
-        			        List.of("No", "Only in base class", "Only one parameter", "Yes"), 0, "C-C++"),
+        					new Question("Which concept hides internal details?",
+        					    List.of("Encapsulation", "Abstraction", "Polymorphism", "Composition"), 1, "C-C++"),
 
-        			    new Question("Can destructors be overloaded?",
-        			        List.of("Only with different names", "Yes", "Only in derived classes", "No"), 3, "C-C++"),
+        					new Question("C++ supports which type of inheritance?",
+        					    List.of("Single only", "Multiple only", "Hybrid", "Single, Multiple, Multilevel"), 3, "C-C++"),
 
-        			    new Question("What is the syntax for destructor?",
-        			        List.of("ClassName~()", "~ClassName()", "!ClassName()", "ClassName!()"), 1, "C-C++"),
+        					new Question("Which method is called when object goes out of scope?",
+        					    List.of("Destructor", "Constructor", "Overloaded operator", "Finalizer"), 0, "C-C++"),
 
-        			    new Question("Can destructor be virtual?",
-        			        List.of("Yes", "No", "Only in base class", "Only with parameters"), 0, "C-C++"),
+        					new Question("Which symbol represents pointer to member access?",
+        					    List.of("->", ".*", "*.", "::"), 1, "C-C++"),
 
-        			    new Question("What is 'this' pointer?",
-        			        List.of("Pointer to static member", "Pointer to function", "Pointer to current object", "Pointer to base class"), 2, "C-C++"),
+        					new Question("Which type of function is declared with virtual keyword?",
+        					    List.of("Inline", "Abstract", "Virtual", "Static"), 2, "C-C++"),
 
-        			    new Question("When is 'this' pointer available?",
-        			        List.of("In static functions", "In non-static member functions", "In global functions", "In main function"), 1, "C-C++"),
+        					new Question("Which OOP concept allows creating new class from existing class?",
+        					    List.of("Polymorphism", "Encapsulation", "Inheritance", "Abstraction"), 2, "C-C++"),
 
-        			    new Question("What is the type of 'this' pointer?",
-        			        List.of("int*", "ClassName*", "const char*", "void*"), 1, "C-C++"),
+        					new Question("Which is used for dynamic memory allocation?",
+        					    List.of("malloc()", "alloc()", "new", "create()"), 2, "C-C++"),
 
-        			    new Question("Can 'this' pointer be modified?",
-        			        List.of("No, it's constant", "Only in derived classes", "Yes", "Only in static functions"), 0, "C-C++"),
+        					new Question("Which is the opposite of 'new'?",
+        					    List.of("destroy", "free", "delete", "remove"), 2, "C-C++"),
 
-        			    new Question("What is the main use of 'this' pointer?",
-        			        List.of("To refer to current object", "To call static functions", "To allocate memory", "To delete objects"), 0, "C-C++"),
-        			    new Question("What is a static member variable?",
-        			            List.of("Constant value", "Shared by all objects", "Unique to each object", "Temporary variable"), 1, "C-C++"),
+        					new Question("Which method cannot return a value?",
+        					    List.of("Constructor", "Regular method", "Static method", "Friend function"), 0, "C-C++"),
 
-        			        new Question("How is static member declared?",
-        			            List.of("With const keyword", "With static keyword", "With virtual keyword", "With friend keyword"), 1, "C-C++"),
+        					new Question("Which cannot be inherited?",
+        					    List.of("Private members", "Public members", "Protected members", "Constructors"), 3, "C-C++"),
 
-        			        new Question("Where are static members stored?",
-        			            List.of("Stack", "Heap", "Data segment", "Register"), 2, "C-C++"),
+        					new Question("Which defines a blueprint for objects?",
+        					    List.of("Function", "Namespace", "Class", "Header"), 2, "C-C++"),
 
-        			        new Question("Can static members be accessed without object?",
-        			            List.of("Yes", "Only in derived classes", "Only in same file", "No"), 0, "C-C++"),
+        					new Question("Which method is used to initialize data members?",
+        					    List.of("Destructor", "Constructor", "Operator", "Macro"), 1, "C-C++"),
 
-        			        new Question("What is a static member function?",
-        			            List.of("Function that can access only static members", "Virtual function", "Friend function", "Function that can access all members"), 0, "C-C++"),
+        					new Question("Which C++ feature enables runtime method binding?",
+        					    List.of("Static binding", "Function overloading", "Virtual functions", "Inline functions"), 2, "C-C++"),
 
-        			        new Question("Can static functions use 'this' pointer?",
-        			            List.of("Only with parameters", "No", "Yes", "Only in base class"), 1, "C-C++"),
+        					new Question("Which keyword is used to reuse class methods?",
+        					    List.of("inherit", "extends", "public", "virtual"), 3, "C-C++"),
 
-        			        new Question("What is an enum in C++?",
-        			            List.of("Pointer type", "String type", "User-defined type with named constants", "Floating point type"), 2, "C-C++"),
+        					new Question("Which operator can be overloaded?",
+        					    List.of("+", "=", "::", "."), 0, "C-C++"),
 
-        			        new Question("How is enum declared?",
-        			            List.of("EnumName enum {values};", "enum EnumName {values};", "values enum EnumName;", "enum {values} EnumName;"), 1, "C-C++"),
+        					new Question("Which function cannot be virtual?",
+        					    List.of("Destructor", "Constructor", "Member function", "Override function"), 1, "C-C++"),
 
-        			        new Question("What is the default underlying type of enum?",
-        			            List.of("float", "double", "int", "char"), 2, "C-C++"),
+        					new Question("What is an abstract class?",
+        					    List.of("Class with no functions", "Class with at least one pure virtual function", "Class with objects", "Class with destructor"), 1, "C-C++"),
 
-        			        new Question("What are scoped enums (enum class)?",
-        			            List.of("Enums with inheritance", "Enums with functions", "Enums with scope", "Enums without values"), 2, "C-C++"),
+        					new Question("Which is used to declare pure virtual function?",
+        					    List.of("= 1", "= 0", "= null", "virtual only"), 1, "C-C++"),
 
-        			        new Question("Can enums have duplicate values?",
-        			            List.of("Yes", "Only with same name", "Only in different enums", "No"), 0, "C-C++"),
+        					new Question("Which type of inheritance has one base and two derived classes?",
+        					    List.of("Hierarchical", "Multiple", "Hybrid", "Multilevel"), 0, "C-C++"),
 
-        			        new Question("What are access specifiers in C++?",
-        			            List.of("public, private, protected", "static, const, virtual", "new, delete, sizeof", "int, float, char"), 0, "C-C++"),
+        					new Question("What is function overloading?",
+        					    List.of("Same name, different parameters", "Same name, same parameters", "Different classes", "Multiple return types only"), 0, "C-C++"),
 
-        			        new Question("What is the default access for class members?",
-        			            List.of("public", "protected", "private", "package"), 2, "C-C++"),
+        					new Question("What keyword is used for multiple inheritance?",
+        					    List.of("base", "extends", "public", "multiple"), 2, "C-C++"),
 
-        			        new Question("What is the default access for struct members?",
-        			            List.of("public", "private", "protected", "package"), 0, "C-C++"),
+        					new Question("Which allows object-to-object copy?",
+        					    List.of("Copy constructor", "Destructor", "Virtual method", "Static method"), 0, "C-C++"),
 
-        			        new Question("What can access private members?",
-        			            List.of("Only member functions", "Other classes", "Global functions", "Any function"), 0, "C-C++"),
+        					new Question("Which values are private by default in C++ classes?",
+        					    List.of("Class members", "Struct members", "Namespace members", "Global variables"), 0, "C-C++"),
 
-        			        new Question("What can access protected members?",
-        			            List.of("Global functions", "Only member functions", "Any class", "Member functions and derived classes"), 3, "C-C++"),
+        					new Question("Which keyword restricts method modification?",
+        					    List.of("static", "final", "const", "mutable"), 2, "C-C++"),
 
-        			        new Question("What is a friend function?",
-        			            List.of("Static function", "Function that can access private members", "Virtual function", "Constructor"), 1, "C-C++"),
+        					new Question("Which operator creates object dynamically?",
+        					    List.of("new", "malloc", "alloc", "create"), 0, "C-C++"),
 
-        			        new Question("Can friend functions be inherited?",
-        			            List.of("Only with virtual", "Only in base class", "Yes", "No"), 3, "C-C++"),
+        					new Question("What is a destructor identifier?",
+        					    List.of("~ClassName()", "ClassName()", "!ClassName()", "deleteClass()"), 0, "C-C++"),
 
-        			        new Question("What is a nested class?",
-        			            List.of("Class within a class", "Abstract class", "Template class", "Class with inheritance"), 0, "C-C++"),
+        					new Question("Which cannot be overloaded?",
+        					    List.of(".", "::", "->", "[]"), 0, "C-C++"),
 
-        			        new Question("What is an abstract class?",
-        			            List.of("Class with pure virtual function", "Class with friend functions", "Class with no members", "Class with only static members"), 0, "C-C++"),
+        					new Question("Which method copies data from one object to another?",
+        					    List.of("Constructor", "Copy constructor", "Destructor", "Static constructor"), 1, "C-C++"),
 
-        			        new Question("What is a pure virtual function?",
-        			            List.of("Function with no body", "Function with = 0", "Static function", "Friend function"), 1, "C-C++"),
+        					new Question("Which allows same operation on different objects?",
+        					    List.of("Encapsulation", "Polymorphism", "Abstraction", "Inheritance"), 1, "C-C++"),
 
-        			        new Question("How is object created dynamically?",
-        			            List.of("Using new operator", "Using malloc", "Using alloc", "Using create"), 0, "C-C++"),
+        					new Question("Which operator is used in inheritance?",
+        					    List.of("::", ":", "->", "public/private/protected"), 3, "C-C++"),
 
-        			        new Question("How is dynamic object destroyed?",
-        			            List.of("Using delete operator", "Using free", "Using destroy", "Using remove"), 0, "C-C++"),
+        					new Question("Which class cannot be instantiated?",
+        					    List.of("Static class", "Abstract class", "Base class", "Friend class"), 1, "C-C++"),
 
-        			        new Question("What is RAII in C++?",
-        			            List.of("Resource Acquisition Is Initialization", "Register Allocation Instruction", "Runtime Allocation Information", "Random Access Iterator Interface"), 0, "C-C++"),
+        					new Question("Which concept allows hiding implementation details?",
+        					    List.of("Abstraction", "Polymorphism", "Inheritance", "Overloading"), 0, "C-C++"),
 
-        			        new Question("What is object slicing?",
-        			            List.of("When derived object assigned to base object", "When memory is allocated", "When object is destroyed", "When constructor fails"), 0, "C-C++"),
-        			        new Question("What is a delegating constructor?",
-        			                List.of("Constructor that deletes objects", "Constructor that calls another constructor", "Static constructor", "Virtual constructor"), 1, "C-C++"),
+        					new Question("Which object-oriented concept means many forms?",
+        					    List.of("Encapsulation", "Polymorphism", "Abstraction", "Static binding"), 1, "C-C++"),
+        					new Question("Which feature allows multiple functions with the same name but different parameters in C++?",
+        					        List.of("Encapsulation", "Abstraction", "Function Overloading", "Operator Overloading"), 2, "C-C++"),
 
-        			            new Question("What is an explicit constructor?",
-        			                List.of("Prevents implicit conversions", "Makes constructor virtual", "Allows all conversions", "Makes constructor static"), 0, "C-C++"),
+        					new Question("Which OOP concept is implemented using virtual functions?",
+        					        List.of("Compile-time polymorphism", "Runtime polymorphism", "Encapsulation", "Abstraction"), 1, "C-C++"),
 
-        			            new Question("Can constructor be private?",
-        			                List.of("Yes", "Only in abstract classes", "Only with friend", "No"), 0, "C-C++"),
+        					new Question("Which access specifier makes class members accessible only within the same class?",
+        					        List.of("public", "protected", "private", "global"), 2, "C-C++"),
 
-        			            new Question("What is a move constructor?",
-        			                List.of("Copies all data", "Allocates new memory", "Transfers resources from temporary object", "Destroys old object"), 2, "C-C++"),
+        					new Question("Which symbol is used to define scope resolution in C++?",
+        					        List.of("::", "->", ".", ":"), 0, "C-C++"),
 
-        			            new Question("Where are static variables initialized?",
-        			                List.of("Outside the class", "Inside constructor", "In main function", "In destructor"), 0, "C-C++"),
+        					new Question("What type of inheritance forms a diamond problem in C++?",
+        					        List.of("Single", "Hybrid", "Multiple", "Multilevel"), 2, "C-C++"),
 
-        			            new Question("When are static variables initialized?",
-        			                List.of("Before main() function", "When first used", "When object is created", "When program ends"), 0, "C-C++"),
+        					new Question("Which keyword prevents a class from being inherited?",
+        					        List.of("stop", "sealed", "final", "closed"), 2, "C-C++"),
 
-        			            new Question("Can static member be constant?",
-        			                List.of("Yes", "Only in derived classes", "Only with virtual", "No"), 0, "C-C++"),
+        					new Question("Which function is called automatically when an object goes out of scope?",
+        					        List.of("constructor", "destructor", "initializer", "eraser"), 1, "C-C++"),
 
-        			            new Question("What is static object?",
-        			                List.of("Object with static storage duration", "Temporary object", "Constant object", "Object that cannot move"), 0, "C-C++"),
+        					new Question("Which constructor is invoked when an object is copied?",
+        					        List.of("Default constructor", "Copy constructor", "Move constructor", "Conversion constructor"), 1, "C-C++"),
 
-        			            new Question("Can enums be used in switch statements?",
-        			                List.of("Only scoped enums", "No", "Only with default", "Yes"), 3, "C-C++"),
+        					new Question("Which keyword is used to allocate memory dynamically in C++?",
+        					        List.of("alloc", "malloc", "new", "create"), 2, "C-C++"),
 
-        			            new Question("What is enum forward declaration?",
-        			                List.of("Declaring enum without values", "Declaring enum in function", "Declaring enum with values", "Declaring enum in class"), 0, "C-C++"),
+        					new Question("Which operator must be overloaded to use objects with cout?",
+        					        List.of(">>", "<<", "==", "()"), 1, "C-C++"),
 
-        			            new Question("Can enum values be explicitly set?",
-        			                List.of("Yes", "Only first value", "No", "Only last value"), 0, "C-C++"),
+        					new Question("What is used to access members of an object when using a pointer?",
+        					        List.of(".", "::", "->", ":"), 2, "C-C++"),
 
-        			            new Question("What is the size of empty enum?",
-        			                List.of("Implementation defined", "1 byte", "4 bytes", "0 bytes"), 0, "C-C++"),
+        					new Question("Which method is used to free memory allocated with new?",
+        					        List.of("delete", "free", "destroy", "dispose"), 0, "C-C++"),
 
-        			            new Question("Can 'this' pointer be null?",
-        			                List.of("Only in static functions", "Yes always", "No in valid code", "Only in destructor"), 2, "C-C++"),
+        					new Question("Which class is used as a base class for all exceptions in C++?",
+        					        List.of("std::exception", "std::error", "std::runtime", "base_error"), 0, "C-C++"),
 
-        			            new Question("How to return current object from method?",
-        			                List.of("return *this;", "return this;", "return obj;", "return &this;"), 0, "C-C++"),
+        					new Question("Which concept hides internal details and exposes essential features?",
+        					        List.of("Encapsulation", "Abstraction", "Polymorphism", "Overloading"), 1, "C-C++"),
 
-        			            new Question("Can 'this' be used in initialization list?",
-        			                List.of("No", "Only with static", "Yes", "Only in base class"), 2, "C-C++"),
+        					new Question("Which keyword is used to call a base class constructor?",
+        					        List.of("parent", "base", "super", "None (use initializer list)"), 3, "C-C++"),
 
-        			            new Question("What is virtual destructor?",
-        			                List.of("Ensures proper destruction of derived objects", "Faster destruction", "Automatic destruction", "Static destruction"), 0, "C-C++"),
+        					new Question("Which type of inheritance involves one base class and multiple derived classes?",
+        					        List.of("Hierarchical", "Hybrid", "Multiple", "Multilevel"), 0, "C-C++"),
 
-        			            new Question("When is virtual destructor needed?",
-        			                List.of("When deleting through base pointer", "Never", "Always", "Only with static members"), 0, "C-C++"),
+        					new Question("Which keyword is used to define an abstract class in C++?",
+        					        List.of("abstract", "virtual", "pure", "sealed"), 1, "C-C++"),
 
-        			            new Question("Can destructor throw exception?",
-        			                List.of("Not recommended", "Always", "Never", "Only in debug mode"), 0, "C-C++"),
+        					new Question("Which statement creates a constant object?",
+        					        List.of("const obj;", "const Class obj;", "Class const obj;", "Both B and C"), 3, "C-C++"),
 
-        			            new Question("What is composition?",
-        			                List.of("Is-a relationship", "Has-a relationship", "Inherits relationship", "Uses relationship"), 1, "C-C++"),
+        					new Question("Which member function cannot be overloaded?",
+        					        List.of("main()", "constructors", "destructors", "static functions"), 2, "C-C++"),
 
-        			            new Question("What is aggregation?",
-        			                List.of("Weak has-a relationship", "Strong has-a relationship", "Uses relationship", "Is-a relationship"), 0, "C-C++"),
+        					new Question("What is used to implement late binding?",
+        					        List.of("Function overloading", "Templates", "Virtual functions", "Friend functions"), 2, "C-C++"),
 
-        			            new Question("What is association?",
-        			                List.of("Uses relationship", "Is-a relationship", "Contains relationship", "Has-a relationship"), 0, "C-C++"),
+        					new Question("Which keyword allows access to private members of a class?",
+        					        List.of("friend", "protected", "global", "expose"), 0, "C-C++"),
 
-        			            new Question("Where are objects stored?",
-        			                List.of("Stack or Heap", "Register", "Only Stack", "Only Heap"), 0, "C-C++"),
+        					new Question("A class inside another class is called?",
+        					        List.of("Inner class", "Nested class", "Derived class", "Composite class"), 1, "C-C++"),
 
-        			            new Question("What is stack object?",
-        			                List.of("Object with automatic storage", "Static object", "Object with dynamic storage", "Global object"), 0, "C-C++"),
+        					new Question("Which function is used to overload the assignment operator?",
+        					        List.of("operator()", "operator=", "operator->", "operator=="), 1, "C-C++"),
 
-        			            new Question("What is heap object?",
-        			                List.of("Object with dynamic storage", "Static object", "Register object", "Object with automatic storage"), 0, "C-C++"),
+        					new Question("Which type of constructor takes no parameters?",
+        					        List.of("Default", "Parameterised", "Copy", "Inline"), 0, "C-C++"),
 
-        			            new Question("What is const member function?",
-        			                List.of("Function that cannot modify members", "Function that must modify members", "Static function", "Virtual function"), 0, "C-C++"),
-        			            new Question("Can const object call non-const methods?",
-        			                    List.of("Only static methods", "Only virtual methods", "No", "Yes"), 2, "C-C++"),
+        					new Question("When does a copy constructor take place?",
+        					        List.of("Object creation", "Object assignment", "Passing object by value", "Destructor call"), 2, "C-C++"),
 
-        			                new Question("What is mutable member?",
-        			                    List.of("Can be modified in const function", "Constant member", "Static member", "Cannot be modified"), 0, "C-C++"),
+        					new Question("Which keyword prevents overriding?",
+        					        List.of("nooverride", "stop", "final", "override"), 2, "C-C++"),
 
-        			                new Question("What is base class?",
-        			                    List.of("Class being inherited from", "Friend class", "Static class", "Class that inherits"), 0, "C-C++"),
+        					new Question("Which operator cannot be overloaded?",
+        					        List.of("=", "::", "[]", "()"), 1, "C-C++"),
 
-        			                new Question("What is derived class?",
-        			                    List.of("Class that inherits", "Class being inherited from", "Static class", "Abstract class"), 0, "C-C++"),
+        					new Question("Which class member is shared by all objects?",
+        					        List.of("static", "private", "public", "constant"), 0, "C-C++"),
 
-        			                new Question("Can constructor be inherited?",
-        			                    List.of("No", "Only default constructor", "Yes", "Only copy constructor"), 2, "C-C++"),
+        					new Question("Which principle binds data and methods together?",
+        					        List.of("Abstraction", "Inheritance", "Encapsulation", "Polymorphism"), 2, "C-C++"),
 
-        			                new Question("Can operators be overloaded for classes?",
-        			                    List.of("Only arithmetic operators", "Only comparison operators", "No", "Yes"), 3, "C-C++"),
+        					new Question("Which is the default access specifier for class members?",
+        					        List.of("protected", "public", "private", "internal"), 2, "C-C++"),
 
-        			                new Question("What is the syntax for operator overloading?",
-        			                    List.of("returnType operator symbol(parameters)", "operator returnType symbol(parameters)", "symbol operator(parameters)", "function operator symbol()"), 0, "C-C++"),
+        					new Question("Which OOP concept links parent and child classes?",
+        					        List.of("Abstraction", "Encapsulation", "Inheritance", "Polymorphism"), 2, "C-C++"),
 
-        			                new Question("Can friend be a class?",
-        			                    List.of("Yes", "Only base class", "No", "Only derived class"), 0, "C-C++"),
+        					new Question("Which function allocates contiguous memory in C++?",
+        					        List.of("new[]", "malloc()", "calloc()", "operator new"), 0, "C-C++"),
 
-        			                new Question("Where is friend declaration placed?",
-        			                    List.of("In class definition", "Outside class", "In separate file", "In main function"), 0, "C-C++"),
+        					new Question("What is the type of 'this' pointer inside a class?",
+        					        List.of("Object", "Pointer to object", "Address", "Constant pointer"), 3, "C-C++"),
 
-        			                new Question("What is static local variable in function?",
-        			                    List.of("Retains value between calls", "Shared among functions", "Reinitialized each call", "Global variable"), 0, "C-C++"),
+        					new Question("A destructor must have which prefix?",
+        					        List.of("~", "@", "#", "$"), 0, "C-C++"),
 
-        			                new Question("When is static local variable initialized?",
-        			                    List.of("First time function is called", "During compilation", "When function ends", "When program starts"), 0, "C-C++"),
+        					new Question("Which concept allows converting one class type to another?",
+        					        List.of("Casting operators", "Friend functions", "Static members", "Inline expansion"), 0, "C-C++"),
 
-        			                new Question("What is object lifetime?",
-        			                    List.of("Time between construction and destruction", "Time function executes", "Time program runs", "Time memory allocated"), 0, "C-C++"),
+        					new Question("Which function is called first when an object is created?",
+        					        List.of("setup()", "constructor", "initializer", "start()"), 1, "C-C++"),
 
-        			                new Question("What is storage duration?",
-        			                    List.of("How long object exists in memory", "Object value", "Object size", "Object type"), 0, "C-C++"),
+        					new Question("Which inheritance type forms a hierarchical tree?",
+        					        List.of("Multiple", "Multilevel", "Hierarchical", "Hybrid"), 2, "C-C++"),
 
-        			                new Question("Can enum be a class member?",
-        			                    List.of("Yes", "Only private member", "Only public member", "No"), 0, "C-C++"),
+        					new Question("Which function cannot be virtual?",
+        					        List.of("Constructors", "Destructors", "Member functions", "None"), 0, "C-C++"),
 
-        			                new Question("What is anonymous enum?",
-        			                    List.of("Enum without name", "Enum in namespace", "Enum in function", "Enum with empty values"), 0, "C-C++"),
+        					new Question("Which cast is the safest in C++ OOP?",
+        					        List.of("reinterpret_cast", "const_cast", "static_cast", "dynamic_cast"), 3, "C-C++"),
 
-        			                new Question("Can 'this' be used in static functions?",
-        			                    List.of("No", "Only if function is virtual", "Yes", "Only in base class"), 0, "C-C++"),
+        					new Question("Which operators are automatically available for classes without overloading?",
+        					        List.of("=", "()", "->", "<<"), 0, "C-C++"),
 
-        			                new Question("What is the value of 'this' in constructor?",
-        			                    List.of("Address of object being constructed", "Random value", "Null pointer", "Address of base class"), 0, "C-C++"),
+        					new Question("Which concept supports code reusability?",
+        					        List.of("Inheritance", "Polymorphism", "Abstraction", "Encapsulation"), 0, "C-C++"),
 
-        			                new Question("Order of constructor calls in inheritance?",
-        			                    List.of("Base first, then derived", "Random order", "Simultaneous", "Derived first, then base"), 0, "C-C++"),
+        					new Question("Which operator allocates memory but does NOT call constructors?",
+        					        List.of("new", "malloc()", "calloc()", "operator new"), 1, "C-C++"),
+        					new Question("Which type of function cannot be declared as virtual in C++?",
+        					        List.of("Destructor", "Constructor", "Member function", "Operator function"), 1, "C-C++"),
 
-        			                new Question("Order of destructor calls in inheritance?",
-        			                    List.of("Derived first, then base", "Base first, then derived", "Random order", "Simultaneous"), 0, "C-C++"),
+        					new Question("Which keyword is used to resolve ambiguity during multiple inheritance?",
+        					        List.of("resolve", "scope", "virtual", "link"), 2, "C-C++"),
 
-        			                new Question("How to initialize static const integral member?",
-        			                    List.of("In class definition", "Outside class", "In constructor", "In destructor"), 0, "C-C++"),
 
-        			                new Question("What is POD (Plain Old Data) in C++?",
-        			                    List.of("Compatible with C struct", "Template class", "Class with virtual functions", "Abstract class"), 0, "C-C++"),
+        					new Question("Which feature enables one interface but multiple implementations?",
+        					        List.of("Encapsulation", "Polymorphism", "Inheritance", "Abstraction"), 1, "C-C++"),
 
-        			                new Question("What is trivial constructor?",
-        			                    List.of("Compiler-generated default constructor", "Move constructor", "Copy constructor", "Constructor with parameters"), 0, "C-C++"),
+        					new Question("What does overriding require?",
+        					        List.of("Different return type", "Same signature", "More parameters", "Static keyword"), 1, "C-C++"),
 
-        			                new Question("What is rule of three?",
-        			                    List.of("Need destructor, copy constructor, copy assignment", "Three constructors needed", "Three inheritance levels", "Three members minimum"), 0, "C-C++"),
+        					new Question("Which cannot be inherited?",
+        					        List.of("Constructors", "Methods", "Variables", "Protected members"), 0, "C-C++"),
 
-        			                new Question("What is rule of five?",
-        			                    List.of("Adds move constructor and move assignment to rule of three", "Five inheritance levels", "Five members minimum", "Five constructors needed"), 0, "C-C++"),
+        					new Question("Which operator returns the size of an object?",
+        					        List.of("sizeof", "lengthof", "countof", "measure"), 0, "C-C++"),
 
-        			                new Question("What is rule of zero?",
-        			                    List.of("Use compiler-generated special members", "Zero members in class", "No special members", "Zero parameters in constructor"), 0, "C-C++")
+        					new Question("Which method is used to initialize constant data members?",
+        					        List.of("constructor", "init()", "initializer list", "setup()"), 2, "C-C++"),
+
+        					new Question("What type of function accesses both private and protected members of two classes?",
+        					        List.of("Inline", "Virtual", "Friend", "Template"), 2, "C-C++"),
+
+        					new Question("A class that contains only pure virtual functions is called?",
+        					        List.of("Static class", "Abstract class", "Concrete class", "Friend class"), 1, "C-C++")
+
+
         			            ));
 
 

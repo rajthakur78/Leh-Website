@@ -5,8 +5,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.Leh.Admin.model.Appointment;
 import com.Leh.Admin.model.Student;
+import com.Leh.Admin.service.AppointmentService;
 import com.Leh.Admin.service.ConfigService;
 import com.Leh.Admin.service.StudentService;
 import com.Leh.Admin.util.CertificateGenerator;
@@ -19,39 +22,88 @@ public class StudentController {
     @Autowired
     private StudentService service;
     
-    @Autowired  // ✅ ADD THIS
+    @Autowired  
     private ConfigService configService;
-
+    
+    @Autowired
+    private AppointmentService appointmentService;
+    
     @GetMapping("/")
     public String home() {
-        return "main/home";  // ✅ Changed from "home" to "main/home"
+        return "main/home";  
     }
 
     @GetMapping("/home")
     public String homePage() {
-        return "main/home";  // ✅ Changed from "home" to "main/home"
+        return "main/home";  
     }
 
-    @GetMapping("/course")
-    public String course() {
-        return "main/course";  // ✅ Changed from "course" to "main/course"
+	
+	  @GetMapping("/course") public String course() { return "main/course"; }
+	 
+    
+    @GetMapping("/hackathon")
+    public String hackathon() {
+        return "main/hackathon";  
     }
+    
+	/*
+	 * @GetMapping("/contactus") public String contactus() { return
+	 * "main/contactus"; }
+	 */
 
     @GetMapping("/aboutus")
     public String aboutus() {
-        return "main/aboutus";  // ✅ Changed from "aboutus" to "main/aboutus"
+        return "main/aboutus";  
     }
 
     @GetMapping("/services")
     public String services() {
-        return "main/services";  // ✅ Changed from "services" to "main/services"
+        return "main/services";  
     }
 
     @GetMapping("/student-login")
     public String login() {
-        return "auth/login";  // ✅ Changed from "login" to "auth/login"
+        return "auth/login";  
     }
 
+    @GetMapping("/contactus")
+    public String contactUs(Model model) {
+        model.addAttribute("appointment", new Appointment());
+        return "main/contactus";
+    }
+
+    @PostMapping("/contactus")
+    public String bookAppointment(@ModelAttribute Appointment appointment, 
+                                 RedirectAttributes redirectAttributes) {
+        try {
+            System.out.println("=== APPOINTMENT DATA RECEIVED ===");
+            System.out.println("Name: " + appointment.getFirstName() + " " + appointment.getLastName());
+            System.out.println("Email: " + appointment.getEmail());
+            System.out.println("Phone: " + appointment.getPhone());
+            System.out.println("Date: " + appointment.getPreferredDate());
+            System.out.println("Time: " + appointment.getPreferredTime());
+            System.out.println("Course: " + appointment.getCourseInterested());
+            System.out.println("Message: " + appointment.getAdditionalMessage());
+            
+            // Save appointment
+            appointmentService.saveAppointment(appointment);
+            System.out.println("=== APPOINTMENT SAVED SUCCESSFULLY ===");
+            
+            redirectAttributes.addFlashAttribute("success", true);
+            redirectAttributes.addFlashAttribute("message", "Appointment booked successfully! We will contact you shortly.");
+            return "redirect:/contactus?success";
+            
+        } catch (Exception e) {
+            System.out.println("=== ERROR SAVING APPOINTMENT ===");
+            e.printStackTrace();
+            
+            redirectAttributes.addFlashAttribute("error", true);
+            redirectAttributes.addFlashAttribute("message", "Error booking appointment: " + e.getMessage());
+            return "redirect:/contactus?error";
+        }
+    }
+    
     @PostMapping("/student-login")
     public String login(@RequestParam String referenceId,
                         @RequestParam String password,
@@ -64,7 +116,7 @@ public class StudentController {
         if (referenceId.equals("Leh") && password.equals("Leh123")) {
             session.setAttribute("admin", true);
             System.out.println("✅ Admin login successful");
-            return "redirect:/admin-certificates"; // Changed from /add-member to /admin-certificates
+            return "redirect:/admin-certificates"; 
         }
 
         try {

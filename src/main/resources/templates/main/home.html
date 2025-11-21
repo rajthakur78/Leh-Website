@@ -4,34 +4,47 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Learning Education Hub</title>
-    
-    <!-- Correct CSS reference -->
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
-    
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --secondary: #f59e0b;
+            --accent: #10b981;
+            --dark: #1e1b4b;
+            --light: #f8fafc;
+            /* New custom team colors */
+            --team-teaching: #10b981; /* Accent/Green */
+            --team-project: #3b82f6; /* Blue */
+            --team-sales: #f59e0b; /* Secondary/Orange */
+        }
+        
         body {
             font-family: 'Poppins', sans-serif;
-            color: #1a237e;
+            color: var(--dark);
             overflow-x: hidden;
+            background-color: var(--light);
         }
 
         .gradient-text {
-            background: linear-gradient(90deg, #1e88e5, #42a5f5);
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .accent-gradient {
+            background: linear-gradient(90deg, var(--secondary), #f97316);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .nav-link-effect:hover {
             transform: translateY(-2px);
-            color: #1e88e5;
+            color: var(--primary-light);
         }
 
         /* Animation classes */
@@ -61,17 +74,214 @@
             transform: translateY(0);
         }
 
+        /* Slide-in animations */
+        .slide-in-left,
+        .slide-in-right {
+            opacity: 0;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .slide-in-left {
+            transform: translateX(-50px);
+        }
+
+        .slide-in-right {
+            transform: translateX(50px);
+        }
+
+        .fade-in-section.is-visible .slide-in-left,
+        .fade-in-section.is-visible .slide-in-right {
+            opacity: 1;
+            transform: translateX(0);
+            transition-delay: 0.2s; 
+        }
+
         /* New CSS for Hide-on-Scroll Effect */
         .header-hidden {
             transform: translateY(-100%);
             transition: transform 0.3s ease-in-out;
         }
 
+        /* Ensure the header uses a fast transition for the hide/show effect */
         header {
             transition: transform 0.3s ease-in-out, background 0.3s ease;
         }
 
-        /* Infinite Carousel Effect */
+        /* ------------------------------------------------------------------ */
+        /* !!! UPDATED MOBILE MENU STYLES !!! */
+        /* ------------------------------------------------------------------ */
+        .mobile-menu-overlay {
+            background-color: rgba(0, 0, 0, 0.75); /* Darker overlay for contrast */
+        }
+
+        .mobile-menu {
+            /* Uses the custom dark blue for an opaque, attractive background */
+            background-color: var(--dark); /* #1e1b4b */
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .mobile-menu-header {
+            background-color: var(--dark);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .mobile-nav-links {
+            background-color: var(--dark);
+        }
+
+        .mobile-buttons {
+            background-color: var(--dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 1.5rem;
+        }
+
+        .mobile-nav-item {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+        }
+
+        .mobile-nav-item:hover {
+            background-color: var(--primary); /* Highlight on hover */
+            transform: translateX(5px);
+        }
+        /* ------------------------------------------------------------------ */
+        /* !!! END OF MOBILE MENU STYLES !!! */
+        /* ------------------------------------------------------------------ */
+
+
+        /* Team card animations */
+        .team-card {
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .fade-in-section.is-visible .team-card {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered delays for team cards */
+        .fade-in-section.is-visible .team-card:nth-child(1) { transition-delay: 0.1s; }
+        .fade-in-section.is-visible .team-card:nth-child(2) { transition-delay: 0.2s; }
+        .fade-in-section.is-visible .team-card:nth-child(3) { transition-delay: 0.3s; }
+        .fade-in-section.is-visible .team-card:nth-child(4) { transition-delay: 0.4s; }
+        .fade-in-section.is-visible .team-card:nth-child(5) { transition-delay: 0.5s; }
+        .fade-in-section.is-visible .team-card:nth-child(6) { transition-delay: 0.6s; }
+        .fade-in-section.is-visible .team-card:nth-child(7) { transition-delay: 0.7s; }
+        .fade-in-section.is-visible .team-card:nth-child(8) { transition-delay: 0.8s; }
+        .fade-in-section.is-visible .team-card:nth-child(9) { transition-delay: 0.9s; }
+
+        /* Leadership card styles */
+        .leadership-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 3px solid #4f46e5;
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15);
+            transform: scale(1.05);
+            position: relative;
+            z-index: 10;
+        }
+
+        .leadership-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+
+        .leadership-badge {
+            background: linear-gradient(90deg, var(--secondary), #f97316);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            z-index: 20;
+        }
+        
+        /* New Team Badges */
+        .team-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 9999px; /* full rounded */
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .team-badge.teaching {
+            background-color: var(--team-teaching); /* Green */
+            color: white;
+        }
+        .team-badge.project {
+            background-color: var(--team-project); /* Blue */
+            color: white;
+        }
+        .team-badge.sales {
+            background-color: var(--team-sales); /* Secondary/Orange */
+            color: white;
+        }
+
+        /* Hackathon badge */
+        .hackathon-badge {
+            background: linear-gradient(90deg, var(--secondary), #f97316);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(90deg, var(--secondary), #f97316);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        /* Header styles */
+        .main-header {
+            background: rgba(30, 27, 75, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* Custom CSS for Infinite Carousel Effect and Card Styling */
+        /* ------------------------------------------------------------------ */
         @keyframes scroll-x {
             from {
                 transform: translateX(0);
@@ -87,6 +297,7 @@
             animation: scroll-x 40s linear infinite; 
         }
 
+        /* Pause animation when hovering over the container */
         .scrolling-container:hover .scrolling-wrapper {
             animation-play-state: paused;
         }
@@ -95,13 +306,15 @@
         .scrolling-wrapper .card {
             flex-shrink: 0; 
             width: 256px; 
-            min-height: 300px; 
+            min-height: 260px; /* Aligned with testimonial section styles */
             margin-right: 24px; 
+            
             background: linear-gradient(145deg, #f5f5f5 0%, #ffffff 100%); 
             border: 1px solid #e0e0e0;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            padding: 30px; 
+            padding: 25px; 
             text-align: center; 
+            
             display: flex; 
             flex-direction: column;
             justify-content: space-between; 
@@ -109,7 +322,7 @@
         }
         
         .testimonial-icon {
-            color: #1e88e5; 
+            color: var(--primary); 
             font-size: 2.5rem; 
             opacity: 0.2;
             margin-bottom: 15px; 
@@ -130,464 +343,1281 @@
             font-weight: 500;
             margin-top: 0; 
             white-space: normal; 
+            font-size: 0.9rem;
+            line-height: 1.4;
         }
         
         .testimonial-author {
-            color: #1a237e;
+            color: var(--dark);
             font-weight: 700;
             display: block;
-            margin-top: 1rem;
+            margin-top: 0.75rem; 
             flex-shrink: 0; 
+            font-size: 0.85rem;
         }
 
-        /* Image styling for static images */
-        .static-image {
-            max-width: 100%;
-            height: auto;
-            border-radius: 0.5rem;
-        }
-
-        /* Mobile Navigation */
-        .mobile-menu-button {
-            display: none;
-            background: none;
-            border: none;
+        /* New styles for student stats */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
         }
 
-        .mobile-menu {
-            display: none;
-            flex-direction: column;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: rgba(30, 64, 175, 0.98);
-            backdrop-filter: blur(10px);
-            z-index: 40;
-            padding: 1rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .mobile-menu.active {
-            display: flex;
-        }
-
-        .mobile-menu a {
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            color: white;
-            text-decoration: none;
-            transition: background 0.3s ease;
-        }
-
-        .mobile-menu a:hover {
+        .stat-card {
             background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
         }
 
-        /* Mobile Responsive Adjustments */
-        @media (max-width: 768px) {
-            .mobile-menu-button {
-                display: block;
-            }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
 
-            .desktop-nav {
-                display: none !important; /* Force hide desktop nav */
-            }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
 
-            .hero-title {
-                font-size: 2rem;
-            }
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
 
-            .hero-subtitle {
-                font-size: 1rem;
-            }
+        /* Enhanced track cards */
+        .track-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
 
-            .scrolling-wrapper .card {
-                width: 280px;
-                min-height: 280px;
-                margin-right: 16px;
-                padding: 20px;
-            }
+        .track-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
 
-            .testimonial-icon {
-                font-size: 2rem;
-            }
+        .track-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15);
+        }
 
-            .testimonial-quote {
-                font-size: 0.9rem;
-            }
+        .student-count {
+            color: var(--accent);
+            font-weight: 600;
+        }
 
-            .card {
-                width: 100%;
-                margin-bottom: 1rem;
-            }
+        /* Footer styles */
+        .main-footer {
+            background: var(--dark);
+            color: white;
+        }
 
-            .flex-wrap .card {
-                width: calc(50% - 0.5rem);
-            }
-
-            .container {
-                padding-left: 1rem;
-                padding-right: 1rem;
-            }
-
-            section {
-                padding-top: 3rem;
-                padding-bottom: 3rem;
-            }
-
-            h2 {
-                font-size: 1.75rem;
-            }
-
-            .team-member img {
-                width: 100px;
-                height: 100px;
-            }
-
-            /* Fix for header hide/show on mobile */
-            header {
-                transition: transform 0.4s ease-in-out;
+        /* Mobile responsive updates */
+        @media (max-width: 1023px) {
+            .tracks-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                justify-items: center;
+                max-width: 90%;
+                margin: 0 auto;
             }
             
-            .header-hidden {
-                transform: translateY(-100%);
+            .track-card {
+                width: 100%;
+                max-width: 160px;
+            }
+
+            .team-grid {
+                /* Changed to 2 columns on small screens to fit more elegantly */
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 1.5rem;
+            }
+            
+            /* Change team grid to 1 column on very small screens for stacking */
+            @media (max-width: 640px) {
+                .team-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+
+            .leadership-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
             }
         }
 
-        @media (max-width: 480px) {
-            .hero-title {
-                font-size: 1.75rem;
+        @media (min-width: 1024px) {
+            .tracks-container {
+                display: flex;
+                flex-wrap: nowrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .track-card {
+                width: 144px;
             }
 
-            .flex-wrap .card {
-                width: 100%;
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
             }
 
-            .team-member img {
-                width: 80px;
-                height: 80px;
+            .leadership-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
             }
+        }
 
-            .scrolling-wrapper .card {
-                width: 260px;
-                min-height: 260px;
-                padding: 16px;
-            }
+        /* Scrollbar hiding */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Team section specific styles */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #1a237e, #3949ab);
+            border-radius: 2px;
+        }
+        
+        .team-group-heading {
+            font-size: 1.75rem; /* text-3xl */
+            font-weight: 700; /* font-bold */
+            margin-top: 2.5rem; /* mt-10 */
+            margin-bottom: 0.5rem; /* mb-2 */
+            color: var(--primary);
+        }
+        
+        .team-group-subtitle {
+            font-size: 1rem; /* text-base */
+            color: #4b5563; /* text-gray-600 */
+            margin-bottom: 2rem; /* mb-8 */
+        }
+
+
+        .profile-img {
+            border: 4px solid #e8eaf6;
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover .profile-img {
+            border-color: #1a237e;
+            transform: scale(1.05);
+        }
+
+        .leadership-profile {
+            border: 5px solid #4f46e5;
+            box-shadow: 0 0 0 3px #c7d2fe;
         }
     </style>
 </head>
 <body class="bg-white">
 
-    <header id="main-header" class="bg-blue-800 bg-opacity-30 backdrop-blur-md sticky top-0 z-50">
-        <nav class="container mx-auto flex flex-col sm:flex-row items-center justify-between p-4 relative">
-            <div class="flex items-center justify-between w-full sm:w-auto">
-                <a th:href="@{/}" class="flex items-center space-x-2">
-                    <span class="text-2xl font-bold text-white">Learning Education Hub</span>
-                </a>
-                <button class="mobile-menu-button text-white text-2xl">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
-            
-            <div class="desktop-nav flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-8 text-lg font-semibold text-white">
-                <a th:href="@{/}" class="nav-link-effect transition-all duration-300">Home</a>
-                <a th:href="@{/aboutus}" class="nav-link-effect transition-all duration-300">About Us</a>
-                <a th:href="@{/course}" class="nav-link-effect transition-all duration-300">Courses</a>
-                <a th:href="@{/services}" class="nav-link-effect transition-all duration-300">Our Service</a>
-                <a href="#contact" class="nav-link-effect transition-all duration-300">Contact Us</a>
-                <a th:href="@{/student-login}" class="nav-link-effect transition-all duration-300">Student Login</a>
-            </div>
-            
-            <div class="mobile-menu" id="mobileMenu">
-                <a th:href="@{/}" class="text-white py-2">Home</a>
-                <a th:href="@{/aboutus}" class="text-white py-2">About Us</a>
-                <a th:href="@{/course}" class="text-white py-2">Courses</a>
-                <a th:href="@{/services}" class="text-white py-2">Our Service</a>
-                <a href="#contact" class="text-white py-2">Contact Us</a>
-                <a th:href="@{/student-login}" class="text-white py-2">Student Login</a>
-                <a th:href="@{/student-login}" class="mt-2 px-4 py-2 bg-blue-600 text-white font-bold rounded-full text-center">Join Us</a>
-            </div>
-            
-            <a th:href="@{/student-login}" class="hidden sm:block mt-4 sm:mt-0 px-6 py-2 bg-blue-600 text-white font-bold rounded-full hover:scale-105 transition-transform duration-300">Join Us</a>
-        </nav>
-    </header>
+    <div id="auto-popup-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div id="modal-content" class="bg-white p-8 rounded-lg shadow-2xl max-w-lg w-full m-4 relative modal-transition">
+            <button 
+                id="close-modal-btn" 
+                class="absolute top-3 right-3 text-gray-500 hover:text-gray-900 text-2xl font-bold leading-none"
+            >
+                ×
+            </button>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="bg-gradient-to-r from-blue-500 to-blue-700 py-12 md:py-20 text-white overflow-hidden">
-            <div class="container mx-auto flex flex-col-reverse lg:flex-row items-center lg:space-x-12 px-4">
-                <div class="lg:w-1/2 text-center lg:text-left mt-8 lg:mt-0">
-                    <h1 class="text-3xl md:text-4xl lg:text-6xl font-extrabold mb-4 hero-title">Master new skills to achieve your goals</h1>
-                    <p class="text-base md:text-lg lg:text-xl font-light mb-8 hero-subtitle">
-                        Stay updated with industry-relevant technologies. Learn from real-world projects and hands-on practice. Get trained by experienced professionals.
-                    </p>
-                    <a th:href="@{/course}" class="inline-block px-6 py-3 md:px-8 md:py-3 bg-white text-blue-800 font-bold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 hero-button">Explore Courses</a>
-                </div>
-                <div class="lg:w-1/2 flex justify-center">
-                    <img th:src="@{/images/Leh.jpg}" alt="Hero Illustration" class="w-full max-w-xs md:max-w-sm lg:max-w-md rounded-2xl shadow-xl fade-in-section static-image">
-                </div>
-            </div>
-        </section>
+            <h2 class="text-3xl font-bold text-indigo-600 mb-4 text-center" >✨ SQL Workshop Alert! ✨</h2>
 
-        <!-- Our Tracks Section -->
-        <section class="py-12 md:py-20 text-center bg-gray-100 fade-in-section">
-            <div class="container mx-auto px-4">
-                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-8 md:mb-10">Our Tracks</h2>
-                <div class="flex flex-wrap justify-center gap-4 md:gap-6">
-                    <div class="card bg-white p-4 md:p-6 rounded-xl w-full sm:w-48 md:w-64 transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200">
-                        <img th:src="@{/images/python.png}" alt="Python" class="mx-auto mb-4 rounded-full border-4 border-blue-500 w-20 h-20 md:w-24 md:h-24 object-cover static-image">
-                        <h3 class="text-lg md:text-xl font-semibold mb-2">Python</h3>
-                        <p class="text-xs md:text-sm text-gray-500">6K Students</p>
-                    </div>
-                    <div class="card bg-white p-4 md:p-6 rounded-xl w-full sm:w-48 md:w-64 transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200">
-                        <img th:src="@{/images/c.png}" alt="C" class="mx-auto mb-4 rounded-full border-4 border-blue-500 w-20 h-20 md:w-24 md:h-24 object-cover static-image">
-                        <h3 class="text-lg md:text-xl font-semibold mb-2">C</h3>
-                        <p class="text-xs md:text-sm text-gray-500">15K Students</p>
-                    </div>
-                    <div class="card bg-white p-4 md:p-6 rounded-xl w-full sm:w-48 md:w-64 transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200">
-                        <img th:src="@{/images/c+.png}" alt="C++" class="mx-auto mb-4 rounded-full border-4 border-blue-500 w-20 h-20 md:w-24 md:h-24 object-cover static-image">
-                        <h3 class="text-lg md:text-xl font-semibold mb-2">C++</h3>
-                        <p class="text-xs md:text-sm text-gray-500">15K Students</p>
-                    </div>
-                    <div class="card bg-white p-4 md:p-6 rounded-xl w-full sm:w-48 md:w-64 transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200">
-                        <img th:src="@{/images/j1.png}" alt="Java" class="mx-auto mb-4 rounded-full border-4 border-blue-500 w-20 h-20 md:w-24 md:h-24 object-cover static-image">
-                        <h3 class="text-lg md:text-xl font-semibold mb-2">Java</h3>
-                        <p class="text-xs md:text-sm text-gray-500">5K Students</p>
-                    </div>
-                    <div class="card bg-white p-4 md:p-6 rounded-xl w-full sm:w-48 md:w-64 transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200">
-                        <img th:src="@{/images/r.png}" alt="ReactJS" class="mx-auto mb-4 rounded-full border-4 border-blue-500 w-20 h-20 md:w-24 md:h-24 object-cover static-image">
-                        <h3 class="text-lg md:text-xl font-semibold mb-2">React.js</h3>
-                        <p class="text-xs md:text-sm text-gray-500">3K Students</p>
-                    </div>
-                </div>
-                <p class="mt-8 md:mt-12">
-                    <a th:href="@{/course}" class="inline-block px-6 py-3 md:px-8 md:py-3 bg-blue-600 text-white font-bold rounded-full shadow-lg hover:bg-blue-700 transition-colors duration-300 transform hover:scale-105">
-                        Explore More Courses
-                    </a>
-                </p>
-            </div>
-        </section>
+            <p class="text-gray-700 mb-6 font-semibold">
+              "Master the essentials of database management and unlock powerful data insights. Join our **2-Day Hands-on SQL Workshop** starting this weekend!"
+            </p>
 
-        <!-- Premium Learning Experience -->
-        <section class="py-12 md:py-20 text-center fade-in-section">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 md:mb-10">Premium Learning Experience</h2>
-                <p class="text-sm md:text-base text-gray-600 max-w-4xl mx-auto leading-relaxed">
-                    At <strong>Learning Education Hub (LEH)</strong>, we redefine education. Step beyond basic theory and immerse yourself in a <strong>premium learning environment</strong> where expertise meets engagement. You'll gain cutting-edge, industry-relevant skills through <strong>interactive, hands-on offline sessions</strong> led by seasoned industry professionals. With our dedication to <strong>small batch sizes</strong>, you receive personalized mentorship and hands-on guidance, ensuring no question goes unanswered. Leverage <strong>live projects and real-world case studies</strong> to build a portfolio that truly stands out, culminating in <strong>certifications and internship support</strong> that seamlessly transition you from student to sought-after professional. We don't just teach code; we forge careers.
-                </p>
-            </div>
-        </section>
-
-        <!-- Testimonials Section -->
-        <section class="py-12 md:py-20 text-center bg-gray-100 fade-in-section">
-            <div class="container mx-auto px-4 overflow-hidden">
-                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-8 md:mb-10">What Students Say</h2>
-                
-                <div class="scrolling-container overflow-hidden">
-                    <div class="scrolling-wrapper">
-                        <!-- Testimonial Cards -->
-                        <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative">
-                            <i class="fa-solid fa-quote-right testimonial-icon"></i>
-                            <p class="text-sm md:text-base italic mb-4 testimonial-quote">"Learning Education Hub is excellent! The courses are top quality and the faculty is professional. I highly recommend this coaching center."</p>
-                            <strong class="text-xs md:text-sm testimonial-author">- Shweta Shrivastava</strong>
-                        </div>
-                        
-                        <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative">
-                            <i class="fa-solid fa-quote-right testimonial-icon"></i>
-                            <p class="text-sm md:text-base italic mb-4 testimonial-quote">"It's wonderful to join Learning Education Hub. They have excellent facilities and equipment available to all."</p>
-                            <strong class="text-xs md:text-sm testimonial-author">- Satish Sahu</strong>
-                        </div>
-                        
-                        <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative">
-                            <i class="fa-solid fa-quote-right testimonial-icon"></i>
-                            <p class="text-sm md:text-base italic mb-4 testimonial-quote">"Here we choose our career with good support. Mind-blowing facilities, excellent knowledge in the field of computers."</p>
-                            <strong class="text-xs md:text-sm testimonial-author">- Richa Kourav</strong>
-                        </div>
-                        
-                        <!-- Duplicate cards for seamless scrolling -->
-                        <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative">
-                            <i class="fa-solid fa-quote-right testimonial-icon"></i>
-                            <p class="text-sm md:text-base italic mb-4 testimonial-quote">"Learning Education Hub is excellent! The courses are top quality and the faculty is professional. I highly recommend this coaching center."</p>
-                            <strong class="text-xs md:text-sm testimonial-author">- Shweta Shrivastava</strong>
-                        </div>
-                        
-                        <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative">
-                            <i class="fa-solid fa-quote-right testimonial-icon"></i>
-                            <p class="text-sm md:text-base italic mb-4 testimonial-quote">"It's wonderful to join Learning Education Hub. They have excellent facilities and equipment available to all."</p>
-                            <strong class="text-xs md:text-sm testimonial-author">- Satish Sahu</strong>
-                        </div>
-                        
-                        <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative">
-                            <i class="fa-solid fa-quote-right testimonial-icon"></i>
-                            <p class="text-sm md:text-base italic mb-4 testimonial-quote">"Here we choose our career with good support. Mind-blowing facilities, excellent knowledge in the field of computers."</p>
-                            <strong class="text-xs md:text-sm testimonial-author">- Richa Kourav</strong>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Our Team Section -->
-        <section class="py-12 md:py-20 text-center fade-in-section">
-            <div class="container mx-auto px-4">
-                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-8 md:mb-10">Our Team</h2>
-                <div class="flex flex-wrap justify-center gap-4 md:gap-6 items-end">
-                    <div class="card bg-white p-4 md:p-6 rounded-xl w-full sm:w-48 md:w-72 transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 team-member">
-                        <img src="https://placehold.co/150x150/e0e0e0/1a237e?text=JP" alt="JP Sir" class="mx-auto mb-4 rounded-full w-20 h-20 md:w-28 md:h-28 object-cover static-image">
-                        <h3 class="text-lg md:text-xl font-semibold mb-1">JP Sir</h3>
-                        <p class="text-xs md:text-sm text-gray-500">B.Tech CS - Counselor</p>
-                        <p class="text-xs md:text-sm text-gray-500">learningeducationhub@gmail.com</p>
-                    </div>
-                    
-                    <div class="card bg-white p-4 md:p-6 rounded-xl w-full sm:w-48 md:w-72 transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 team-member">
-                        <img src="https://placehold.co/150x150/e0e0e0/1a237e?text=Abhijit" alt="Abhijit Sharma" class="mx-auto mb-4 rounded-full w-24 h-24 md:w-32 md:h-32 object-cover static-image">
-                        <h3 class="text-lg md:text-xl font-semibold mb-1">Abhijit Sharma</h3>
-                        <p class="text-xs md:text-sm text-gray-500">B.TECH</p>
-                        <p class="text-xs md:text-sm text-gray-500">learningeducationhub@gmail.com</p>
-                    </div>
-                    
-                    <div class="card bg-white p-4 md:p-6 rounded-xl w-full sm:w-48 md:w-72 transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 team-member">
-                        <img src="https://placehold.co/150x150/e0e0e0/1a237e?text=Ankit" alt="Ankit Maheshwari" class="mx-auto mb-4 rounded-full w-28 h-28 md:w-36 md:h-36 object-cover static-image">
-                        <h3 class="text-lg md:text-xl font-semibold mb-1">Ankit Maheshwari</h3>
-                        <p class="text-sm md:text-base text-gray-500">MCA - Lead Trainer</p>
-                        <p class="text-xs md:text-sm text-gray-500">learningeducationhub@gmail.com</p>
-                    </div>
-                    
-                    <div class="card bg-white p-4 md:p-6 rounded-xl w-full sm:w-48 md:w-64 transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 team-member">
-                        <img src="https://placehold.co/150x150/e0e0e0/1a237e?text=Aditya" alt="Aditya Sir" class="mx-auto mb-4 rounded-full w-24 h-24 md:w-32 md:h-32 object-cover static-image">
-                        <h3 class="text-lg md:text-xl font-semibold mb-1">Aditya Sir</h3>
-                        <p class="text-xs md:text-sm text-gray-500">B.Tech CS - Counselor</p>
-                        <p class="text-xs md:text-sm text-gray-500">learningeducationhub@gmail.com</p>
-                    </div>
-                    
-                    <div class="card bg-white p-4 md:p-6 rounded-xl w-full sm:w-48 md:w-72 transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 team-member">
-                        <img src="https://placehold.co/150x150/e0e0e0/1a237e?text=Yash" alt="Yash Sir" class="mx-auto mb-4 rounded-full w-20 h-20 md:w-28 md:h-28 object-cover static-image">
-                        <h3 class="text-lg md:text-xl font-semibold mb-1">Yash Sir</h3>
-                        <p class="text-xs md:text-sm text-gray-500">B.Tech CS - Counselor</p>
-                        <p class="text-xs md:text-sm text-gray-500">learningeducationhub@gmail.com</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="bg-blue-950 text-white py-12 md:py-20 fade-in-section">
-            <div class="container mx-auto px-4">
-                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-8 md:mb-10 text-center">Contact</h2>
-                <div class="flex flex-col lg:flex-row items-center lg:space-x-12">
-                    <div class="w-full lg:w-1/2 mb-8 lg:mb-0">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3356.0789932196903!2d77.43299727483033!3d23.22907250859143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c437a23cca1b1%3A0x1ab63361ba57714c!2sLEARNING%20EDUCATION%20HUB%20-%20C%20%26%20C%2B%2B%20Language%20Institute%20%2CPython%20Java%20Institute%20In%20Bhopal%20%2CTally%2CMSOffice%20Coaching%20In%20Bhopal!5e1!3m2!1sen!2sin!4v1749475109065!5m2!1sen!2sin" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="rounded-xl shadow-lg"></iframe>
-                    </div>
-                    <div class="w-full lg:w-1/2 text-center lg:text-left">
-                        <p class="mb-4 text-base md:text-xl"><span class="font-bold">📩:</span> learningeducationhub@gmail.com</p>
-                        <p class="mb-4 text-base md:text-xl"><span class="font-bold">📞:</span> 7470610859</p>
-                        <p class="mb-4 text-base md:text-xl"><span class="font-bold">📍 :</span> Kalpataru Tower, 131/16, Opp.Mahendra Coaching, Near Pragati Petrol Pump, Zone-II, Maharana Pratap Nagar, Bhopal, MP 462011</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="bg-blue-900 text-white py-6 md:py-8 text-center">
-        <div class="container mx-auto px-4">
-            <small class="text-gray-300 text-sm md:text-base">Copyright © 2024 All rights reserved with LEH | Made in INDIA</small>
+            <a th:href="@{/hackathon}" class="w-full block text-center py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition duration-300">
+                Register for Workshop!
+            </a>
         </div>
-    </footer>
+    </div>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            // Mobile menu toggle
-            const mobileMenuButton = document.querySelector('.mobile-menu-button');
-            const mobileMenu = document.getElementById('mobileMenu');
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('auto-popup-modal');
+            const closeBtn = document.getElementById('close-modal-btn');
             
-            mobileMenuButton.addEventListener('click', function() {
-                mobileMenu.classList.toggle('active');
-            });
-
-            // Close mobile menu when clicking outside
-            document.addEventListener('click', function(event) {
-                if (!event.target.closest('.mobile-menu-button') && !event.target.closest('#mobileMenu')) {
-                    mobileMenu.classList.remove('active');
-                }
-            });
-
-            // Close mobile menu when clicking on links
-            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
-            mobileMenuLinks.forEach(link => {
-                link.addEventListener('click', function() {
-                    mobileMenu.classList.remove('active');
-                });
-            });
-
-            // Hero section elements animation
-            const heroElements = document.querySelectorAll('.hero-title, .hero-subtitle, .hero-button');
-            heroElements.forEach(el => el.classList.add('is-visible'));
-
-            // Fade-in sections on scroll
-            const sections = document.querySelectorAll('.fade-in-section');
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.2
+            // --- Function to OPEN the modal ---
+            const openModal = () => {
+                // Remove 'hidden' class to show the backdrop
+                modal.classList.remove('hidden');
             };
 
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
+            // --- Function to CLOSE the modal ---
+            const closeModal = () => {
+                // Add 'hidden' class to hide the backdrop
+                modal.classList.add('hidden');
+            };
 
-            sections.forEach(section => {
-                observer.observe(section);
+            // 1. AUTO-OPEN on page load
+            setTimeout(openModal, 500); 
+
+            // 2. CLOSE when the 'X' button is clicked
+            closeBtn.addEventListener('click', closeModal);
+
+            // 3. OPTIONAL: CLOSE when clicking outside the modal content (on the backdrop)
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
             });
-
-            // Improved Hide-on-Scroll Logic for Mobile
-            const header = document.getElementById('main-header');
-            let lastScrollY = window.scrollY;
-            const scrollThreshold = 100;
-            let ticking = false;
-
-            function updateHeader() {
-                const currentScrollY = window.scrollY;
-                
-                // Only hide header on mobile if not at the very top
-                if (window.innerWidth <= 768) {
-                    if (currentScrollY > lastScrollY && currentScrollY > 50) {
-                        // Scrolling down and past threshold
-                        header.classList.add('header-hidden');
-                    } else {
-                        // Scrolling up or at top
-                        header.classList.remove('header-hidden');
-                    }
-                } else {
-                    // Desktop behavior
-                    if (currentScrollY > lastScrollY && currentScrollY > scrollThreshold) {
-                        header.classList.add('header-hidden');
-                    } else if (currentScrollY < lastScrollY || currentScrollY < 10) {
-                        header.classList.remove('header-hidden');
-                    }
-                }
-                
-                lastScrollY = currentScrollY;
-                ticking = false;
-            }
-
-            function onScroll() {
-                if (!ticking) {
-                    requestAnimationFrame(updateHeader);
-                    ticking = true;
-                }
-            }
-
-            window.addEventListener('scroll', onScroll, { passive: true });
         });
     </script>
+
+<header id="main-header" class="main-header sticky top-0 z-50">
+    <nav class="container mx-auto flex items-center justify-between p-4 text-white">
+        
+        <a th:href="@{/}" class="flex items-center space-x-2">
+            <span class="text-2xl font-bold text-white">Learning Education Hub</span>
+        </a>
+
+        <div class="hidden sm:flex items-center space-x-8 text-lg font-semibold">
+            <a th:href="@{/}" class="hover:text-indigo-300 transition-colors duration-300">Home</a>
+             <a th:href="@{/hackathon}" class="hover:text-indigo-300 transition-colors duration-300">Hackathon <span class="hackathon-badge">New</span></a>
+            <a th:href="@{/aboutus}" class="hover:text-indigo-300 transition-colors duration-300">About Us</a>
+            <a th:href="@{/course}" class="hover:text-indigo-300 transition-colors duration-300">Courses</a>
+            <a th:href="@{/services}" class="hover:text-indigo-300 transition-colors duration-300">Our Service</a>
+            
+            <a th:href="@{/contactus}" class="hover:text-indigo-300 transition-colors duration-300">Contact Us</a>
+        </div>
+        
+        <div class="hidden sm:flex items-center space-x-4">
+            <a th:href="@{/student-login}" class="btn-primary">Student Login</a>
+           
+        </div>
+
+        <div class="sm:hidden">
+            <button id="hamburger-btn" class="focus:outline-none" aria-label="Open menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay fixed inset-0 z-30 hidden"></div>
+
+    <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-3/4 max-w-sm h-full text-white p-6 space-y-6
+                 transform -translate-x-full transition-transform duration-300 ease-in-out z-40
+                 flex flex-col">
+        
+        <div class="mobile-menu-header flex items-center justify-between pb-4">
+            <span class="text-2xl font-bold text-indigo-300">Menu</span>
+            <button id="close-menu-btn" class="focus:outline-none hover:bg-white hover:bg-opacity-10 rounded-full p-1 transition-colors" aria-label="Close menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="mobile-nav-links flex flex-col space-y-2 text-lg font-medium">
+            <a th:href="@{/}" class="mobile-nav-item hover:text-indigo-300">Home</a>
+            <a th:href="@{/hackathon}" class="mobile-nav-item hover:text-indigo-300 flex items-center justify-between">
+                <span>Hackathon</span>
+                <span class="hackathon-badge">New</span>
+            </a>
+            <a th:href="@{/aboutus}" class="mobile-nav-item hover:text-indigo-300">About Us</a>
+            <a th:href="@{/course}" class="mobile-nav-item hover:text-indigo-300">Courses</a>
+            <a th:href="@{/services}" class="mobile-nav-item hover:text-indigo-300">Our Service</a>
+            <a th:href="@{/contactus}" class="mobile-nav-item hover:text-indigo-300">Contact Us</a>
+        </nav>
+
+        <div class="mobile-buttons flex flex-col space-y-3 mt-auto">
+            <a th:href="@{/auth/login}" class="btn-primary text-center py-3">Student Login</a>
+            
+        </div>
+    </div>
+</header>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.remove('-translate-x-full');
+            mobileMenuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.add('-translate-x-full');
+            mobileMenuOverlay.classList.add('hidden');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        hamburgerBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        mobileMenuOverlay.addEventListener('click', closeMenu);
+    });
+</script>
+
+<main>
+    <section class="relative py-20 text-white overflow-hidden">
+        <video 
+            id="hero-video"
+            src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4" 
+            autoplay 
+            muted 
+            playsinline
+            class="absolute top-0 left-0 w-full h-full object-cover z-0"
+        >
+            Your browser does not support the video tag.
+        </video>
+        
+        <div class="absolute top-0 left-0 w-full h-full bg-black bg-opacity-60 z-10"></div>
+
+        <div class="container mx-auto px-4 relative z-20 h-full flex items-center justify-center">
+            <div id="hero-text-content" class="w-full max-w-3xl mx-auto text-center">
+                <h1 class="text-4xl sm:text-6xl font-extrabold mb-4 hero-title">Unlock Data Power: Join Our 2-Day SQL Workshop</h1>
+                <p class="text-lg sm:text-xl font-light mb-8 hero-subtitle">
+                    Master essential SQL commands, database design, and query optimization in a hands-on, accelerated format. Secure your spot now!
+                </p>
+                <a th:href="@{/services}" class="btn-primary hero-button">Enroll Now for Workshop</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 stats-section fade-in-section">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-12 text-center ">Our Student Community</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="2500">0</div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" data-target="90">0<span>%</span></div>
+                    <div class="stat-label">Placement Support(%)</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" data-target="1500">0</div>
+                    <div class="stat-label">Hackathon Participants</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" data-target="98">0</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 text-center bg-gray-100 fade-in-section">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-10 text-indigo-500">Our Tracks</h2>
+            
+            <div class="tracks-container">
+                <div class="card bg-white p-4 rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 track-card">
+                    <img th:src="@{/images/python.png}" alt="Python" class="w-30 h-30 object-cover mx-auto mb-4 rounded-full border-4 border-blue-900">
+                    <h3 class="text-lg font-semibold mb-2">Python</h3>
+                    <p class="text-xs text-gray-500">6K Students</p>
+                </div>
+                
+                <div class="card bg-white p-4 rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 track-card">
+                    <img th:src="@{/images/c.png}" alt="C" class="w-30 h-30 object-cover mx-auto mb-4 rounded-full border-4 border-blue-900">
+                    <h3 class="text-lg font-semibold mb-2">C</h3>
+                    <p class="text-xs text-gray-500">15K Students</p>
+                </div>
+                
+                <div class="card bg-white p-4 rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 track-card">
+                    <img th:src="@{/images/c+.png}" alt="C++" class="w-30 h-30 object-cover mx-auto mb-4 rounded-full border-4 border-blue-900">
+                    <h3 class="text-lg font-semibold mb-2">C++</h3>
+                    <p class="text-xs text-gray-500">1S Students</p>
+                </div>
+                
+                <div class="card bg-white p-4 rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 track-card">
+                    <img th:src="@{/images/j1.png}" alt="Java" class="w-30 h-30 object-cover mx-auto mb-4 rounded-full border-4 border-blue-900">
+                    <h3 class="text-lg font-semibold mb-2">Java</h3>
+                    <p class="text-xs text-gray-500">5K Students</p>
+                </div>
+                
+                <div class="card bg-white p-4 rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 track-card">
+                    <img th:src="@{/images/r.png}" alt="ReactJS" class="w-30 h-30 object-cover mx-auto mb-4 rounded-full border-4 border-blue-900">
+                    <h3 class="text-lg font-semibold mb-2">React.js</h3>
+                    <p class="text-xs text-gray-500">3K Students</p>
+                </div>
+
+                <div class="card bg-white p-4 rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 track-card">
+                    <img th:src="@{/images/da.png}" alt="PHP" class="w-30 h-30 object-cover mx-auto mb-4 rounded-full border-4 border-blue-900">
+                    <h3 class="text-lg font-semibold mb-2">Data Analytics</h3>
+                    <p class="text-xs text-gray-500">10K Students</p>
+                </div>
+            </div>
+        </div>
+        <p class="mt-12">
+            <a th:href="@{/course}" class="inline-block px-8 py-3 bg-blue-900 text-white font-bold rounded-full shadow-lg hover:bg-blue-700 transition-colors duration-300 transform hover:scale-105">
+                Explore More Courses
+            </a>
+        </p>
+    </section>
+
+    <section class="py-20 text-center fade-in-section overflow-x-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl sm:text-5xl font-bold mb-10 gradient-text">Premium Learning Experience</h2>
+            
+            <div class="flex flex-col-reverse lg:flex-row items-center lg:space-x-12">
+                
+                <div class="w-full lg:w-1/2 mb-8 lg:mb-0 text-center lg:text-left slide-in-left">
+                    <p class="text-base text-gray-600 max-w-4xl mx-auto leading-relaxed lg:mx-0">
+                        At <strong class="gradient-text">Learning Education Hub (LEH)</strong>, we redefine education. Step beyond basic theory and immerse yourself in a <strong>premium learning environment</strong> where expertise meets engagement. You'll gain cutting-edge, industry-relevant skills through <strong>interactive, hands-on offline sessions</strong> led by seasoned industry professionals. With our dedication to <strong>small batch sizes</strong>, you receive personalized mentorship and hands-on guidance, ensuring no question goes unanswered. Leverage <strong>live projects and real-world case studies</strong> to build a portfolio that truly stands out, culminating in <strong>certifications and internship support</strong> that seamlessly transition you from student to sought-after professional. We don't just teach code; we forge careers.
+                    </p>
+                </div>
+                
+                <div class="w-full lg:w-1/2 slide-in-right">
+                    <img th:src="@{/images/Logo1.jpg}" alt="Premium Learning Experience" class="rounded-xl shadow-lg w-full h-auto object-cover max-h-[400px] mx-auto">
+                </div>
+                
+            </div>
+
+
+            <div class="flex flex-col-reverse lg:flex-row items-center lg:space-x-12 mt-12">
+                
+
+                   <div class="w-full lg:w-1/2 slide-in-right">
+                        <img th:src="@{/images/wd.webp}" alt="Premium Learning Experience" class="rounded-xl shadow-lg w-full h-auto object-cover max-h-[400px] mx-auto">
+                    </div>
+
+                 <div class="w-full lg:w-1/2 mb-8 lg:mb-0 text-center lg:text-left slide-in-left">
+            
+                        <p class="text-base text-gray-600 max-w-4xl mx-auto leading-relaxed lg:mx-0 mt-6">
+                        We believe <strong>true preparation comes from experience</strong>. That's why LEH conducts regular <strong>interview simulation sessions</strong> where students face real-world technical challenges and problem-solving scenarios. Our <strong>industry-aligned curriculum</strong> is designed to tackle actual interview questions from companies like TCS, Infosys, Wipro, and Accenture. Students participate in <strong>coding tests, group discussions, and HR rounds</strong> that mirror the exact selection processes of their target companies, ensuring they're fully prepared when opportunity knocks.
+                        </p>
+                 </div>
+                
+            </div>
+        </div>
+    </section>
+
+
+    <style>
+    /* --- Animation for the section fade-in --- */
+    .fade-in-section {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-in-section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /* --- Card Styling (UPDATED: Reduced height) --- */
+    .card {
+        flex-shrink: 0; 
+        width: 256px; 
+        min-height: 260px; /* REDUCED from 300px to 260px */
+        margin-right: 24px; 
+        background: linear-gradient(145deg, #f5f5f5 0%, #ffffff 100%); 
+        border: 1px solid #e0e0e0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        padding: 25px; /* Slightly reduced padding */
+        text-align: center; 
+        display: flex; 
+        flex-direction: column;
+        justify-content: space-between; 
+        align-items: center;
+    }
+    
+    .testimonial-icon {
+        color: #1e88e5; 
+        font-size: 2.5rem; 
+        opacity: 0.2;
+        margin-bottom: 15px; 
+    }
+    
+    .quote-wrapper {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .testimonial-quote {
+        position: relative;
+        z-index: 10;
+        color: #374151;
+        font-weight: 500;
+        margin-top: 0; 
+        white-space: normal; /* Allows text to wrap */
+        font-size: 0.9rem; /* Slightly smaller font */
+        line-height: 1.4; /* Better line spacing */
+    }
+    
+    .testimonial-author {
+        color: #1a237e;
+        font-weight: 700;
+        display: block;
+        margin-top: 0.75rem; /* Reduced margin */
+        flex-shrink: 0; 
+        font-size: 0.85rem; /* Slightly smaller author text */
+    }
+
+    .stars-container {
+        margin-bottom: 0.75rem; /* Reduced margin */
+        flex-shrink: 0;
+    }
+
+    /* --- NEW CSS for hiding the scrollbar --- */
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+    }
+</style>
+
+<section class="py-20 text-center bg-gray-100 fade-in-section">
+    <div class="container mx-auto px-4 overflow-hidden">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-10 text-indigo-500" >What Students Say !</h2>
+        
+        <div class="scrolling-container overflow-x-auto scroll-snap-type-x-mandatory scrollbar-hide">
+            <div class="scrolling-wrapper">
+                
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+                    
+                    <p class="text-base italic mb-2 testimonial-quote">"Learning Education Hub is excellent! The courses are top quality and the faculty is professional. I highly recommend this coaching center."</p>
+                    <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Shweta Shrivastava</strong>
+                </div>
+                
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+                    
+                    <p class="text-base italic mb-2 testimonial-quote">"It's wonderful to join Learning Education Hub. They have excellent facilities and equipment available to all."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Satish Sahu</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+
+                    <p class="text-base italic mb-2 testimonial-quote">"Here we choose our career with good support. Mind-blowing facilities, excellent knowledge in the field of computers."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Richa Kourav</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+            
+                    <p class="text-base italic mb-2 testimonial-quote">"Learning Education Hub is excellent! The courses are top quality and the faculty is professional. I highly recommend this coaching center."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Ritika Verma</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+                    
+                    <p class="text-base italic mb-2 testimonial-quote">"It's wonderful to join Learning Education Hub. They have excellent facilities and equipment available to all."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i> </div>
+                    <strong class="text-sm testimonial-author">- Namami Vyas</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+                    
+                    <p class="text-base italic mb-2 testimonial-quote">"Here we choose our career with good support. Mind-blowing facilities, excellent knowledge in the field of computers."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Vandana Tiwari</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+                
+                    <p class="text-base italic mb-2 testimonial-quote">"Learning Education Hub is excellent! The courses are top quality and the faculty is professional. I highly recommend this coaching center."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Atul Tiwari</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+
+                    <p class="text-base italic mb-2 testimonial-quote">"It's wonderful to join Learning Education Hub. They have excellent facilities and equipment available to all."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Bhavana Yadav</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+
+                    <p class="text-base italic mb-2 testimonial-quote">"Here we choose our career with good support. Mind-blowing facilities, excellent knowledge in the field of computers."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Anshi</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+                        
+                    <p class="text-base italic mb-2 testimonial-quote">"Learning Education Hub is excellent! The courses are top quality and the faculty is professional. I highly recommend this coaching center."</p>
+                    <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Shweta Shrivastava</strong>
+                </div>
+                
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+
+                    <p class="text-base italic mb-2 testimonial-quote">"It's wonderful to join Learning Education Hub. They have excellent facilities and equipment available to all."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Satish Sahu</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+
+                    <p class="text-base italic mb-2 testimonial-quote">"Here we choose our career with good support. Mind-blowing facilities, excellent knowledge in the field of computers."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Richa Kourav</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+
+                    <p class="text-base italic mb-2 testimonial-quote">"Learning Education Hub is excellent! The courses are top quality and the faculty is professional. I highly recommend this coaching center."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Ritika Verma</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+
+                    <p class="text-base italic mb-2 testimonial-quote">"It's wonderful to join Learning Education Hub. They have excellent facilities and equipment available to all."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i> </div>
+                    <strong class="text-sm testimonial-author">- Namami Vyas</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+
+                    <p class="text-base italic mb-2 testimonial-quote">"Here we choose our career with good support. Mind-blowing facilities, excellent knowledge in the field of computers."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Vandana Tiwari</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+
+                    <p class="text-base italic mb-2 testimonial-quote">"Learning Education Hub is excellent! The courses are top quality and the faculty is professional. I highly recommend this coaching center."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Atul Tiwari</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+
+                    <p class="text-base italic mb-2 testimonial-quote">"It's wonderful to join Learning Education Hub. They have excellent facilities and equipment available to all."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Bhavana Yadav</strong>
+                </div>
+
+                <div class="card rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-200 relative scroll-snap-align-start flex-shrink-0">
+
+                    <p class="text-base italic mb-2 testimonial-quote">"Here we choose our career with good support. Mind-blowing facilities, excellent knowledge in the field of computers."</p>
+                       <div class="text-yellow-500 stars-container">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <strong class="text-sm testimonial-author">- Anshi</strong>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        // --- Logic for section fade-in ---
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2 // Trigger when 20% of the section is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Stop observing after it's visible
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+
+        // --- ✨ NEW LOGIC FOR SWIPABLE AUTO-SCROLL ---
+        
+        const scrollingContainer = document.querySelector('.scrolling-container');
+        
+        // Check if the container exists on the page
+        if (scrollingContainer) {
+            let animationFrameId;
+            const scrollSpeed = 0.5; // Pixels per frame. Adjust this to be faster or slower.
+
+            // This is the function that scrolls
+            function scrollStep() {
+                scrollingContainer.scrollLeft += scrollSpeed;
+                
+                // Get the total width of the scrolling content
+                const scrollWidth = scrollingContainer.scrollWidth;
+                // Get the width of the visible container
+                const clientWidth = scrollingContainer.clientWidth;
+                
+                // We loop when we reach the halfway point (the start of the duplicates)
+                if (scrollingContainer.scrollLeft >= (scrollWidth / 2)) {
+                    scrollingContainer.scrollLeft = 0; // Reset to the beginning
+                }
+                
+                // Request the next frame
+                animationFrameId = requestAnimationFrame(scrollStep);
+            }
+
+            // Function to start scrolling
+            function startScrolling() {
+                // Clear any existing animation frame to prevent duplicates
+                cancelAnimationFrame(animationFrameId);
+                // Start the animation
+                animationFrameId = requestAnimationFrame(scrollStep);
+            }
+
+            // Function to stop scrolling
+            function stopScrolling() {
+                cancelAnimationFrame(animationFrameId);
+            }
+
+            // Start the scrolling on load
+            startScrolling();
+
+            // --- Event Listeners to stop/start on interaction ---
+            
+            // Pause on hover
+            scrollingContainer.addEventListener('mouseenter', stopScrolling);
+            // Resume on mouse leave
+            scrollingContainer.addEventListener('mouseleave', startScrolling);
+            
+            // Pause on touch (swipe)
+            scrollingContainer.addEventListener('touchstart', stopScrolling, { passive: true });
+            // Resume when touch ends
+            scrollingContainer.addEventListener('touchend', startScrolling, { passive: true });
+
+        }
+        // --- END OF NEW LOGIC ---
+    });
+</script>
+    <section class="py-20 text-center fade-in-section">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl sm:text-4xl font-bold text-indigo-500">Meet Our Leadership Team</h2>
+            <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto mb-12">
+                Guided by visionary leaders and supported by dedicated professionals passionate about education and technology
+            </p>
+
+            <div class="leadership-grid grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <div class="leadership-card team-card bg-white rounded-2xl shadow-xl p-8 relative">
+                    <div class="leadership-badge">Director</div>
+                    <div class="flex flex-col items-center">
+                        <img th:src="@{/images/ankitsir.jpg}" 
+                             alt="Ankit Maheshwari - Director" 
+                             class="leadership-profile mx-auto mb-6 rounded-full w-40 h-40 object-cover">
+                        <h3 class="text-2xl sm:text-3xl font-bold mb-2 text-blue-900">Ankit Maheshwari</h3>
+                        <p class="text-lg sm:text-xl text-blue-600 mb-4">Director</p>
+                        <p class="text-gray-700 leading-relaxed text-center">
+                            With over 12 years of experience in the education technology sector, 
+                            Ankit leads our vision of making quality tech education accessible to all. 
+                            His passion for innovation and student success drives our institution forward.
+                        </p>
+                        <p class="text-gray-600 italic mt-4 text-center">
+                            "We don't just teach technology; we inspire future innovators and problem-solvers 
+                            who will shape the digital landscape of tomorrow."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="leadership-card team-card bg-white rounded-2xl shadow-xl p-8 relative">
+                    <div class="leadership-badge">Executive Director</div>
+                    <div class="flex flex-col items-center">
+                        <img src="https://placehold.co/300x300/1e3a8a/FFFFFF?text=Abhijit+Sharma" 
+                             alt="Abhijit Sharma - Executive Director" 
+                             class="leadership-profile mx-auto mb-6 rounded-full w-40 h-40 object-cover">
+                        <h3 class="text-2xl sm:text-3xl font-bold mb-2 text-blue-900">Abhijit Sharma</h3>
+                        <p class="text-lg sm:text-xl text-blue-600 mb-4">Executive Director</p>
+                        <p class="text-gray-700 leading-relaxed text-center">
+                            Abhijit brings 10+ years of expertise in academic management and student development. 
+                            He oversees our curriculum design and ensures our programs remain industry-relevant.
+                        </p>
+                        <p class="text-gray-600 italic mt-4 text-center">
+                            "Our commitment is to provide not just education, but a transformative learning 
+                            experience that opens doors to incredible career opportunities."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-title text-3xl sm:text-4xl font-bold text-indigo-500">Our Core Teams</h3>
+            
+            <h3 class="team-group-heading">Teaching Team</h3>
+            <p class="team-group-subtitle">Dedicated professionals committed to delivering quality education and technical expertise.</p>
+
+            <div class="team-grid grid">
+                
+                <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                     <span class="team-badge teaching">TEACHING TEAM</span>
+                    <img th:src="@{/images/laxmi.jpg}" 
+                          alt="Laxmi Mam" 
+                          class="profile-img mx-auto mb-4 rounded-full w-24 h-24 sm:w-32 sm:h-32 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-blue-900">Laxmi Patel</h3>
+                   <!-- <p class="text-blue-600 mb-3">Senior Instructor (C++/Java)</p>-->
+                    <p class="text-gray-600 text-sm sm:text-base">
+                        Expert in C++ and Java, focusing on core programming concepts and practical application.
+                    </p>
+                </div>
+
+                <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                     <span class="team-badge teaching">TEACHING TEAM</span>
+                    <img th:src="@{/images/aditya.jpg}" 
+                          alt="Aditya Sir" 
+                          class="profile-img mx-auto mb-4 rounded-full w-24 h-24 sm:w-32 sm:h-32 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-blue-900">Aditya Sharma</h3>
+                    <!--<p class="text-blue-600 mb-3">Digital Marketing Head</p>-->
+                    <p class="text-gray-600 text-sm sm:text-base">
+                        Digital marketing expert with expertise in SEO, SEM, and social media strategies.
+                    </p>
+                </div>
+
+                <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                     <span class="team-badge teaching">TEACHING TEAM</span>
+                    <img th:src="@{/images/jp.jpg}" 
+                          alt="JP Sir" 
+                          class="profile-img mx-auto mb-4 rounded-full w-24 h-24 sm:w-32 sm:h-32 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-blue-900">JP yadav</h3>
+                  <!--  <p class="text-blue-600 mb-3">Core Instructor (DSA)</p>-->
+                    <p class="text-gray-600 text-sm sm:text-base">
+                        Focuses on Data Structures and Algorithms (DSA) to master competitive programming.
+                    </p>
+                </div>
+            </div>
+            
+            <h3 class="team-group-heading">Project Team</h3>
+            <p class="team-group-subtitle">Dedicated professionals committed to guiding students through real-world projects and development cycles.</p>
+            
+            <div class="team-grid grid">
+                <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                    <span class="team-badge project">PROJECT TEAM</span>
+                    <img th:src="@{/images/yash.jpg}" 
+                          alt="Yash Sir" 
+                          class="profile-img mx-auto mb-4 rounded-full w-24 h-24 sm:w-32 sm:h-32 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-blue-900">Yash Nagar</h3>
+                   <!-- <p class="text-blue-600 mb-3">Project Manager (Full Stack)</p>-->
+                    <p class="text-gray-600 text-sm sm:text-base">
+                        Guides students in developing end-to-end full-stack web applications and project planning.
+                    </p>
+                </div>
+
+                <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                    <span class="team-badge project">PROJECT TEAM</span>
+                    <img th:src="@{/images/raj.jpg}" 
+                          alt="Raj Sir" 
+                          class="profile-img mx-auto mb-4 rounded-full w-24 h-24 sm:w-32 sm:h-32 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-blue-900">Raj Thakur</h3>
+                   <!-- <p class="text-blue-600 mb-3">Project Coordinator</p>-->
+                    <p class="text-gray-600 text-sm sm:text-base">
+                        Oversees project lifecycle, ensuring timely delivery and quality assurance in student work.
+                    </p>
+                </div>
+
+                <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                    <span class="team-badge project">PROJECT TEAM</span>
+                    <img th:src="@{/images/ram.jpg}" 
+                          alt="Ram Sir" 
+                          class="profile-img mx-auto mb-4 rounded-full w-24 h-24 sm:w-32 sm:h-32 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-blue-900">Ram Vishwakarma</h3>
+                    <!--<p class="text-blue-600 mb-3">Project Handler (Frontend)</p>-->
+                    <p class="text-gray-600 text-sm sm:text-base">
+                        Specializes in front-end technologies (React, Vue) and UI/UX implementation in live projects.
+                    </p>
+                </div>
+            </div>
+                
+            <h3 class="team-group-heading">Sales & MarketingTeam</h3>
+            <p class="team-group-subtitle">Dedicated professionals committed to providing enrollment support and career counseling.</p>
+            
+            <div class="team-grid grid">
+                <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                     <span class="team-badge sales">SALES TEAM</span>
+                    <img th:src="@{/images/Anand.jpg}" 
+                          alt="Manoj" 
+                          class="profile-img mx-auto mb-4 rounded-full w-24 h-24 sm:w-32 sm:h-32 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-blue-900">Anand </h3>
+                  <!--  <p class="text-blue-600 mb-3">Enrollment Specialist</p>-->
+                    <p class="text-gray-600 text-sm sm:text-base">
+                        Manages student enrollments, providing course information and career guidance support.
+                    </p>
+                </div>
+                
+                <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                     <span class="team-badge sales">SALES  TEAM</span>
+                     <img th:src="@{/images/Rashmi.jpg}"  
+                          alt="Rashmi" 
+                          class="profile-img mx-auto mb-4 rounded-full w-24 h-24 sm:w-32 sm:h-32 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-blue-900">Rashmi Mishra</h3>
+                   <!-- <p class="text-blue-600 mb-3">Student Counselor</p>-->
+                    <p class="text-gray-600 text-sm sm:text-base">
+                        Provides one-on-one counseling to match student goals with the best-fit learning tracks.
+                    </p>
+                </div>
+                
+                <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                     <span class="team-badge sales">SALES TEAM</span>
+                     <img th:src="@{/images/Deepali.jpg}" 
+                          alt="Pooja" 
+                          class="profile-img mx-auto mb-4 rounded-full w-24 h-24 sm:w-32 sm:h-32 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-blue-900">Deepali Modanwal</h3>
+                  <!--  <p class="text-blue-600 mb-3">Admissions Support</p>-->
+                    <p class="text-gray-600 text-sm sm:text-base">
+                        Handles admission queries and ensures a smooth onboarding process for new students.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white text-blue-900 py-10 fade-in-section">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-8 text-center gradient-text text-indigo-500">Contact Us</h2> 
+            
+            <div class="flex flex-col md:flex-row items-center md:space-x-12">
+                
+                <div class="w-full md:w-1/2 mb-8 md:mb-0">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3356.0789932196903!2d77.43299727483033!3d23.22907250859143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c437a23cca1b1%3A0x1ab63361ba57714c!2sLEARNING%20EDUCATION%20HUB%20-%20C%20%26%20C%2B%2B%20Language%20Institute%20%2CPython%20Java%20Institute%20In%20Bhopal%20%2CTally%2CMSOffice%20Coaching%20In%20Bhopal!5e1!3m2!1sen!2sin!4v1749475109065!5m2!1sen!2sin" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="rounded-xl shadow-lg"></iframe>
+                </div>
+                
+                <div class="w-full md:w-1/2 text-center md:text-left">
+                    <p class="mb-3 text-lg">
+                        <span class="font-bold">📩:</span> 
+                        <a href="mailto:learningeducationhub@gmail.com" class="hover:underline focus:underline">learningeducationhub@gmail.com</a>
+                    </p>
+                    
+                    <p class="mb-3 text-lg">
+                        <span class="font-bold">📞:</span> 
+                        <a href="tel:7470610859" class="hover:underline focus:underline">7470610859</a>
+                    </p>
+                    
+                    <p class="mb-3 text-lg">
+                        <span class="font-bold">📍 :</span> 
+                        Kalpataru Tower, 131/16, Opp.Mahendra Coaching, Near Pragati Petrol Pump, Zone-II, Maharana Pratap Nagar, Bhopal, MP 462011
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="main-footer py-8 text-center">
+    <div class="container mx-auto px-4">
+        <small class="text-gray-300">Copyright © 2025 All rights reserved with LEH | Made in INDIA</small>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Mobile menu functionality
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.remove('-translate-x-full');
+            mobileMenuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.add('-translate-x-full');
+            mobileMenuOverlay.classList.add('hidden');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        hamburgerBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        mobileMenuOverlay.addEventListener('click', closeMenu);
+
+        // Fade-in sections on scroll
+        const sections = document.querySelectorAll('.fade-in-section');
+        const sectionObserverOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+
+        const sectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, sectionObserverOptions);
+
+        sections.forEach(section => {
+            sectionObserver.observe(section);
+        });
+
+        // Hero section elements animation
+        const heroElements = document.querySelectorAll('.hero-title, .hero-subtitle, .hero-button');
+        heroElements.forEach(el => el.classList.add('is-visible'));
+
+        // Hide-on-Scroll Logic
+        const header = document.getElementById('main-header');
+        let lastScrollY = window.scrollY;
+        const scrollThreshold = 100;
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY > lastScrollY && currentScrollY > scrollThreshold) {
+                header.classList.add('header-hidden');
+            } 
+            else if (currentScrollY < lastScrollY || currentScrollY < 10) {
+                header.classList.remove('header-hidden');
+            }
+
+            lastScrollY = currentScrollY;
+        });
+
+        // Hero video text animation
+        const video = document.getElementById('hero-video');
+        const textContent = document.getElementById('hero-text-content');
+        
+        const showTextBeforeEnd = 3; 
+        const textDisplayDuration = 5000;
+        
+        let showTime = 0;
+        let isTextVisible = false;
+
+        video.addEventListener('loadedmetadata', function() {
+            showTime = video.duration - showTextBeforeEnd;
+        });
+
+        video.addEventListener('timeupdate', function() {
+            if (showTime > 0 && video.currentTime >= showTime && !isTextVisible) {
+                isTextVisible = true;
+                video.pause();
+                textContent.classList.add('is-visible');
+
+                setTimeout(() => {
+                    textContent.classList.remove('is-visible');
+                    video.currentTime = 0;
+                    video.play();
+                    isTextVisible = false;
+                }, textDisplayDuration);
+            }
+        });
+        
+        video.play().catch(error => {
+            console.log("Autoplay was prevented. User may need to interact first to start the video.");
+        });
+
+        // Animated counter for stats
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        // Initialize counters when they come into view
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numberElement = entry.target.querySelector('.stat-number');
+                    const target = parseInt(numberElement.getAttribute('data-target'));
+                    animateCounter(numberElement, target);
+                    statObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-card').forEach(stat => {
+            statObserver.observe(stat);
+        });
+
+        // Auto-scroll for testimonials
+        const scrollingContainer = document.querySelector('.scrolling-container');
+        
+        if (scrollingContainer) {
+            let animationFrameId;
+            const scrollSpeed = 0.5;
+
+            function scrollStep() {
+                scrollingContainer.scrollLeft += scrollSpeed;
+                
+                const scrollWidth = scrollingContainer.scrollWidth;
+                const clientWidth = scrollingContainer.clientWidth;
+                
+                if (scrollingContainer.scrollLeft >= (scrollWidth / 2)) {
+                    scrollingContainer.scrollLeft = 0;
+                }
+                
+                animationFrameId = requestAnimationFrame(scrollStep);
+            }
+
+            function startScrolling() {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = requestAnimationFrame(scrollStep);
+            }
+
+            function stopScrolling() {
+                cancelAnimationFrame(animationFrameId);
+            }
+
+            startScrolling();
+
+            scrollingContainer.addEventListener('mouseenter', stopScrolling);
+            scrollingContainer.addEventListener('mouseleave', startScrolling);
+            
+            scrollingContainer.addEventListener('touchstart', stopScrolling, { passive: true });
+            scrollingContainer.addEventListener('touchend', startScrolling, { passive: true });
+        }
+    });
+</script>
 </body>
 </html>

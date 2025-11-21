@@ -1,28 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learning Education Hub - Courses</title>
+    <title>Learning Education Hub - About Us</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --secondary: #f59e0b;
+            --accent: #10b981;
+            --dark: #1e1b4b;
+            --light: #f8fafc;
+            --team-teaching: #10b981;
+            --team-project: #3b82f6;
+            --team-sales: #f59e0b;
+        }
+        
         body {
-            font-family: 'Inter', sans-serif;
-            color: #1a237e;
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
             overflow-x: hidden;
+            background-color: var(--light);
         }
 
-        /* Darker Blue Gradient */
         .gradient-text {
-            background: linear-gradient(90deg, #1565c0, #42a5f5); 
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Animation classes for fade-in effect on scroll */
+        /* Animation classes */
         .fade-in-section {
             opacity: 0;
             transform: translateY(20px);
@@ -34,299 +47,757 @@
             transform: translateY(0);
         }
 
-        .card:hover {
-            transform: scale(1.05);
-            /* Using a darker blue shadow for consistency with the new gradient */
-            box-shadow: 0 0 20px 5px rgba(21, 101, 192, 0.3); 
+        /* Header styles */
+        .main-header {
+            background: rgba(30, 27, 75, 0.95);
+            backdrop-filter: blur(10px);
         }
-        
-        .course-card {
+
+        .header-hidden {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-menu-overlay {
+            background-color: rgba(0, 0, 0, 0.75);
+        }
+
+        .mobile-menu {
+            background-color: var(--dark);
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.5);
+            width: 280px;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu {
+                width: 320px;
+            }
+        }
+
+        .mobile-nav-item {
             transition: all 0.3s ease;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: white;
+        }
+
+        .mobile-nav-item:hover {
+            background-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        /* Team Badges */
+        .team-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 9999px;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .team-badge.teaching {
+            background-color: var(--team-teaching);
+            color: white;
+        }
+        .team-badge.project {
+            background-color: var(--team-project);
+            color: white;
+        }
+        .team-badge.sales {
+            background-color: var(--team-sales);
+            color: white;
+        }
+
+        /* Hackathon badge */
+        .hackathon-badge {
+            background: linear-gradient(90deg, var(--secondary), #f97316);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(90deg, var(--secondary), #f97316);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        /* Footer styles */
+        .main-footer {
+            background: var(--dark);
+            color: white;
+        }
+
+        /* Team card animations */
+        .team-card {
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            cursor: pointer;
         }
         
-        .course-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(21, 101, 192, 0.2);
+        .team-card:hover {
+             transform: translateY(-5px);
+             box-shadow: 0 10px 20px rgba(79, 70, 229, 0.1);
+        }
+
+        .fade-in-section.is-visible .team-card {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered delays for team cards */
+        .fade-in-section.is-visible .team-card:nth-child(1) { transition-delay: 0.1s; }
+        .fade-in-section.is-visible .team-card:nth-child(2) { transition-delay: 0.2s; }
+        .fade-in-section.is-visible .team-card:nth-child(3) { transition-delay: 0.3s; }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 1rem;
+        }
+        
+        .gallery-item {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 0.75rem;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Tablet */
+        @media (min-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            .gallery-item {
+                height: 300px;
+            }
+        }
+        
+        /* Desktop */
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+            .gallery-item {
+                height: 350px;
+            }
+        }
+
+        /* Team Group Headings */
+        .team-group-heading {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .team-group-subtitle {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive Grid Systems */
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Tablet */
+        @media (min-width: 768px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        /* Desktop */
+        @media (min-width: 1024px) {
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        /* Leadership Cards */
+        .leadership-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Mobile First Responsive Design */
+        @media (max-width: 767px) {
+            .hero-title {
+                font-size: 2.25rem;
+                line-height: 1.2;
+            }
+            
+            .stat-card {
+                padding: 1.25rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .leadership-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
         }
     </style>
 </head>
-<body class="bg-gray-100">
+<body class="bg-white">
 
-    <header class="bg-blue-800 bg-opacity-30 backdrop-blur-md sticky top-0 z-50">
-        <nav class="container mx-auto flex flex-col sm:flex-row items-center justify-between p-4">
-            <a href="#" class="flex items-center space-x-2 mb-4 sm:mb-0">
-                <span class="text-3xl font-bold text-white">Learning Education Hub</span>
+<!-- Header -->
+<header id="main-header" class="main-header sticky top-0 z-50">
+    <nav class="container mx-auto flex items-center justify-between p-4 text-white">
+        <a th:href="@{/}" class="flex items-center space-x-2">
+            <span class="text-xl md:text-2xl font-bold text-white">Learning Education Hub</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex items-center space-x-8 text-lg font-semibold">
+            <a th:href="@{/}" class="hover:text-indigo-300 transition-colors duration-300">Home</a>
+            <a th:href="@{/hackathon}" class="hover:text-indigo-300 transition-colors duration-300">Hackathon <span class="hackathon-badge">New</span></a>
+            <a th:href="@{/aboutus}" class="hover:text-indigo-300 transition-colors duration-300">About Us</a>
+            <a th:href="@{/course}" class="hover:text-indigo-300 transition-colors duration-300">Courses</a>
+            <a th:href="@{/services}" class="hover:text-indigo-300 transition-colors duration-300">Our Service</a>
+            <a th:href="@{/contactus}" class="hover:text-indigo-300 transition-colors duration-300">Contact Us</a>
+        </div>
+        
+        <!-- Desktop Buttons -->
+        <div class="hidden lg:flex items-center space-x-4">
+            <a th:href="@{/auth/login}" class="btn-primary">Student Login</a>
+            <!--<a href="#" class="btn-secondary">Join Us</a>-->
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="lg:hidden">
+            <button id="hamburger-btn" class="focus:outline-none text-white" aria-label="Open menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay fixed inset-0 z-30 hidden lg:hidden"></div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 h-full text-white p-6 space-y-6 transform -translate-x-full transition-transform duration-300 ease-in-out z-40 flex flex-col lg:hidden">
+        <div class="mobile-menu-header flex items-center justify-between pb-4 border-b border-gray-700">
+            <span class="text-2xl font-bold">Menu</span>
+            <button id="close-menu-btn" class="focus:outline-none hover:bg-white hover:bg-opacity-10 rounded-full p-1 transition-colors" aria-label="Close menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="mobile-nav-links flex flex-col space-y-2 text-lg font-medium flex-grow">
+            <a th:href="@{/}" class="mobile-nav-item hover:text-indigo-300">Home</a>
+            <a th:href="@{/hackathon}" class="mobile-nav-item hover:text-indigo-300 flex items-center justify-between">
+                <span>Hackathon</span>
+                <span class="hackathon-badge">New</span>
             </a>
-            <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-8 text-lg font-semibold text-white">
-                <a href="@{/}" class="transition-all duration-300 hover:text-blue-300">Home</a>
-                <a href="@{/aboutus}" class="transition-all duration-300 hover:text-blue-300">About Us</a>
-                <a href="@{/courses}" class="transition-all duration-300 hover:text-blue-300 text-blue-300">Courses</a>
-                <a href="@{/services}" class="transition-all duration-300 hover:text-blue-300">Our Service</a>
-                <a href="#contact" class="transition-all duration-300 hover:text-blue-300">Contact Us</a>
-            </div>
-            <a href="#" class="mt-4 sm:mt-0 px-6 py-2 bg-blue-600 text-white font-bold rounded-full hover:scale-105 transition-transform duration-300">Join Us</a>
+            <a th:href="@{/aboutus}" class="mobile-nav-item hover:text-indigo-300">About Us</a>
+            <a th:href="@{/course}" class="mobile-nav-item hover:text-indigo-300">Courses</a>
+            <a th:href="@{/services}" class="mobile-nav-item hover:text-indigo-300">Our Service</a>
+            <a th:href="@{/contactus}" class="mobile-nav-item hover:text-indigo-300">Contact Us</a>
         </nav>
-    </header>
 
-    <main class="py-10">
-        <div class="container mx-auto px-4 fade-in-section">
-            <div class="text-center py-10">
-                <h1 class="text-5xl sm:text-6xl font-extrabold mb-4 gradient-text">Our Courses</h1>
-                <p class="text-lg sm:text-xl font-light text-gray-600 max-w-4xl mx-auto">
-                    Discover our comprehensive range of tech courses designed to launch your career in the digital world.
+        <div class="mobile-buttons flex flex-col space-y-3 mt-auto pt-4 border-t border-gray-700">
+            <a th:href="@{/auth/login}" class="btn-primary text-center py-3">Student Login</a>
+            <a href="#" class="btn-secondary text-center py-3">Join Us</a>
+        </div>
+    </div>
+</header>
+
+<main class="py-10">
+    <!-- Hero Section -->
+    <section class="container mx-auto px-4 py-16 fade-in-section">
+        <div class="text-center">
+            <h1 class="hero-title text-3xl md:text-5xl lg:text-6xl font-extrabold mb-6 text-blue-900">About Learning Education Hub</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+                Empowering the next generation of tech professionals through innovative education, 
+                hands-on training, and career-focused mentorship since 2015.
+            </p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="container mx-auto px-4 py-16 fade-in-section">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div>
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-6 gradient-text">Our Mission</h2>
+                <p class="text-base md:text-lg text-gray-700 leading-relaxed mb-6">
+                    To bridge the gap between academic learning and industry requirements by providing 
+                    comprehensive, practical education that transforms students into job-ready professionals.
+                </p>
+                <p class="text-base md:text-lg text-gray-700 leading-relaxed">
+                    We believe in learning by doing, and our project-based approach ensures that every 
+                    student graduates with real-world experience and a portfolio that stands out.
+                </p>
+            </div>
+            <div>
+                <img th:src="@{/images/ailab.jpg}" 
+                      alt="Learning Environment" 
+                      class="rounded-2xl shadow-2xl w-full h-auto object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-blue-900 text-white py-16 fade-in-section">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-8 lg:mb-12">Our Impact in Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-card p-4 md:p-6 bg-blue-800 rounded-xl transition-all duration-300 hover:bg-blue-700">
+                    <div class="text-2xl md:text-3xl lg:text-4xl font-bold mb-2">10000+</div>
+                    <div class="text-blue-200 text-sm md:text-base">Students Trained</div>
+                </div>
+                <div class="stat-card p-4 md:p-6 bg-blue-800 rounded-xl transition-all duration-300 hover:bg-blue-700">
+                    <div class="text-2xl md:text-3xl lg:text-4xl font-bold mb-2">95%</div>
+                    <div class="text-blue-200 text-sm md:text-base">Success Rate</div>
+                </div>
+                <div class="stat-card p-4 md:p-6 bg-blue-800 rounded-xl transition-all duration-300 hover:bg-blue-700">
+                    <div class="text-2xl md:text-3xl lg:text-4xl font-bold mb-2">50+</div>
+                    <div class="text-blue-200 text-sm md:text-base">Industry Partners</div>
+                </div>
+                <div class="stat-card p-4 md:p-6 bg-blue-800 rounded-xl transition-all duration-300 hover:bg-blue-700">
+                    <div class="text-2xl md:text-3xl lg:text-4xl font-bold mb-2">10</div>
+                    <div class="text-blue-200 text-sm md:text-base">Years of Excellence</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="container mx-auto px-4 py-16 fade-in-section">
+        <div class="text-center mb-12 lg:mb-16">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 gradient-text">Meet Our Leadership Team</h2>
+            <p class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+                Guided by experienced professionals passionate about education and technology
+            </p>
+        </div>
+
+        <!-- Director -->
+        <div class="leadership-card p-6 md:p-8 mb-8 lg:mb-12 fade-in-section">
+            <div class="flex flex-col lg:flex-row items-center gap-6 md:gap-8">
+                <div class="lg:w-1/3">
+                    <img th:src="@{/images/ankitsir.jpg}" 
+                         alt="Director" 
+                         class="rounded-2xl w-48 h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 object-cover mx-auto shadow-lg">
+                </div>
+                <div class="lg:w-2/3 text-center lg:text-left mt-6 lg:mt-0">
+                    <h3 class="text-xl md:text-2xl lg:text-3xl font-bold mb-2 text-blue-900">Ankit Maheshwari</h3>
+                    <p class="text-lg md:text-xl text-blue-600 mb-4"> Managing Director</p>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        With over 12 years of experience in the education technology sector, 
+                        Ankit leads our vision of making quality tech education accessible to all. 
+                        His passion for innovation and student success drives our institution forward.
+                    </p>
+                    <p class="text-gray-700 italic leading-relaxed">
+                        "We don't just teach technology; we inspire future innovators and problem-solvers 
+                        who will shape the digital landscape of tomorrow."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Executive Director -->
+        <div class="leadership-card p-6 md:p-8 mb-8 lg:mb-12 fade-in-section">
+            <div class="flex flex-col lg:flex-row-reverse items-center gap-6 md:gap-8">
+                <div class="lg:w-1/3">
+                    <img src="https://placehold.co/300x300/1e3a8a/FFFFFF?text=Abhijit+Sharma" 
+                         alt="Executive Director" 
+                         class="rounded-2xl w-48 h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 object-cover mx-auto shadow-lg">
+                </div>
+                <div class="lg:w-2/3 text-center lg:text-left mt-6 lg:mt-0">
+                    <h3 class="text-xl md:text-2xl lg:text-3xl font-bold mb-2 text-blue-900">Abhijit Sharma</h3>
+                    <p class="text-lg md:text-xl text-blue-600 mb-4">Executive Director</p>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Abhijit brings 10+ years of expertise in academic management and student development. 
+                        He oversees our curriculum design and ensures our programs remain industry-relevant.
+                    </p>
+                    <p class="text-gray-700 italic leading-relaxed">
+                        "Our commitment is to provide not just education, but a transformative learning 
+                        experience that opens doors to incredible career opportunities."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching Team -->
+    <section class="container mx-auto px-4 py-16 fade-in-section">
+        <div class="text-center mb-8 lg:mb-12">
+            <h3 class="team-group-heading text-2xl md:text-3xl lg:text-4xl font-bold mb-4">Teaching Team</h3>
+            <p class="team-group-subtitle">Dedicated professionals committed to delivering quality education and technical expertise.</p>
+        </div>
+        
+        <div class="team-grid">
+            <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                <span class="team-badge teaching">TEACHING TEAM</span>
+                <img th:src="@{/images/laxmi.jpg}" 
+                      alt="Laxmi Patel" 
+                      class="rounded-full w-20 h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 object-cover mx-auto mb-4 shadow-md">
+                <h3 class="text-lg md:text-xl font-bold mb-2 text-blue-900">Laxmi patel</h3>
+                <!--<p class="text-blue-600 mb-3 text-sm md:text-base">Senior Instructor (Java)</p>-->
+                <p class="text-gray-600 text-sm md:text-base">
+                    Expert in C++ and Java, focusing on core programming concepts and practical application.
+                </p>
+            </div>
+
+            <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                <span class="team-badge teaching">TEACHING TEAM</span>
+                <img th:src="@{/images/aditya.jpg}" 
+                      alt="Aditya Sir" 
+                      class="rounded-full w-20 h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 object-cover mx-auto mb-4 shadow-md">
+                <h3 class="text-lg md:text-xl font-bold mb-2 text-blue-900">Aditya Sharma</h3>
+               <!-- <p class="text-blue-600 mb-3 text-sm md:text-base">Digital Marketing Head</p>-->
+                <p class="text-gray-600 text-sm md:text-base">
+                    Digital marketing expert with expertise in SEO, SEM, and social media strategies.
+                </p>
+            </div>
+
+            <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                <span class="team-badge teaching">TEACHING TEAM</span>
+                <img th:src="@{/images/jp.jpg}" 
+                      alt="JP Sir" 
+                      class="rounded-full w-20 h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 object-cover mx-auto mb-4 shadow-md">
+                <h3 class="text-lg md:text-xl font-bold mb-2 text-blue-900">JP Yadav</h3>
+                <!--<p class="text-blue-600 mb-3 text-sm md:text-base">Core Instructor (C & C++)</p>-->
+                <p class="text-gray-600 text-sm md:text-base">
+                    Focuses on Data Structures and Algorithms (DSA) to master competitive programming.
                 </p>
             </div>
         </div>
+    </section>
 
-        <section class="container mx-auto px-4 py-10 fade-in-section">
-            <h2 class="text-3xl sm:text-4xl font-bold mb-10 text-center gradient-text">Featured Programs</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden">
-                    <div class="h-48 bg-blue-600 flex items-center justify-center">
-                        <span class="text-white text-2xl font-bold">Full Stack Development</span>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Full Stack Web Development</h3>
-                        <p class="text-gray-600 mb-4">Master both front-end and back-end technologies to become a complete web developer.</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-blue-600 font-bold">6 Months</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Popular</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden">
-                    <div class="h-48 bg-green-600 flex items-center justify-center">
-                        <span class="text-white text-2xl font-bold">Data Science</span>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Data Science & Analytics</h3>
-                        <p class="text-gray-600 mb-4">Learn to extract insights from data using Python, ML algorithms, and visualization tools.</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-blue-600 font-bold">5 Months</span>
-                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">High Demand</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden">
-                    <div class="h-48 bg-purple-600 flex items-center justify-center">
-                        <span class="text-white text-2xl font-bold">AI & ML</span>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Artificial Intelligence</h3>
-                        <p class="text-gray-600 mb-4">Dive into the world of AI, neural networks, and machine learning applications.</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-blue-600 font-bold">8 Months</span>
-                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Advanced</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden">
-                    <div class="h-48 bg-red-600 flex items-center justify-center">
-                        <span class="text-white text-2xl font-bold">Cyber Security</span>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Cyber Security</h3>
-                        <p class="text-gray-600 mb-4">Learn to protect systems and networks from digital attacks and threats.</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-blue-600 font-bold">4 Months</span>
-                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Essential</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden">
-                    <div class="h-48 bg-yellow-600 flex items-center justify-center">
-                        <span class="text-white text-2xl font-bold">Cloud Computing</span>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Cloud Computing</h3>
-                        <p class="text-gray-600 mb-4">Master AWS, Azure, and Google Cloud platforms for modern infrastructure solutions.</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-blue-600 font-bold">5 Months</span>
-                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">Growing Field</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden">
-                    <div class="h-48 bg-indigo-600 flex items-center justify-center">
-                        <span class="text-white text-2xl font-bold">Mobile Development</span>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Mobile App Development</h3>
-                        <p class="text-gray-600 mb-4">Build cross-platform mobile applications using React Native and Flutter.</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-blue-600 font-bold">4 Months</span>
-                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm">Popular</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="container mx-auto px-4 py-10 fade-in-section">
-            <h2 class="text-3xl sm:text-4xl font-bold mb-10 text-center gradient-text">Learning Paths</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                
-                <div class="bg-white rounded-xl shadow-md p-6">
-                    <div class="flex items-start mb-4">
-                        <div class="bg-blue-100 p-3 rounded-lg mr-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">Beginner Friendly</h3>
-                            <p class="text-gray-600">No prior experience needed. Start from scratch and build a solid foundation in programming.</p>
-                        </div>
-                    </div>
-                    <ul class="list-disc list-inside text-gray-600 space-y-2 mt-4">
-                        <li>Introduction to Programming</li>
-                        <li>Web Development Basics</li>
-                        <li>Database Fundamentals</li>
-                        <li>Version Control with Git</li>
-                    </ul>
-                </div>
-                
-                <div class="bg-white rounded-xl shadow-md p-6">
-                    <div class="flex items-start mb-4">
-                        <div class="bg-green-100 p-3 rounded-lg mr-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">Intermediate Level</h3>
-                            <p class="text-gray-600">For those with basic knowledge looking to specialize and advance their skills.</p>
-                        </div>
-                    </div>
-                    <ul class="list-disc list-inside text-gray-600 space-y-2 mt-4">
-                        <li>Advanced Web Frameworks</li>
-                        <li>API Development</li>
-                        <li>Software Architecture</li>
-                        <li>DevOps Practices</li>
-                    </ul>
-                </div>
-                
-                <div class="bg-white rounded-xl shadow-md p-6">
-                    <div class="flex items-start mb-4">
-                        <div class="bg-purple-100 p-3 rounded-lg mr-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">Advanced Specialization</h3>
-                            <p class="text-gray-600">Deep dive into specialized areas for experienced developers.</p>
-                        </div>
-                    </div>
-                    <ul class="list-disc list-inside text-gray-600 space-y-2 mt-4">
-                        <li>Machine Learning Engineering</li>
-                        <li>Cloud Architecture</li>
-                        <li>Cybersecurity Analysis</li>
-                        <li>Blockchain Development</li>
-                    </ul>
-                </div>
-                
-                <div class="bg-white rounded-xl shadow-md p-6">
-                    <div class="flex items-start mb-4">
-                        <div class="bg-yellow-100 p-3 rounded-lg mr-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">Career Support</h3>
-                            <p class="text-gray-600">We help you transition into your dream tech career.</p>
-                        </div>
-                    </div>
-                    <ul class="list-disc list-inside text-gray-600 space-y-2 mt-4">
-                        <li>Resume & Portfolio Building</li>
-                        <li>Interview Preparation</li>
-                        <li>Industry Networking</li>
-                        <li>Internship Opportunities</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="container mx-auto px-4 py-10 text-center fade-in-section">
-            <h2 class="text-3xl sm:text-4xl font-bold mb-10 gradient-text">Why Choose Our Courses?</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                <div class="flex flex-col items-center p-6 rounded-xl bg-white shadow-md">
-                    <div class="text-blue-500 mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Industry-Relevant Curriculum</h3>
-                    <p class="text-sm text-gray-500">Our courses are designed with input from industry experts to ensure you learn the most in-demand skills.</p>
-                </div>
-                <div class="flex flex-col items-center p-6 rounded-xl bg-white shadow-md">
-                    <div class="text-blue-500 mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Hands-On Projects</h3>
-                    <p class="text-sm text-gray-500">Build real-world projects that you can showcase in your portfolio to potential employers.</p>
-                </div>
-                <div class="flex flex-col items-center p-6 rounded-xl bg-white shadow-md">
-                    <div class="text-blue-500 mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Mentorship & Community</h3>
-                    <p class="text-sm text-gray-500">Get guidance from experienced instructors and connect with a community of like-minded learners.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="container mx-auto px-4 py-10 fade-in-section">
-            <div class="bg-blue-50 rounded-2xl p-8 md:p-12 text-center">
-                <h2 class="text-3xl sm:text-4xl font-bold mb-4 gradient-text">Ready to Start Your Tech Journey?</h2>
-                <p class="text-lg text-gray-600 mb-6 max-w-2xl mx-auto">Join thousands of students who have transformed their careers with our industry-leading courses.</p>
-                <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <a href="#" class="px-8 py-3 bg-blue-600 text-white font-bold rounded-full hover:scale-105 transition-transform duration-300">Browse All Courses</a>
-                    <a href="#" class="px-8 py-3 bg-white text-blue-600 font-bold rounded-full border border-blue-600 hover:scale-105 transition-transform duration-300">Book a Consultation</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="bg-blue-900 text-white py-8 text-center">
-        <div class="container mx-auto px-4">
-            <small class="text-gray-300">Copyright © 2024 All rights reserved with LEH | Made in INDIA</small>
+    <!-- Project Team -->
+    <section class="container mx-auto px-4 py-16 fade-in-section">
+        <div class="text-center mb-8 lg:mb-12">
+            <h3 class="team-group-heading text-2xl md:text-3xl lg:text-4xl font-bold mb-4">Project Team</h3>
+            <p class="team-group-subtitle">Dedicated professionals committed to guiding students through real-world projects and development cycles.</p>
         </div>
-    </footer>
+        
+        <div class="team-grid">
+            <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                <span class="team-badge project">PROJECT TEAM</span>
+                <img th:src="@{/images/yash.jpg}" 
+                      alt="Yash Sir" 
+                      class="rounded-full w-20 h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 object-cover mx-auto mb-4 shadow-md">
+                <h3 class="text-lg md:text-xl font-bold mb-2 text-blue-900">Yash Nagar</h3>
+               <!-- <p class="text-blue-600 mb-3 text-sm md:text-base">Project Manager (Full Stack)</p>-->
+                <p class="text-gray-600 text-sm md:text-base">
+                    Guides students in developing end-to-end full-stack web applications and project planning.
+                </p>
+            </div>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
+            <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                <span class="team-badge project">PROJECT TEAM</span>
+                <img th:src="@{/images/raj.jpg}" 
+                      alt="Raj Sir" 
+                      class="rounded-full w-20 h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 object-cover mx-auto mb-4 shadow-md">
+                <h3 class="text-lg md:text-xl font-bold mb-2 text-blue-900">Raj Thakur</h3>
+               <!-- <p class="text-blue-600 mb-3 text-sm md:text-base">Project Coordinator</p>-->
+                <p class="text-gray-600 text-sm md:text-base">
+                    Oversees project lifecycle, ensuring timely delivery and quality assurance in student work.
+                </p>
+            </div>
 
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
+            <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                <span class="team-badge project">PROJECT TEAM</span>
+                <img th:src="@{/images/ram.jpg}" 
+                      alt="Ram Sir" 
+                      class="rounded-full w-20 h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 object-cover mx-auto mb-4 shadow-md">
+                <h3 class="text-lg md:text-xl font-bold mb-2 text-blue-900">Ram Vishwakarma</h3>
+               <!-- <p class="text-blue-600 mb-3 text-sm md:text-base">Project Handler (Frontend)</p>-->
+                <p class="text-gray-600 text-sm md:text-base">
+                    Specializes in front-end technologies (React, Vue) and UI/UX implementation in live projects.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sales Team -->
+    <section class="container mx-auto px-4 py-16 fade-in-section">
+        <div class="text-center mb-8 lg:mb-12">
+            <h3 class="team-group-heading text-2xl md:text-3xl lg:text-4xl font-bold mb-4">Sales & Marketing Team</h3>
+            <p class="team-group-subtitle">Dedicated professionals committed to providing enrollment support and career counseling.</p>
+        </div>
+        
+        <div class="team-grid">
+            <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                <span class="team-badge sales">SALES TEAM</span>
+                <img th:src="@{/images/Anand.jpg}" 
+                      alt="Manoj" 
+                      class="rounded-full w-20 h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 object-cover mx-auto mb-4 shadow-md">
+                <h3 class="text-lg md:text-xl font-bold mb-2 text-blue-900">Anand </h3>
+               <!-- <p class="text-blue-600 mb-3 text-sm md:text-base">Enrollment Specialist</p>-->
+                <p class="text-gray-600 text-sm md:text-base">
+                    Manages student enrollments, providing course information and career guidance support.
+                </p>
+            </div>
+            
+            <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                <span class="team-badge sales">SALES TEAM</span>
+                <img th:src="@{/images/Rashmi.jpg}"  
+                      alt="Rashmi" 
+                      class="rounded-full w-20 h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 object-cover mx-auto mb-4 shadow-md">
+                <h3 class="text-lg md:text-xl font-bold mb-2 text-blue-900">Rashmi Mishra</h3>
+                <!--<p class="text-blue-600 mb-3 text-sm md:text-base">Student Counselor</p>-->
+                <p class="text-gray-600 text-sm md:text-base">
+                    Provides one-on-one counseling to match student goals with the best-fit learning tracks.
+                </p>
+            </div>
+            
+            <div class="team-card bg-white rounded-xl shadow-lg p-6 text-center">
+                <span class="team-badge sales">SALES TEAM</span>
+                <img th:src="@{/images/Deepali.jpg}"  
+                      alt="Pooja" 
+                      class="rounded-full w-20 h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 object-cover mx-auto mb-4 shadow-md">
+                <h3 class="text-lg md:text-xl font-bold mb-2 text-blue-900">Deepali Modanwal</h3>
+               <!-- <p class="text-blue-600 mb-3 text-sm md:text-base">Admissions Support</p>-->
+                <p class="text-gray-600 text-sm md:text-base">
+                    Handles admission queries and ensures a smooth onboarding process for new students.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="bg-blue-50 py-16 fade-in-section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8 lg:mb-12">
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 gradient-text">Our Core Values</h2>
+            </div>
+            <div class="values-grid">
+                <div class="text-center p-6">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🚀</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900">Innovation</h3>
+                    <p class="text-gray-600 text-sm md:text-base">
+                        Constantly evolving our curriculum to match industry trends and technological advancements
+                    </p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">💡</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900">Excellence</h3>
+                    <p class="text-gray-600 text-sm md:text-base">
+                        Committed to delivering the highest quality education and student support
+                    </p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🤝</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900">Community</h3>
+                    <p class="text-gray-600 text-sm md:text-base">
+                        Building a supportive network of learners, mentors, and industry professionals
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section class="container mx-auto px-4 py-16 fade-in-section">
+        <div class="text-center mb-8 lg:mb-12">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 gradient-text">Our Campus & Activities</h2>
+            <p class="text-base md:text-lg text-gray-600">A glimpse into the vibrant learning environment at LEH.</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <img th:src="@{/images/ailab.jpg}" alt="AI Lab" class="gallery-item">
+            <img th:src="@{/images/classroom.jpg}" alt="Classroom" class="gallery-item">
+            <img th:src="@{/images/clasroom2.jpg}" alt="Lab Session" class="gallery-item">
+            <img th:src="@{/images/counciling.jpg}" alt="Counseling Session" class="gallery-item">
+            <img th:src="@{/images/coridor.jpg}" alt="Campus Corridor" class="gallery-item">
+            <img th:src="@{/images/lab.jpg}" alt="Computer Lab" class="gallery-item">
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="main-footer py-8 text-center">
+    <div class="container mx-auto px-4">
+        <small class="text-gray-300">Copyright © 2024 All rights reserved with LEH | Made in INDIA</small>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Mobile menu functionality
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.remove('-translate-x-full');
+            mobileMenuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.add('-translate-x-full');
+            mobileMenuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        hamburgerBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        mobileMenuOverlay.addEventListener('click', closeMenu);
+        
+        // Scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    
+                    // Animate team cards with staggered delay
+                    if (entry.target.querySelector('.team-card')) {
+                         const cards = entry.target.querySelectorAll('.team-card');
+                         cards.forEach((card, index) => {
+                             card.style.opacity = 0;
+                             card.style.transform = 'translateY(20px)';
+                             
+                             setTimeout(() => {
+                                 card.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                                 card.style.transitionDelay = `${index * 0.1}s`; 
+                                 card.style.opacity = 1;
+                                 card.style.transform = 'translateY(0)';
+                             }, 50);
+                        });
                     }
-                });
-            }, observerOptions);
-
-            const fadeElements = document.querySelectorAll('.fade-in-section');
-            fadeElements.forEach(el => {
-                observer.observe(el);
+                    observer.unobserve(entry.target);
+                }
             });
+        }, observerOptions);
+
+        const fadeElements = document.querySelectorAll('.fade-in-section');
+        fadeElements.forEach(el => {
+            observer.observe(el);
         });
-    </script>
+
+        // Hide-on-Scroll Logic for header
+        const header = document.getElementById('main-header');
+        let lastScrollY = window.scrollY;
+        const scrollThreshold = 100;
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY > lastScrollY && currentScrollY > scrollThreshold) {
+                header.classList.add('header-hidden');
+            } else if (currentScrollY < lastScrollY || currentScrollY < 10) {
+                header.classList.remove('header-hidden');
+            }
+
+            lastScrollY = currentScrollY;
+        });
+    });
+</script>
 </body>
 </html>

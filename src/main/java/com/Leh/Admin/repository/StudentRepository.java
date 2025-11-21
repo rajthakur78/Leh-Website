@@ -10,7 +10,8 @@ import java.util.Optional;
 public interface StudentRepository extends JpaRepository<Student, Long> {
     
     // ✅ Add this method to find student by referenceId
-    Student findByReferenceId(String referenceId);
+  Student findByReferenceId(String referenceId);
+
     
     // ✅ Optional: If you want to use Optional for null safety
     Optional<Student> findOptionalByReferenceId(String referenceId);
