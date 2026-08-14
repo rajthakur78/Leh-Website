@@ -79,7 +79,7 @@ public class QuizController {
             System.out.println("🎯 QUIZ SUBMISSION STARTED FOR: " + referenceId);
             System.out.println("📦 ALL PARAMETERS: " + params);
 
-            // ✅ Convert form answers to Map<Long, Integer>
+            //  Convert form answers to Map<Long, Integer>
             Map<Long, Integer> convertedAnswers = new HashMap<>();
             for (Map.Entry<String, String> entry : params.entrySet()) {
                 if (entry.getKey().startsWith("q_")) {
@@ -96,16 +96,16 @@ public class QuizController {
 
             System.out.println("📝 TOTAL VALID ANSWERS: " + convertedAnswers.size());
 
-            // ✅ Evaluate and save submission
+            // Evaluate and save submission
             Integer score = quizService.evaluateQuiz(referenceId, convertedAnswers);
             List<Question> questions = quizService.getQuestionsForStudent(referenceId);
 
             System.out.println("✅ QUIZ EVALUATED - SCORE: " + score + "/" + questions.size());
 
-            // ✅ Get feedback
+            // Get feedback
             List<Map<String, Object>> feedback = quizService.getFeedbackForStudent(referenceId);
 
-            // ✅ Update student record
+            // Update student record
             Student updatedStudent = studentService.getStudent(referenceId);
             updatedStudent.setQuizScore(score);
             updatedStudent.setQuizCompleted(true);

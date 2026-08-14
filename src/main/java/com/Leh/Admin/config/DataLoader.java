@@ -18,612 +18,621 @@ public class DataLoader implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) throws Exception {
-        // ✅ Define questions for each course
+        // Define questions for each course
         Map<String, List<Question>> courseQuestions = new HashMap<>();
 
         courseQuestions.put("ADJV", List.of(
         		
-        		new Question("Which class in Java represents immutable character sequences?",
-        			    List.of("String", "StringBuilder", "StringBuffer", "CharSequence"), 0, "ADJV"),
+        		new Question("Which keyword is used for decision making in Java?",
+        		        List.of("when", "if", "case", "select"), 1, "ADJV"),
 
-        			new Question("Which method is used to get the length of a String?",
-        			    List.of("size()", "length()", "count()", "getLength()"), 1, "ADJV"),
-        			
-        			new Question("Which method of Thread is used to check whether a thread is still running?",
-        			        List.of("isAlive()", "active()", "isRunning()", "isWorking()"), 0, "ADJV"),
+        		new Question("Which block runs when if condition is false?",
+        		        List.of("elif", "else", "default", "otherwise"), 1, "ADJV"),
 
-        			new Question("Which class is used to create a thread-safe dynamic array in Java?",
-        			        List.of("ArrayList", "Vector", "LinkedList", "CopyOnWriteArrayList"), 1, "ADJV"),
+        		new Question("Which structure checks multiple conditions in order?",
+        		        List.of("if", "if-else", "if-else-if", "switch"), 2, "ADJV"),
 
+        		new Question("Which keyword starts a switch statement?",
+        		        List.of("case", "switch", "select", "choose"), 1, "ADJV"),
 
-        			new Question("Which operator is used for String concatenation?",
-        			    List.of("+", "&&", "||", "*"), 0, "ADJV"),
+        		new Question("Which label handles no matching case in switch?",
+        		        List.of("none", "else", "default", "other"), 2, "ADJV"),
 
-        			new Question("Which method compares two strings lexicographically?",
-        			    List.of("equals()", "equalsIgnoreCase()", "compareTo()", "match()"), 2, "ADJV"),
+        		new Question("Which statement exits a switch or loop?",
+        		        List.of("stop", "end", "break", "exit"), 2, "ADJV"),
 
-        			new Question("Which method checks if two strings have the same content?",
-        			    List.of("==", "equals()", "compare()", "same()"), 1, "ADJV"),
+        		new Question("Which causes fall-through in switch?",
+        		        List.of("continue", "missing break", "default", "return"), 1, "ADJV"),
 
-        			new Question("Which method returns a substring from a String?",
-        			    List.of("cut()", "sub()", "substring()", "slice()"), 2, "ADJV"),
+        		new Question("Which can be used as switch expression (Java 8)?",
+        		        List.of("int", "String", "enum", "all of these"), 3, "ADJV"),
 
-        			new Question("Which method converts all characters of a string to uppercase?",
-        			    List.of("toUpper()", "upper()", "toUpperCase()", "makeUpper()"), 2, "ADJV"),
+        		new Question("Which operator tests equality in conditions?",
+        		        List.of("=", "==", "===", "equals"), 1, "ADJV"),
 
-        			new Question("Which method trims leading and trailing spaces?",
-        			    List.of("stripSpaces()", "trim()", "clean()", "removeSpace()"), 1, "ADJV"),
+        		new Question("Which operator means not equal?",
+        		        List.of("!=", "==", "=", "<>"), 0, "ADJV"),
 
-        			new Question("Which method checks whether a string starts with a given prefix?",
-        			    List.of("beginsWith()", "starts()", "startsWith()", "prefix()"), 2, "ADJV"),
+        		new Question("Which operator checks greater than?",
+        		        List.of("<", ">", "<=", ">="), 1, "ADJV"),
 
-        			new Question("Which method returns true if a string contains a sequence of characters?",
-        			    List.of("includes()", "has()", "contains()", "inside()"), 2, "ADJV"),
+        		new Question("Which operator checks less than or equal?",
+        		        List.of("<=", ">=", "==", "!="), 0, "ADJV"),
 
-        			new Question("Which method is used to replace characters in a string?",
-        			    List.of("swap()", "replace()", "change()", "modify()"), 1, "ADJV"),
+        		new Question("Which logical operator checks both conditions true?",
+        		        List.of("||", "and", "&&", "|"), 2, "ADJV"),
 
-        			new Question("Which method splits a string into an array?",
-        			    List.of("cut()", "separate()", "split()", "slice()"), 2, "ADJV"),
+        		new Question("Which logical operator checks at least one true?",
+        		        List.of("&&", "or", "||", "&"), 2, "ADJV"),
 
-        			new Question("Which method returns the character at a specific index?",
-        			    List.of("charAt()", "getChar()", "index()", "get()"), 0, "ADJV"),
+        		new Question("Which logical operator negates condition?",
+        		        List.of("!", "~", "not", "^"), 0, "ADJV"),
 
-        			new Question("Which class provides mutable string operations?",
-        			    List.of("String", "StringTokenizer", "StringBuilder", "Character"), 2, "ADJV"),
+        		new Question("Which keyword is used for nested conditions?",
+        		        List.of("nested", "if inside if", "elif", "double"), 1, "ADJV"),
 
-        			new Question("Which String method compares ignoring case?",
-        			    List.of("equals()", "matchIgnoreCase()", "equalsIgnoreCase()", "compareIgnoreCase()"), 2, "ADJV"),
+        		new Question("Which block runs when all if-else-if fail?",
+        		        List.of("none", "default", "else", "end"), 2, "ADJV"),
 
-        			new Question("\"Java\".intern() returns?",
-        			    List.of("New String", "String literal reference", "Null", "A boolean"), 1, "ADJV"),
+        		new Question("Which statement can replace long if-else chains?",
+        		        List.of("for", "switch", "while", "goto"), 1, "ADJV"),
 
-        			new Question("Which method concatenates two strings?",
-        			    List.of("add()", "concat()", "join()", "append()"), 1, "ADJV"),
+        		new Question("Which statement allows multiple discrete choices?",
+        		        List.of("if", "if-else", "switch", "loop"), 2, "ADJV"),
 
-        			new Question("Which of these is NOT a String method?",
-        			    List.of("valueOf()", "charAt()", "append()", "substring()"), 2, "ADJV"),
+        		new Question("Which is valid if syntax in Java?",
+        		        List.of("if a>5", "if(a>5)", "if: a>5", "if a>5:"), 1, "ADJV"),
 
-        			new Question("What is the index of the first character in a string?",
-        			    List.of("1", "0", "-1", "Depends on JVM"), 1, "ADJV"),
+        		new Question("Which part is mandatory in if statement?",
+        		        List.of("else", "condition", "colon", "default"), 1, "ADJV"),
 
-        			new Question("What does equals() compare?",
-        			    List.of("Memory address", "Content", "Hashcode only", "Object type"), 1, "ADJV"),
+        		new Question("Which is optional in if statement?",
+        		        List.of("condition", "if", "else", "parentheses"), 2, "ADJV"),
 
-        			new Question("What does '==' compare for Strings?",
-        			    List.of("Content", "Length", "Reference", "Unicode value"), 2, "ADJV"),
+        		new Question("Which data type is NOT allowed in switch (Java 8)?",
+        		        List.of("int", "char", "String", "double"), 3, "ADJV"),
 
-        			new Question("Which method converts a primitive to String?",
-        			    List.of("String.value()", "valueOf()", "convert()", "parseString()"), 1, "ADJV"),
+        		new Question("Which keyword is used to jump out of if block?",
+        		        List.of("break", "continue", "return", "exit"), 2, "ADJV"),
 
-        			new Question("Which method returns string hash value?",
-        			    List.of("getHash()", "hash()", "hashCode()", "code()"), 2, "ADJV"),
+        		new Question("Which statement ends program execution from main?",
+        		        List.of("break", "return", "stop", "end"), 1, "ADJV"),
 
-        			new Question("Which class is thread-safe?",
-        			    List.of("StringBuilder", "StringBuffer", "String", "CharSequence"), 1, "ADJV"),
+        		new Question("Which can be used in switch case label?",
+        		        List.of("variable", "expression", "constant", "method call"), 2, "ADJV"),
 
-        			new Question("What is the default value of a String reference?",
-        			    List.of("Empty string", "null", "undefined", "0"), 1, "ADJV"),
+        		new Question("Which is true about switch cases?",
+        		        List.of("must be unique", "can repeat", "must be variables", "must be strings only"), 0, "ADJV"),
 
-        			new Question("Which method checks if a string ends with a suffix?",
-        			    List.of("ends()", "finishWith()", "endsWith()", "tail()"), 2, "ADJV"),
+        		new Question("Which executes when no break is present?",
+        		        List.of("only first case", "only default", "all following cases", "none"), 2, "ADJV"),
 
-        			new Question("Which method converts all characters to lowercase?",
-        			    List.of("low()", "lower()", "toLowerCase()", "downCase()"), 2, "ADJV"),
+        		new Question("Which keyword exits only the current loop?",
+        		        List.of("return", "exit", "break", "stop"), 2, "ADJV"),
 
-        			new Question("String is part of which package?",
-        			    List.of("java.util", "java.lang", "java.io", "java.string"), 1, "ADJV"),
+        		new Question("Which keyword skips current iteration in loops?",
+        		        List.of("skip", "pass", "continue", "next"), 2, "ADJV"),
 
-        			new Question("Which method compares two strings ignoring case and lexicographically?",
-        			    List.of("compareToIgnoreCase()", "equalsIgnoreCase()", "matchIgnoreCase()", "lexIgnore()"), 0, "ADJV"),
+        		new Question("Which operator has higher precedence?",
+        		        List.of("&&", "||", "=", "!="), 0, "ADJV"),
 
-        			new Question("Which method returns index of a character?",
-        			    List.of("find()", "search()", "indexOf()", "locate()"), 2, "ADJV"),
+        		new Question("Which compares object references?",
+        		        List.of("equals()", "==", "compare()", "same()"), 1, "ADJV"),
 
-        			new Question("Which method returns last index of a character?",
-        			    List.of("indexOf()", "findLast()", "lastIndex()", "lastIndexOf()"), 3, "ADJV"),
+        		new Question("Which compares object content?",
+        		        List.of("==", "equals()", "same()", "compareTo()"), 1, "ADJV"),
 
-        			new Question("Which operator creates a new String object when applied on strings?",
-        			    List.of("+", "-", "=", "*"), 0, "ADJV"),
+        		new Question("Which statement supports ranges in cases (Java 14)?",
+        		        List.of("if", "switch", "while", "for"), 1, "ADJV"),
 
-        			new Question("Which method checks if string is empty?",
-        			    List.of("isBlank()", "isNull()", "isEmpty()", "empty()"), 2, "ADJV"),
+        		new Question("Which symbol separates case and code?",
+        		        List.of("->", ":", "::", ";"), 1, "ADJV"),
 
-        			new Question("Which method removes leading and trailing whitespace in Java 11?",
-        			    List.of("clean()", "strip()", "trimAll()", "sliceSpace()"), 1, "ADJV"),
+        		new Question("Which is enhanced switch syntax?",
+        		        List.of("case x ->", "case x :", "case(x)", "when x"), 0, "ADJV"),
 
-        			new Question("String pool exists in?",
-        			    List.of("Heap", "Stack", "Method area", "Native memory"), 0, "ADJV"),
+        		new Question("Which block executes after switch completes normally?",
+        		        List.of("end", "stop", "none", "next"), 2, "ADJV"),
 
-        			new Question("new String(\"abc\") creates?",
-        			    List.of("1 object", "2 objects", "0 objects", "3 objects"), 1, "ADJV"),
+        		new Question("Which statement can return value from switch (Java 14)?",
+        		        List.of("yield", "return", "give", "send"), 0, "ADJV"),
 
-        			new Question("Which string method joins multiple strings?",
-        			    List.of("merge()", "join()", "pack()", "concatAll()"), 1, "ADJV"),
+        		new Question("Which keyword returns value from switch expression?",
+        		        List.of("return", "yield", "give", "break"), 1, "ADJV"),
 
-        			new Question("Which class can tokenize strings?",
-        			    List.of("StringParser", "StringTokenizer", "StringDecoder", "Splitter"), 1, "ADJV"),
+        		new Question("Which is valid chained condition?",
+        		        List.of("a>b>c", "a>b && b>c", "a>b & b>c", "a>b,b>c"), 1, "ADJV"),
 
-        			new Question("Which method matches string using regex?",
-        			    List.of("regex()", "pattern()", "matches()", "like()"), 2, "ADJV"),
+        		new Question("Which executes when condition is true?",
+        		        List.of("else", "default", "if block", "case"), 2, "ADJV"),
 
-        			new Question("Which format is valid for a string literal?",
-        			    List.of("'Hello'", "\"Hello\"", "`Hello`", "$Hello$"), 1, "ADJV"),
+        		new Question("Which can replace nested ifs for equality checks?",
+        		        List.of("for", "switch", "while", "goto"), 1, "ADJV"),
 
-        			new Question("Which escape sequence represents a newline?",
-        			    List.of("\\n", "\\t", "\\r", "\\s"), 0, "ADJV"),
+        		new Question("Which keyword begins conditional statement?",
+        		        List.of("test", "if", "case", "when"), 1, "ADJV"),
 
-        			new Question("Which escape sequence represents a tab?",
-        			    List.of("\\n", "\\t", "\\r", "\\b"), 1, "ADJV"),
+        		new Question("Which operator checks identity and type not required?",
+        		        List.of("==", "equals()", "===", "is"), 0, "ADJV"),
 
-        			new Question("Which converts String to char array?",
-        			    List.of("toCharArray()", "charArray()", "splitChars()", "chars()"), 0, "ADJV"),
+        		new Question("Which is valid switch on enum?",
+        		        List.of("switch(int)", "switch(enumVar)", "switch(double)", "switch(list)"), 1, "ADJV"),
 
-        			new Question("Which method returns a formatted string?",
-        			    List.of("format()", "printf()", "design()", "build()"), 0, "ADJV"),
+        		new Question("Which block is mandatory in switch?",
+        		        List.of("default", "case", "switch", "break"), 2, "ADJV"),
 
-        			new Question("Which method creates string from bytes?",
-        			    List.of("fromBytes()", "byteString()", "String()", "makeBytes()"), 2, "ADJV"),
+        		new Question("Which part is optional in switch?",
+        		        List.of("switch", "case", "default", "expression"), 2, "ADJV"),
 
-        			new Question("Which method removes only leading spaces? (Java 11)",
-        			    List.of("strip()", "stripLeading()", "trimLeading()", "cutLeading()"), 1, "ADJV"),
+        		new Question("Which statement exits method immediately?",
+        		        List.of("break", "continue", "return", "stop"), 2, "ADJV"),
 
-        			new Question("Which method repeats a string n times?",
-        			    List.of("multiply()", "repeat()", "duplicate()", "times()"), 1, "ADJV"),
+        		new Question("Which logical operator has highest precedence?",
+        		        List.of("||", "&&", "!", "&"), 2, "ADJV"),
 
-        			new Question("Which method converts string to stream of chars?",
-        			    List.of("chars()", "toStream()", "charStream()", "getChars()"), 0, "ADJV"),
+        		new Question("Which checks multiple boolean conditions?",
+        		        List.of("if", "if-else", "logical operators", "switch"), 2, "ADJV"),
 
-        			new Question("Which method checks if string is blank?",
-        			    List.of("isEmpty()", "isBlank()", "isNull()", "isSpace()"), 1, "ADJV"),
-        			new Question("Which method compares two strings and returns 0 if they are equal?",
-        				    List.of("compare()", "compareTo()", "equals()", "match()"), 1, "ADJV"),
+        		new Question("Which is NOT relational operator?",
+        		        List.of("<", ">", "==", "&&"), 3, "ADJV"),
 
-        				new Question("Which method creates a new String by removing all whitespace?",
-        				    List.of("strip()", "removeSpaces()", "replaceAll(\" \", \"\")", "compress()"), 2, "ADJV"),
+        		new Question("Which is relational operator?",
+        		        List.of("+", "==", "*", "&"), 1, "ADJV"),
 
-        				new Question("Which method returns the Unicode value of a character at an index?",
-        				    List.of("charAt()", "codePointAt()", "unicode()", "getCode()"), 1, "ADJV"),
+        		new Question("Which checks both value and reference equality?",
+        		        List.of("==", "equals()", "both", "none"), 3, "ADJV"),
 
-        				new Question("Which method returns a byte array of a String?",
-        				    List.of("getBytes()", "toBytes()", "bytes()", "byteValue()"), 0, "ADJV"),
+        		new Question("Which supports pattern matching (Java 17)?",
+        		        List.of("if", "switch", "for", "while"), 1, "ADJV"),
 
-        				new Question("Which String method tells whether it matches a regex completely?",
-        				    List.of("match()", "fit()", "matches()", "regex()"), 2, "ADJV"),
+        		new Question("Which executes when case matches?",
+        		        List.of("only label", "case block", "switch header", "default"), 1, "ADJV"),
 
-        				new Question("Strings in Java are stored as a sequence of?",
-        				    List.of("int", "char", "byte", "float"), 1, "ADJV"),
+        		new Question("Which prevents fall-through?",
+        		        List.of("continue", "return", "break", "yield"), 2, "ADJV"),
 
-        				new Question("Which method extracts a character sequence between indexes?",
-        				    List.of("region()", "subSequence()", "cut()", "fragment()"), 1, "ADJV"),
+        		new Question("Which can be used in switch case (Java 8)?",
+        		        List.of("float", "double", "long", "char"), 3, "ADJV"),
 
-        				new Question("Finding index of substring from a specific position uses?",
-        				    List.of("indexOf(sub, fromIndex)", "locate()", "findFrom()", "scan()"), 0, "ADJV"),
+        		new Question("Which keyword is used for alternative condition after if?",
+        		        List.of("else", "elif", "when", "case"), 0, "ADJV"),
 
-        				new Question("String literal values are stored where?",
-        				    List.of("Stack", "Method area", "String pool", "Native heap"), 2, "ADJV"),
+        		new Question("Which executes when no case matches?",
+        		        List.of("none", "else", "default", "end"), 2, "ADJV"),
 
-        				new Question("\"abc\" == new String(\"abc\") results in?",
-        				    List.of("true", "false", "depends", "error"), 1, "ADJV"),
+        		new Question("Which operator joins boolean expressions?",
+        		        List.of("+", "&&", "==", ">"), 1, "ADJV"),
 
-        				new Question("Which method returns a copy of the string with replaced regex?",
-        				    List.of("replace()", "change()", "replaceAll()", "update()"), 2, "ADJV"),
+        		new Question("Which statement tests conditions sequentially?",
+        		        List.of("switch", "if-else-if", "for", "while"), 1, "ADJV"),
 
-        				new Question("Which method returns only the first regex replacement?",
-        				    List.of("replace()", "replaceFirst()", "replaceOne()", "replaceBegin()"), 1, "ADJV"),
+        		new Question("Which is valid multi-case label (Java 14)?",
+        		        List.of("case 1,2 ->", "case 1|2 :", "case(1,2)", "case 1 and 2"), 0, "ADJV"),
 
-        				new Question("How many objects created? String s = \"hi\" + \"bye\";",
-        				    List.of("1", "2", "0", "3"), 0, "ADJV"),
+        		new Question("Which keyword jumps to next loop iteration?",
+        		        List.of("skip", "next", "continue", "pass"), 2, "ADJV"),
 
-        				new Question("StringBuffer is?",
-        				    List.of("Immutable", "Mutable & thread-safe", "Mutable & not thread-safe", "Neither"), 1, "ADJV"),
+        		new Question("Which can be used in condition?",
+        		        List.of("assignment", "method call returning boolean", "class", "package"), 1, "ADJV"),
 
-        				new Question("Which class implements CharSequence?",
-        				    List.of("String", "StringBuilder", "StringBuffer", "All of these"), 3, "ADJV"),
+        		new Question("Which operator short-circuits?",
+        		        List.of("&", "|", "&&", "^"), 2, "ADJV"),
 
-        				new Question("Which method returns a string representation of an int?",
-        				    List.of("String.int()", "parseInt()", "String.valueOf()", "toString()"), 2, "ADJV"),
+        		new Question("Which operator does NOT short-circuit?",
+        		        List.of("&&", "||", "&", "!="), 2, "ADJV"),
 
-        				new Question("Which method checks if a string contains only whitespace?",
-        				    List.of("isWhitespace()", "isBlank()", "isEmpty()", "isSpace()"), 1, "ADJV"),
+        		new Question("Which is invalid in switch case?",
+        		        List.of("final int", "constant", "literal", "variable"), 3, "ADJV"),
 
-        				new Question("Which statement is true about StringBuilder?",
-        				    List.of("It is immutable", "It is synchronized", "It is faster than StringBuffer", "It is deprecated"), 2, "ADJV"),
+        		new Question("Which checks range in switch (Java 14)?",
+        		        List.of("if", "pattern matching", "for", "while"), 1, "ADJV"),
 
-        				new Question("Which method finds index of last occurrence of substring?",
-        				    List.of("lastIndexOf()", "endIndex()", "locateLast()", "searchEnd()"), 0, "ADJV"),
+        		new Question("Which executes when condition false and no else?",
+        		        List.of("default", "nothing", "error", "case"), 1, "ADJV"),
 
-        				new Question("Which String method returns a formatted value?",
-        				    List.of("template()", "format()", "build()", "structure()"), 1, "ADJV"),
+        		new Question("Which can replace long equality if chains?",
+        		        List.of("switch", "loop", "array", "map"), 0, "ADJV"),
 
-        				new Question("Which method returns array of characters?",
-        				    List.of("getChars()", "toCharArray()", "charArray()", "splitChars()"), 1, "ADJV"),
+        		new Question("Which operator checks logical NOT?",
+        		        List.of("~", "!", "^", "not"), 1, "ADJV"),
 
-        				new Question("Which constructor converts char array to String?",
-        				    List.of("String(char[])", "String.array()", "Chars.toString()", "convert()"), 0, "ADJV"),
+        		new Question("Which is NOT part of if statement?",
+        		        List.of("condition", "block", "case", "else"), 2, "ADJV"),
 
-        				new Question("Which method copies characters into an array?",
-        				    List.of("copyChars()", "extract()", "getChars()", "charCopy()"), 2, "ADJV"),
+        		new Question("Which part groups statements in if?",
+        		        List.of("()", "{}", "[]", "<>"), 1, "ADJV"),
 
-        				new Question("Which method appends a boolean to StringBuilder?",
-        				    List.of("add()", "append()", "push()", "put()"), 1, "ADJV"),
+        		new Question("Which statement selects one path?",
+        		        List.of("loop", "if-else", "array", "method"), 1, "ADJV"),
 
-        				new Question("Which statement about StringBuilder capacity is true?",
-        				    List.of("Capacity is equal to length", "Capacity grows automatically", "Capacity never changes", "Capacity must be set manually"), 1, "ADJV"),
+        		new Question("Which switch style returns value directly?",
+        		        List.of("statement switch", "expression switch", "old switch", "classic switch"), 1, "ADJV"),
 
-        				new Question("Which method ensures StringBuilder has at least given capacity?",
-        				    List.of("reserve()", "ensureCapacity()", "capacity()", "expand()"), 1, "ADJV"),
+        		new Question("Which keyword ends a case early?",
+        		        List.of("stop", "end", "break", "close"), 2, "ADJV"),
 
-        				new Question("Which method reverses characters in StringBuilder?",
-        				    List.of("reverse()", "invert()", "flip()", "rotate()"), 0, "ADJV"),
+        		new Question("Which supports multiple case labels together?",
+        		        List.of("if", "switch", "while", "for"), 1, "ADJV"),
 
-        				new Question("Which String method returns a char stream?",
-        				    List.of("stream()", "chars()", "toStream()", "getChars()"), 1, "ADJV"),
+        		new Question("Which is true about if-else?",
+        		        List.of("only one branch runs", "all run", "none run", "random"), 0, "ADJV"),
 
-        				new Question("Which method returns number of Unicode code points?",
-        				    List.of("length()", "charCount()", "codePointCount()", "unicodeCount()"), 2, "ADJV"),
+        		new Question("Which is valid nested condition?",
+        		        List.of("if a>0 if b>0", "if(a>0){if(b>0){}}", "if a>0 then if b>0", "if(a>0,b>0)"), 1, "ADJV"),
 
-        				new Question("What does trim() remove?",
-        				    List.of("Tabs only", "Spaces only", "Leading & trailing whitespace", "All whitespace everywhere"), 2, "ADJV"),
+        		new Question("Which operator checks both sides evaluated always?",
+        		        List.of("&&", "||", "&", "!="), 2, "ADJV"),
 
-        				new Question("Which method compares strings lexicographically ignoring case?",
-        				    List.of("compareIgnoreCase()", "compareToIgnoreCase()", "equalsIgnoreCase()", "matchIgnoreCase()"), 1, "ADJV"),
+        		new Question("Which keyword is used in enhanced switch arrow syntax?",
+        		        List.of(":", "->", "::", "=>"), 1, "ADJV"),
 
-        				new Question("Which constructor takes StringBuilder to create String?",
-        				    List.of("String(StringBuilder)", "StringBuilder.toString()", "copy()", "buildString()"), 0, "ADJV"),
+        		new Question("Which block runs when case matches in arrow switch?",
+        		        List.of("next line", "right side of ->", "default only", "whole switch"), 1, "ADJV"),
 
-        				new Question("Which method returns true if string ends with given suffix?",
-        				    List.of("finish()", "tail()", "endsWith()", "endMatch()"), 2, "ADJV"),
+        		new Question("Which replaces break in arrow switch?",
+        		        List.of("return", "yield", "continue", "stop"), 1, "ADJV"),
 
-        				new Question("Which StringBuffer method inserts text at position?",
-        				    List.of("put()", "add()", "insert()", "place()"), 2, "ADJV"),
+        		new Question("Which can be tested in if?",
+        		        List.of("boolean expression", "class", "package", "method"), 0, "ADJV"),
 
-        				new Question("Which method deletes characters in StringBuilder?",
-        				    List.of("erase()", "delete()", "remove()", "cut()"), 1, "ADJV"),
+        		new Question("Which statement is selection control?",
+        		        List.of("for", "if-else", "while", "do-while"), 1, "ADJV"),
+        		
+        		new Question("Which keyword is used to execute alternative code when condition is false?",
+        		        List.of("elif", "else", "default", "otherwise"), 1, "ADJV"),
 
-        				new Question("Which method deletes a single character in StringBuilder?",
-        				    List.of("delete()", "deleteCharAt()", "erase()", "removeAt()"), 1, "ADJV"),
+        		new Question("Which symbol groups condition in if statement?",
+        		        List.of("{}", "[]", "()", "<>"), 2, "ADJV"),
 
-        				new Question("Which method replaces characters in StringBuilder?",
-        				    List.of("change()", "update()", "replace()", "modify()"), 2, "ADJV"),
+        		new Question("Which keyword is used to define multiple branches after if?",
+        		        List.of("elseif", "elif", "else if", "case"), 2, "ADJV"),
 
-        				new Question("Which constructor converts byte array to String?",
-        				    List.of("String(bytes)", "String(byte[])", "byteToString()", "Bytes.toString()"), 1, "ADJV"),
+        		new Question("Which Java type cannot be used in switch?",
+        		        List.of("byte", "short", "long", "char"), 2, "ADJV"),
 
-        				new Question("Which method returns substring using begin & end?",
-        				    List.of("cut()", "split()", "substring(begin,end)", "slice()"), 2, "ADJV"),
+        		new Question("Which statement executes when condition is true?",
+        		        List.of("else block", "default block", "if block", "case block"), 2, "ADJV"),
 
-        				new Question("Which String method checks region match?",
-        				    List.of("regionMatch()", "regionMatches()", "matchRegion()", "match()"), 1, "ADJV"),
+        		new Question("Which block executes when no case matches?",
+        		        List.of("else", "none", "default", "error"), 2, "ADJV"),
 
-        				new Question("Which creates string literal?",
-        				    List.of("String var = new String();", "String var = \"text\";", "String var = String();", "String var = literal(\"text\");"), 1, "ADJV"),
+        		new Question("Which keyword prevents execution of next case?",
+        		        List.of("continue", "stop", "break", "exit"), 2, "ADJV"),
 
-        				new Question("Length of string \"\\n\\tA\"?",
-        				    List.of("1", "2", "3", "4"), 2, "ADJV"),
+        		new Question("Which operator is used to combine boolean expressions?",
+        		        List.of("+", "&&", "==", "*"), 1, "ADJV"),
 
-        				new Question("Which method converts String to IntStream?",
-        				    List.of("chars()", "stream()", "toStream()", "charStream()"), 0, "ADJV"),
+        		new Question("Which operator short-circuits evaluation?",
+        		        List.of("&", "|", "&&", "^"), 2, "ADJV"),
 
-        				new Question("Which method returns canonical representation from pool?",
-        				    List.of("canonical()", "represent()", "intern()", "pool()"), 2, "ADJV"),
+        		new Question("Which operator always evaluates both sides?",
+        		        List.of("&&", "||", "&", "!"), 2, "ADJV"),
 
-        				new Question("Which literal is valid?",
-        				    List.of("“Java”", "'Java'", "\"Java\"", "`Java`"), 2, "ADJV"),
+        		new Question("Which part is optional in if-else?",
+        		        List.of("if", "condition", "else", "parentheses"), 2, "ADJV"),
 
-        				new Question("Which escape represents backslash?",
-        				    List.of("\\\\", "\\b", "\\s", "\\v"), 0, "ADJV"),
+        		new Question("Which statement checks values against constants?",
+        		        List.of("if", "switch", "for", "while"), 1, "ADJV"),
 
-        				new Question("Which StringBuilder method returns capacity?",
-        				    List.of("size()", "capacity()", "length()", "getCap()"), 1, "ADJV"),
+        		new Question("Which keyword returns from method immediately?",
+        		        List.of("break", "stop", "return", "exit"), 2, "ADJV"),
 
-        				new Question("Which StringBuffer method appends string?",
-        				    List.of("push()", "add()", "append()", "place()"), 2, "ADJV"),
+        		new Question("Which keyword begins a decision structure?",
+        		        List.of("choose", "if", "case", "when"), 1, "ADJV"),
 
-        				new Question("Which method checks if two string regions are equal?",
-        				    List.of("matchRegion()", "equals()", "regionMatches()", "equalsRegion()"), 2, "ADJV")
+        		new Question("Which is invalid switch case label?",
+        		        List.of("final int", "literal", "constant expression", "variable"), 3, "ADJV")
+
+
+
+
 
         	));
         
         courseQuestions.put("PYDS", List.of(
-        		new Question("Which function is used to create a NumPy array?",
-        			    List.of("np.array()", "np.create()", "np.make()", "np.build()"), 0, "PYDS"),
+        		new Question("Which symbol is used to assign a value in Python?",
+        		        List.of("=", "==", ":=", "=>"), 0, "PYDS"),
 
-        			new Question("Which function creates an array of zeros?",
-        			    List.of("np.zeros()", "np.blank()", "np.empty()", "np.none()"), 0, "PYDS"),
-        			new Question("Which NumPy function returns the indices of non-zero elements in an array?",
-        			        List.of("np.where()", "np.nonzero()", "np.argwhere()", "np.find()"), 1, "PYDS"),
+        		new Question("Which data type stores whole numbers?",
+        		        List.of("float", "int", "str", "bool"), 1, "PYDS"),
 
-        			new Question("Which NumPy function is used to stack arrays vertically?",
-        			        List.of("np.vstack()", "np.hstack()", "np.append()", "np.stack_vertical()"), 0, "PYDS"),
+        		new Question("Which data type stores decimal values?",
+        		        List.of("int", "float", "str", "bool"), 1, "PYDS"),
 
-        			new Question("Which parameter in np.reshape() allows NumPy to compute the dimension automatically?",
-        			        List.of("None", "-1", "auto", "np.inf"), 1, "PYDS"),
+        		new Question("Which function returns the type of a variable?",
+        		        List.of("typeof()", "type()", "dtype()", "check()"), 1, "PYDS"),
 
+        		new Question("Which data type is immutable?",
+        		        List.of("list", "dict", "tuple", "set"), 2, "PYDS"),
 
-        			new Question("Which function returns an array of ones?",
-        			    List.of("np.full()", "np.ones()", "np.single()", "np.onearray()"), 1, "PYDS"),
+        		new Question("Which keyword deletes a variable?",
+        		        List.of("remove", "del", "delete", "clear"), 1, "PYDS"),
 
-        			new Question("Which function is used to check NumPy version?",
-        			    List.of("np.version()", "np.__version__", "np.getversion()", "np.v()"), 1, "PYDS"),
+        		new Question("Which data type stores True or False?",
+        		        List.of("int", "bool", "str", "float"), 1, "PYDS"),
 
-        			new Question("Which function creates a sequence with steps?",
-        			    List.of("np.range()", "np.linspace()", "np.arange()", "np.steps()"), 2, "PYDS"),
+        		new Question("Which operator checks equality?",
+        		        List.of("=", "==", "===", "<>"), 1, "PYDS"),
 
-        			new Question("Which function creates evenly spaced numbers between two values?",
-        			    List.of("np.lines()", "np.linspace()", "np.arange()", "np.uniform()"), 1, "PYDS"),
+        		new Question("Which operator checks identity?",
+        		        List.of("is", "==", "equals", "same"), 0, "PYDS"),
 
-        			new Question("Which attribute returns number of dimensions?",
-        			    List.of("shape", "size", "ndim", "dtype"), 2, "PYDS"),
+        		new Question("Which operator checks membership?",
+        		        List.of("in", "is", "==", "has"), 0, "PYDS"),
 
-        			new Question("Which function returns identity matrix?",
-        			    List.of("np.eye()", "np.ident()", "np.identity()", "np.unit()"), 0, "PYDS"),
+        		new Question("Which operator performs exponentiation?",
+        		        List.of("^", "**", "//", "exp"), 1, "PYDS"),
 
-        			new Question("What does np.random.rand() return?",
-        			    List.of("Integers", "Floats between 0 and 1", "Booleans", "Zeros"), 1, "PYDS"),
+        		new Question("Which operator performs floor division?",
+        		        List.of("/", "%", "//", "**"), 2, "PYDS"),
 
-        			new Question("Which function generates random integers?",
-        			    List.of("np.random.int()", "np.random.randint()", "np.random.number()", "np.random.rand()"), 1, "PYDS"),
+        		new Question("Which operator returns remainder?",
+        		        List.of("%", "/", "//", "**"), 0, "PYDS"),
 
-        			new Question("Which attribute gives array shape?",
-        			    List.of("shape", "ndim", "size", "length"), 0, "PYDS"),
+        		new Question("Which operator performs logical AND?",
+        		        List.of("and", "&", "&&", "both"), 0, "PYDS"),
 
-        			new Question("How to reshape an array?",
-        			    List.of("a.modify()", "a.reshape()", "a.rebuild()", "a.resize()"), 1, "PYDS"),
+        		new Question("Which operator performs logical OR?",
+        		        List.of("or", "|", "||", "either"), 0, "PYDS"),
 
-        			new Question("Which function stacks arrays vertically?",
-        			    List.of("np.vstack()", "np.hstack()", "np.vmerge()", "np.concat_v()"), 0, "PYDS"),
+        		new Question("Which operator negates condition?",
+        		        List.of("!", "not", "~", "^"), 1, "PYDS"),
 
-        			new Question("Which function stacks arrays horizontally?",
-        			    List.of("np.hstack()", "np.vstack()", "np.row_stack()", "np.append()"), 0, "PYDS"),
+        		new Question("Which data type stores text?",
+        		        List.of("int", "float", "str", "bool"), 2, "PYDS"),
 
-        			new Question("Which function creates an empty array?",
-        			    List.of("np.null()", "np.empty()", "np.zeros()", "np.none()"), 1, "PYDS"),
+        		new Question("Which function converts value to integer?",
+        		        List.of("int()", "float()", "str()", "bool()"), 0, "PYDS"),
 
-        			new Question("Which property gives array data type?",
-        			    List.of("dtype", "type", "datatype", "data"), 0, "PYDS"),
+        		new Question("Which function converts value to float?",
+        		        List.of("int()", "float()", "double()", "real()"), 1, "PYDS"),
 
-        			new Question("Which function converts data type?",
-        			    List.of("astype()", "convert()", "changetype()", "totype()"), 0, "PYDS"),
+        		new Question("Which function converts value to string?",
+        		        List.of("string()", "text()", "str()", "char()"), 2, "PYDS"),
 
-        			new Question("Which function returns maximum value?",
-        			    List.of("np.max()", "np.maximum()", "np.high()", "np.top()"), 0, "PYDS"),
+        		new Question("Which value represents no value?",
+        		        List.of("0", "False", "None", "Empty"), 2, "PYDS"),
 
-        			new Question("Which function returns minimum value?",
-        			    List.of("np.min()", "np.minimum()", "np.low()", "np.bottom()"), 0, "PYDS"),
+        		new Question("Which function returns absolute value?",
+        		        List.of("abs()", "absolute()", "val()", "fix()"), 0, "PYDS"),
 
-        			new Question("Which function returns mean?",
-        			    List.of("np.mean()", "np.average()", "np.mid()", "np.med()"), 0, "PYDS"),
+        		new Question("Which function returns maximum value?",
+        		        List.of("big()", "largest()", "max()", "high()"), 2, "PYDS"),
 
-        			new Question("Which function returns median?",
-        			    List.of("np.middle()", "np.mean()", "np.median()", "np.center()"), 2, "PYDS"),
+        		new Question("Which function returns minimum value?",
+        		        List.of("low()", "min()", "least()", "small()"), 1, "PYDS"),
 
-        			new Question("Which function returns standard deviation?",
-        			    List.of("np.std()", "np.deviation()", "np.sdev()", "np.sd()"), 0, "PYDS"),
+        		new Question("Which operator compares greater than?",
+        		        List.of("<", ">", "<=", ">="), 1, "PYDS"),
 
-        			new Question("Which function returns variance?",
-        			    List.of("np.var()", "np.variance()", "np.diff()", "np.dev()"), 0, "PYDS"),
+        		new Question("Which operator compares less than or equal?",
+        		        List.of("<=", ">=", "==", "!="), 0, "PYDS"),
 
-        			new Question("Which function finds index of max value?",
-        			    List.of("np.argmax()", "np.maxindex()", "np.indexmax()", "np.locmax()"), 0, "PYDS"),
+        		new Question("Which operator checks not equal?",
+        		        List.of("!=", "==", "=", "<"), 0, "PYDS"),
 
-        			new Question("Which function finds index of minimum value?",
-        			    List.of("np.argmin()", "np.minindex()", "np.indexmin()", "np.locmin()"), 0, "PYDS"),
+        		new Question("Which operator assigns and adds?",
+        		        List.of("+=", "=+", "add=", "plus="), 0, "PYDS"),
 
-        			new Question("Which function concatenates arrays?",
-        			    List.of("np.merge()", "np.concat()", "np.concatenate()", "np.link()"), 2, "PYDS"),
+        		new Question("Which operator assigns and subtracts?",
+        		        List.of("-=", "=-", "sub=", "minus="), 0, "PYDS"),
 
-        			new Question("Which function calculates dot product?",
-        			    List.of("np.dot()", "np.product()", "np.multiply()", "np.vector_dot()"), 0, "PYDS"),
+        		new Question("Which operator assigns and multiplies?",
+        		        List.of("*=", "x=", "times=", "mul="), 0, "PYDS"),
 
-        			new Question("Which function performs matrix multiplication?",
-        			    List.of("np.matmul()", "np.matrix()", "np.multiply()", "np.dotmat()"), 0, "PYDS"),
+        		new Question("Which operator assigns and divides?",
+        		        List.of("/=", "div=", "=/", "assign/"), 0, "PYDS"),
 
-        			new Question("Which function returns transpose?",
-        			    List.of("T", "transpose()", "swap_axis()", "flip()"), 0, "PYDS"),
+        		new Question("Which data type allows duplicate values?",
+        		        List.of("set", "dict", "list", "None"), 2, "PYDS"),
 
-        			new Question("Which function flattens array?",
-        			    List.of("flat()", "ravel()", "unroll()", "flatten()"), 1, "PYDS"),
+        		new Question("Which data type stores key-value pairs?",
+        		        List.of("tuple", "dict", "set", "list"), 1, "PYDS"),
 
-        			new Question("Which function converts list to numpy array?",
-        			    List.of("np.array()", "np.convert()", "np.tolist()", "np.matrix()"), 0, "PYDS"),
+        		new Question("Which data type is ordered and mutable?",
+        		        List.of("tuple", "list", "set", "dict"), 1, "PYDS"),
 
-        			new Question("np.zeros((2,3)) returns?",
-        			    List.of("2x3 array of zeros", "3x2 zeros", "2 zeros", "3 zeros"), 0, "PYDS"),
+        		new Question("Which data type is unordered?",
+        		        List.of("list", "tuple", "set", "str"), 2, "PYDS"),
 
-        			new Question("Which function creates diagonal matrix?",
-        			    List.of("np.diag()", "np.diagonal()", "np.line()", "np.grid()"), 0, "PYDS"),
+        		new Question("Which function returns length of variable?",
+        		        List.of("length()", "len()", "size()", "count()"), 1, "PYDS"),
 
-        			new Question("Which function repeats array elements?",
-        			    List.of("np.repeat()", "np.tile()", "np.copy()", "np.fill()"), 0, "PYDS"),
+        		new Question("Which variable name is valid?",
+        		        List.of("1var", "my-var", "my_var", "my var"), 2, "PYDS"),
 
-        			new Question("Which function tiles an array?",
-        			    List.of("np.tile()", "np.repeat()", "np.grid()", "np.mul()"), 0, "PYDS"),
+        		new Question("Which symbol is not allowed in variable name?",
+        		        List.of("_", "letters", "numbers", "-"), 3, "PYDS"),
 
-        			new Question("Which function returns cumulative sum?",
-        			    List.of("np.sumcum()", "np.cumsum()", "np.cum()", "np.totals()"), 1, "PYDS"),
+        		new Question("Which operator performs bitwise AND?",
+        		        List.of("&", "|", "^", "~"), 0, "PYDS"),
 
-        			new Question("Which function returns cumulative product?",
-        			    List.of("np.cumprod()", "np.prod_cum()", "np.product()", "np.multic()"), 0, "PYDS"),
+        		new Question("Which operator performs bitwise OR?",
+        		        List.of("|", "&", "^", "||"), 0, "PYDS"),
 
-        			new Question("Which function returns unique values?",
-        			    List.of("np.distinct()", "np.unique()", "np.only()", "np.single()"), 1, "PYDS"),
+        		new Question("Which operator performs XOR?",
+        		        List.of("^", "|", "&", "~"), 0, "PYDS"),
 
-        			new Question("Which function sorts an array?",
-        			    List.of("np.arrange()", "np.sort()", "np.order()", "np.sorted()"), 1, "PYDS"),
+        		new Question("Which operator performs bitwise NOT?",
+        		        List.of("!", "~", "^", "&"), 1, "PYDS"),
 
-        			new Question("Which function loads array from file?",
-        			    List.of("np.load()", "np.read()", "np.import()", "np.fileload()"), 0, "PYDS"),
+        		new Question("Which operator shifts bits left?",
+        		        List.of("<<", ">>", "<", ">"), 0, "PYDS"),
 
-        			new Question("Which function saves array to file?",
-        			    List.of("np.save()", "np.store()", "np.dump()", "np.write()"), 0, "PYDS"),
+        		new Question("Which operator shifts bits right?",
+        		        List.of(">>", "<<", ">", "<"), 0, "PYDS"),
 
-        			new Question("Which function creates random normal distribution?",
-        			    List.of("np.random.norm()", "np.random.gauss()", "np.random.normal()", "np.random.std()"), 2, "PYDS"),
+        		new Question("Which data type supports slicing?",
+        		        List.of("int", "float", "str", "bool"), 2, "PYDS"),
 
-        			new Question("Which attribute gives total number of elements?",
-        			    List.of("size", "count", "length", "total"), 0, "PYDS"),
+        		new Question("Which type can store mixed values?",
+        		        List.of("int", "float", "list", "bool"), 2, "PYDS"),
 
-        			new Question("Which attribute gives bytes per element?",
-        			    List.of("itemsize", "byte", "sizeof", "chunksize"), 0, "PYDS"),
+        		new Question("Which value evaluates to False?",
+        		        List.of("1", "True", "0", "10"), 2, "PYDS"),
 
-        			new Question("Which function joins arrays along new axis?",
-        			    List.of("np.merge()", "np.stack()", "np.newaxis()", "np.reshape()"), 1, "PYDS"),
+        		new Question("Which value evaluates to True?",
+        		        List.of("0", "None", "''", "5"), 3, "PYDS"),
 
-        			new Question("Which function converts numpy array to list?",
-        			    List.of("tolist()", "list()", "to_array()", "tolistarray()"), 0, "PYDS"),
+        		new Question("Which operator checks same object reference?",
+        		        List.of("is", "==", "!=", "in"), 0, "PYDS"),
 
-        			new Question("Which indexing is valid in NumPy?",
-        			    List.of("a(1)", "a.1", "a[1]", "a->1"), 2, "PYDS"),
+        		new Question("Which function converts to boolean?",
+        		        List.of("bool()", "boolean()", "logic()", "convert()"), 0, "PYDS"),
 
-        			new Question("Which function returns boolean array for condition?",
-        			    List.of("np.filter()", "np.boolmap()", "np.where()", "np.map()"), 2, "PYDS"),
+        		new Question("Which data type is hashable?",
+        		        List.of("list", "dict", "set", "tuple"), 3, "PYDS"),
 
-        			new Question("Which method extracts diagonal elements?",
-        			    List.of("diag()", "np.diag()", "diagonal()", "extract_diag()"), 1, "PYDS"),
-        			new Question("Which NumPy function performs element-wise comparison and returns a boolean array?",
-        				    List.of("np.equal()", "np.compare()", "np.bool()", "np.logic()"), 0, "PYDS"),
+        		new Question("Which type stores binary data?",
+        		        List.of("bin", "bytes", "byte", "binary"), 1, "PYDS"),
 
-        				new Question("Which function is used to create an array view without copying data?",
-        				    List.of("np.copy()", "np.view()", "np.asarray()", "np.clone()"), 1, "PYDS"),
+        		new Question("Which built-in function returns memory id?",
+        		        List.of("loc()", "id()", "mem()", "address()"), 1, "PYDS"),
 
-        				new Question("Which statement about np.copy() is true?",
-        				    List.of("Creates a deep copy", "Creates a shallow copy", "Creates a reference", "Modifies original array"), 0, "PYDS"),
+        		new Question("Which type is returned by input()?",
+        		        List.of("int", "float", "str", "bool"), 2, "PYDS"),
 
-        				new Question("Which function broadcasts two arrays to a common shape?",
-        				    List.of("np.shape()", "np.broadcast()", "np.match()", "np.align()"), 1, "PYDS"),
+        		new Question("Which operator is right associative?",
+        		        List.of("**", "+", "*", "-"), 0, "PYDS"),
 
-        				new Question("Which function returns memory address of array data?",
-        				    List.of("a.address", "a.ptr()", "a.ctypes.data", "a.memory"), 2, "PYDS"),
+        		new Question("Which operator has highest precedence?",
+        		        List.of("+", "*", "=", "and"), 1, "PYDS"),
 
-        				new Question("Which NumPy function performs matrix determinant?",
-        				    List.of("np.det()", "np.linalg.det()", "np.matrix.det()", "np.math.det()"), 1, "PYDS"),
+        		new Question("Which data type supports indexing?",
+        		        List.of("int", "float", "str", "bool"), 2, "PYDS"),
 
-        				new Question("Which function computes eigenvalues of a matrix?",
-        				    List.of("np.linalg.eig()", "np.eigen()", "np.mat_eig()", "np.values()"), 0, "PYDS"),
+        		new Question("Which operator concatenates strings?",
+        		        List.of("+", "&", "*", "%"), 0, "PYDS"),
 
-        				new Question("Which function solves a system of linear equations?",
-        				    List.of("np.solve()", "np.linalg.solve()", "np.lin.solve()", "np.matrix.solve()"), 1, "PYDS"),
+        		new Question("Which operator repeats string?",
+        		        List.of("+", "&", "*", "%"), 2, "PYDS"),
 
-        				new Question("np.linalg.inv() is used to compute?",
-        				    List.of("Matrix inverse", "Matrix transpose", "Matrix rank", "Matrix sum"), 0, "PYDS"),
+        		new Question("Which function converts number to binary?",
+        		        List.of("binary()", "bin()", "toBin()", "convert()"), 1, "PYDS"),
 
-        				new Question("Which function computes QR decomposition?",
-        				    List.of("np.decomp.qr()", "np.linalg.qr()", "np.qr()", "np.factor()"), 1, "PYDS"),
+        		new Question("Which function converts number to hex?",
+        		        List.of("hex()", "base16()", "toHex()", "convertHex()"), 0, "PYDS"),
 
-        				new Question("Which function finds Singular Value Decomposition (SVD)?",
-        				    List.of("np.linalg.svd()", "np.decomp()", "np.matrix.svd()", "np.linalg.dec()"), 0, "PYDS"),
+        		new Question("Which data type uses []?",
+        		        List.of("tuple", "set", "list", "dict"), 2, "PYDS"),
 
-        				new Question("Which NumPy function returns matrix rank?",
-        				    List.of("np.rank()", "np.linalg.rank()", "np.linalg.matrix_rank()", "np.rnk()"), 2, "PYDS"),
+        		new Question("Which data type uses {}?",
+        		        List.of("tuple", "set", "dict", "list"), 2, "PYDS"),
 
-        				new Question("Which method returns the strides of a NumPy array?",
-        				    List.of("a.steps", "a.strides", "a.walk()", "a.blocksize"), 1, "PYDS"),
+        		new Question("Which data type uses ()?",
+        		        List.of("tuple", "list", "dict", "set"), 0, "PYDS"),
 
-        				new Question("The term 'broadcasting' refers to?",
-        				    List.of("Expanding arrays to same shape", "Copying arrays", "Flattening arrays", "Aligning indexes"), 0, "PYDS"),
+        		new Question("Which operator checks greater or equal?",
+        		        List.of(">=", "<=", "==", "!="), 0, "PYDS"),
 
-        				new Question("Which function tests element-wise a > b?",
-        				    List.of("np.greater()", "np.more()", "np.higher()", "np.gt()"), 0, "PYDS"),
+        		new Question("Which operator checks less than?",
+        		        List.of("<", ">", "<=", ">="), 0, "PYDS"),
 
-        				new Question("Which function stacks arrays along a new dimension?",
-        				    List.of("np.vstack()", "np.hstack()", "np.stack()", "np.combine()"), 2, "PYDS"),
+        		new Question("Which function rounds number?",
+        		        List.of("round()", "floor()", "ceil()", "approx()"), 0, "PYDS"),
 
-        				new Question("Which function splits array into multiple sub-arrays?",
-        				    List.of("np.break()", "np.divide()", "np.split()", "np.partition()"), 2, "PYDS"),
+        		new Question("Which type is returned by comparison?",
+        		        List.of("int", "bool", "str", "float"), 1, "PYDS"),
 
-        				new Question("Which function repeats array blocks?",
-        				    List.of("np.block()", "np.repeat()", "np.tile()", "np.cluster()"), 2, "PYDS"),
+        		new Question("Which operator is assignment?",
+        		        List.of("=", "==", "+=", "assign"), 0, "PYDS"),
 
-        				new Question("Which function computes the Kronecker product?",
-        				    List.of("np.matmul()", "np.dot()", "np.kron()", "np.tensorprod()"), 2, "PYDS"),
+        		new Question("Which data type is mutable?",
+        		        List.of("tuple", "str", "list", "int"), 2, "PYDS"),
 
-        				new Question("Which describes a view compared to a copy?",
-        				    List.of("View shares memory", "View is slower", "View creates new memory", "View is immutable"), 0, "PYDS"),
+        		new Question("Which type is immutable?",
+        		        List.of("list", "dict", "tuple", "set"), 2, "PYDS"),
 
-        				new Question("Which attribute gives number of bytes consumed by array?",
-        				    List.of("nbytes", "bytes", "size", "total_bytes"), 0, "PYDS"),
+        		new Question("Which operator is unary?",
+        		        List.of("++", "+", "-", "*"), 1, "PYDS"),
 
-        				new Question("Which function converts array to Fortran-contiguous layout?",
-        				    List.of("np.asfortranarray()", "np.fortran()", "np.layout('F')", "np.toF()"), 0, "PYDS"),
+        		new Question("Which value is empty list?",
+        		        List.of("()", "[]", "{}", "None"), 1, "PYDS"),
 
-        				new Question("Which function flips array vertically?",
-        				    List.of("np.vflip()", "np.flip()", "np.flipud()", "np.vertical()"), 2, "PYDS"),
+        		new Question("Which value is empty tuple?",
+        		        List.of("()", "[]", "{}", "None"), 0, "PYDS"),
 
-        				new Question("Which function flips array horizontally?",
-        				    List.of("np.fliplr()", "np.flip()", "np.rotate()", "np.hflip()"), 0, "PYDS"),
+        		new Question("Which value is empty dict?",
+        		        List.of("()", "[]", "{}", "None"), 2, "PYDS"),
 
-        				new Question("Which function rotates array 90 degrees?",
-        				    List.of("np.rot()", "np.rotate()", "np.rot90()", "np.flip()"), 2, "PYDS"),
+        		new Question("Which data type supports unpacking?",
+        		        List.of("int", "tuple", "bool", "float"), 1, "PYDS"),
 
-        				new Question("Which function checks if two arrays have same shape and elements?",
-        				    List.of("np.array_equal()", "np.compare()", "np.same()", "np.equal_all()"), 0, "PYDS"),
+        		new Question("Which function checks instance?",
+        		        List.of("type()", "isinstance()", "check()", "typeof()"), 1, "PYDS"),
 
-        				new Question("Which NumPy function checks if any element is True?",
-        				    List.of("np.any()", "np.some()", "np.check()", "np.boolany()"), 0, "PYDS"),
+        		new Question("Which operator checks not in?",
+        		        List.of("!in", "not in", "in not", "none"), 1, "PYDS"),
 
-        				new Question("Which NumPy function checks if all elements are True?",
-        				    List.of("np.all()", "np.every()", "np.alltrue()", "np.complete()"), 0, "PYDS"),
+        		new Question("Which type is iterable but not indexable?",
+        		        List.of("list", "tuple", "set", "str"), 2, "PYDS"),
+        		
+        		new Question("Which operator checks if a value lies between two numbers?",
+        		        List.of("between", "and", "in range", "a < x < b"), 3, "PYDS"),
 
-        				new Question("Which function returns sorted unique elements?",
-        				    List.of("np.unique()", "np.sortunique()", "np.distinct()", "np.uniquesort()"), 0, "PYDS"),
+        		new Question("Which data type is used to store real and imaginary parts?",
+        		        List.of("float", "complex", "int", "double"), 1, "PYDS"),
 
-        				new Question("Which function extracts lower triangle of matrix?",
-        				    List.of("np.tril()", "np.low()", "np.lower()", "np.lowertri()"), 0, "PYDS"),
+        		new Question("Which function converts an integer to a character?",
+        		        List.of("chr()", "char()", "ascii()", "ord()"), 0, "PYDS"),
 
-        				new Question("Which function extracts upper triangle of matrix?",
-        				    List.of("np.toptri()", "np.upper()", "np.triu()", "np.triangle_upper()"), 2, "PYDS"),
+        		new Question("Which function converts a character to its Unicode code?",
+        		        List.of("chr()", "char()", "ascii()", "ord()"), 3, "PYDS"),
 
-        				new Question("Which function computes element-wise logical AND?",
-        				    List.of("np.logical_and()", "np.and()", "np.bitwise_and()", "np.bool_and()"), 0, "PYDS"),
+        		new Question("Which operator checks if two variables refer to different objects?",
+        		        List.of("!=", "is not", "not is", "<>"), 1, "PYDS"),
 
-        				new Question("Which function computes bitwise AND?",
-        				    List.of("np.logical()", "np.and()", "np.bitwise_and()", "np.booland()"), 2, "PYDS"),
+        		new Question("Which data type is returned by divmod()?",
+        		        List.of("list", "tuple", "set", "dict"), 1, "PYDS"),
 
-        				new Question("Which function finds non-zero indexes?",
-        				    List.of("np.where()", "np.nonzero()", "np.index()", "np.active()"), 1, "PYDS"),
+        		new Question("Which value does bool('0') return?",
+        		        List.of("True", "False", "None", "Error"), 0, "PYDS"),
 
-        				new Question("Which NumPy function pads arrays?",
-        				    List.of("np.pad()", "np.addpad()", "np.fillpad()", "np.buffer()"), 0, "PYDS"),
+        		new Question("Which operator performs power assignment?",
+        		        List.of("**=", "^=", "pow=", "*="), 0, "PYDS"),
 
-        				new Question("Which NumPy function computes histogram?",
-        				    List.of("np.hist()", "np.histogram()", "np.bin()", "np.graph()"), 1, "PYDS"),
+        		new Question("Which data type is best for storing unique values?",
+        		        List.of("list", "tuple", "set", "dict"), 2, "PYDS"),
 
-        				new Question("Which function returns cumulative max?",
-        				    List.of("np.maximum.acc()", "np.cummax()", "np.maxsum()", "np.incmax()"), 1, "PYDS"),
+        		new Question("Which function returns quotient and remainder together?",
+        		        List.of("divide()", "mod()", "divmod()", "quotient()"), 2, "PYDS"),
 
-        				new Question("Which function returns cumulative min?",
-        				    List.of("np.cumlow()", "np.cummin()", "np.min_acc()", "np.lowcum()"), 1, "PYDS"),
+        		new Question("Which operator performs floor division assignment?",
+        		        List.of("//=", "/=", "%=", "**="), 0, "PYDS"),
 
-        				new Question("Which function compresses array along an axis using boolean mask?",
-        				    List.of("np.compress()", "np.where()", "np.mask()", "np.logical_compress()"), 0, "PYDS"),
+        		new Question("Which value does bool([]) return?",
+        		        List.of("True", "False", "None", "Error"), 1, "PYDS"),
 
-        				new Question("Which function inserts values along axis?",
-        				    List.of("np.put()", "np.insert()", "np.append()", "np.addaxis()"), 1, "PYDS"),
+        		new Question("Which data type supports bitwise operations directly?",
+        		        List.of("float", "str", "int", "list"), 2, "PYDS"),
 
-        				new Question("Which function removes elements from array?",
-        				    List.of("np.cut()", "np.remove()", "np.delete()", "np.drop()"), 2, "PYDS"),
+        		new Question("Which built-in type represents mutable binary data?",
+        		        List.of("bytes", "bytearray", "binary", "bin"), 1, "PYDS"),
 
-        				new Question("Which function finds gradient of array?",
-        				    List.of("np.gradient()", "np.diff()", "np.derivative()", "np.change()"), 0, "PYDS"),
+        		new Question("Which function returns largest Unicode value supported?",
+        		        List.of("max()", "ord()", "sys.maxunicode", "unicode()"), 2, "PYDS"),
 
-        				new Question("Which function computes differences between elements?",
-        				    List.of("np.delta()", "np.diff()", "np.change()", "np.shift()"), 1, "PYDS"),
+        		new Question("Which operator performs modulo assignment?",
+        		        List.of("%=", "mod=", "=/", "//="), 0, "PYDS"),
 
-        				new Question("Which function rotates axes?",
-        				    List.of("np.switch()", "np.rotate()", "np.swapaxes()", "np.flip()"), 2, "PYDS"),
+        		new Question("Which data type is returned by hash()?",
+        		        List.of("str", "float", "int", "bool"), 2, "PYDS"),
 
-        				new Question("Which function changes dimension order?",
-        				    List.of("np.transpose()", "np.swap()", "np.reorder()", "np.axes()"), 0, "PYDS"),
+        		new Question("Which operator compares object content?",
+        		        List.of("is", "==", "equals", "same"), 1, "PYDS"),
 
-        				new Question("Which function broadcasts shapes together?",
-        				    List.of("np.common()", "np.merge()", "np.broadcast_shapes()", "np.unify()"), 2, "PYDS"),
+        		new Question("Which operator is evaluated last in expression?",
+        		        List.of("*", "+", "=", "and"), 2, "PYDS"),
 
-        				new Question("Which NumPy object represents a buffer of binary data?",
-        				    List.of("np.bytes()", "np.mem()", "np.ndarray()", "np.memmap()"), 3, "PYDS"),
+        		new Question("Which value does bool({}) return?",
+        		        List.of("True", "False", "None", "Error"), 1, "PYDS"),
 
-        				new Question("np.linalg.norm() is used to compute?",
-        				    List.of("Matrix inverse", "Vector norm", "Matrix determinant", "Eigenvalue"), 1, "PYDS")
+        		new Question("Which data type is returned by isinstance()?",
+        		        List.of("int", "bool", "str", "type"), 1, "PYDS")
+
+
+
+
 
  	));
 
@@ -669,7 +678,7 @@ public class DataLoader implements CommandLineRunner {
         			    List.of("style", "styles", "class", "font"), 1, "Web-Development"),
 
         			new Question("How do you make text bold in HTML?",
-        			    List.of("<b>", "<bold>", "<strong>", "Both 1 and 3"), 4, "Web-Development"),
+        			    List.of("<b>", "<bold>", "<strong>", "Both 1 and 3"), 3, "Web-Development"),
 
         			new Question("Which CSS property controls text size?",
         			    List.of("font-size", "text-size", "font-style", "text-font"), 1, "Web-Development"),
@@ -877,7 +886,7 @@ public class DataLoader implements CommandLineRunner {
         			    List.of("transition: property duration;", "animate: property duration;", "change: property duration;", "transform: property duration;"), 1, "Web-Development"),
 
         			new Question("How do you get the current URL?",
-        			    List.of("window.location.href", "document.URL", "window.URL", "Both 1 and 2"), 4, "Web-Development"),
+        			    List.of("window.location.href", "document.URL", "window.URL", "Both 1 and 2"), 3, "Web-Development"),
 
         			new Question("Which HTML element is used for time?",
         			    List.of("<time>", "<datetime>", "<clock>", "<timestamp>"), 1, "Web-Development"),
@@ -895,7 +904,7 @@ public class DataLoader implements CommandLineRunner {
         			    List.of("background: linear-gradient(red, blue);", "gradient: linear(red, blue);", "background-color: gradient(red, blue);", "bg-gradient: linear(red, blue);"), 1, "Web-Development"),
 
         			new Question("How do you get an element by class name?",
-        			    List.of("document.getElementsByClassName('class');", "document.getElementByClass('class');", "document.querySelector('.class');", "Both 1 and 3"), 4, "Web-Development"),
+        			    List.of("document.getElementsByClassName('class');", "document.getElementByClass('class');", "document.querySelector('.class');", "Both 1 and 3"), 3, "Web-Development"),
 
         			new Question("Which HTML element is used for template content?",
         			    List.of("<template>", "<placeholder>", "<content>", "<pattern>"), 1, "Web-Development"),
@@ -910,7 +919,7 @@ public class DataLoader implements CommandLineRunner {
         			    List.of("<canvas>", "<draw>", "<graphics>", "<paint>"), 1, "Web-Development"),
 
         			new Question("How do you create a media query?",
-        			    List.of("@media (max-width: 600px) {}", "@media screen and (max-width: 600px) {}", "@media max-width 600px {}", "Both 1 and 2"), 4, "Web-Development"),
+        			    List.of("@media (max-width: 600px) {}", "@media screen and (max-width: 600px) {}", "@media max-width 600px {}", "Both 1 and 2"), 3, "Web-Development"),
 
         			new Question("How do you add an element to the beginning of an array?",
         			    List.of("array.unshift(element)", "array.push(element)", "array.addFirst(element)", "array[0] = element"), 1, "Web-Development"),
@@ -937,305 +946,306 @@ public class DataLoader implements CommandLineRunner {
         
       
     	courseQuestions.put("Java-core", List.of(
-    			new Question("Which statement is used to test a condition in Java?",
-    				    List.of("if", "switch", "case", "loop"), 0, "Java-core"),
+    			new Question("What is polymorphism in Java?",
+    			        List.of("Performing one task in one way", "Performing one task in different ways", "Performing many tasks at once", "None"), 1, "Java-core"),
 
-    				new Question("Which loop executes at least once regardless of condition?",
-    				    List.of("for loop", "while loop", "do-while loop", "foreach loop"), 2, "Java-core"),
+    			new Question("Which type of polymorphism is achieved using method overloading?",
+    			        List.of("Runtime", "Compile-time", "Dynamic", "Late binding"), 1, "Java-core"),
 
-    				new Question("Which keyword exits the current loop immediately?",
-    				    List.of("stop", "exit", "break", "end"), 2, "Java-core"),
+    			new Question("Which type of polymorphism is achieved using method overriding?",
+    			        List.of("Compile-time", "Runtime", "Static", "Early binding"), 1, "Java-core"),
 
-    				new Question("Which keyword skips the current iteration of a loop?",
-    				    List.of("skip", "continue", "break", "pass"), 1, "Java-core"),
+    			new Question("Method overloading depends on:",
+    			        List.of("Return type", "Method name only", "Parameter list", "Access modifier"), 2, "Java-core"),
 
-    				new Question("Which of these is a valid switch statement expression type?",
-    				    List.of("float", "double", "String", "long"), 2, "Java-core"),
+    			new Question("Method overriding depends on:",
+    			        List.of("Same method name and parameters", "Different return type", "Different access modifier", "Different class name"), 0, "Java-core"),
 
-    				new Question("Which block executes when no switch case matches?",
-    				    List.of("else", "other", "default", "none"), 2, "Java-core"),
+    			new Question("Which keyword is used to call the parent class method?",
+    			        List.of("this", "base", "super", "parent"), 2, "Java-core"),
 
-    				new Question("Which loop is best suited when the number of iterations is known?",
-    				    List.of("while loop", "for loop", "do-while loop", "switch loop"), 1, "Java-core"),
+    			new Question("Which binding is used in method overloading?",
+    			        List.of("Late binding", "Dynamic binding", "Static binding", "Runtime binding"), 2, "Java-core"),
 
-    				new Question("Which operator is used for equality comparison?",
-    				    List.of("=", "equals", "==", ">="), 2, "Java-core"),
+    			new Question("Which binding is used in method overriding?",
+    			        List.of("Static binding", "Early binding", "Dynamic binding", "Compile-time binding"), 2, "Java-core"),
 
-    				new Question("What is the output of: if(false) {System.out.print(1);} else {System.out.print(2);}?",
-    				    List.of("1", "2", "0", "Compilation error"), 1, "Java-core"),
+    			new Question("Which of the following supports runtime polymorphism?",
+    			        List.of("Final methods", "Static methods", "Method overriding", "Constructor"), 2, "Java-core"),
 
-    				new Question("What is the purpose of the else block?",
-    				    List.of("Runs when condition is true", "Runs when condition is false", "Runs always", "Ends the loop"), 1, "Java-core"),
+    			new Question("Which method cannot be overridden?",
+    			        List.of("public method", "final method", "protected method", "default method"), 1, "Java-core"),
 
-    				new Question("Which loop would you use to iterate through an array?",
-    				    List.of("switch", "foreach", "jump", "select"), 1, "Java-core"),
+    			new Question("Polymorphism is also known as:",
+    			        List.of("Overloading", "Overriding", "Operator binding", "Dynamic behavior"), 3, "Java-core"),
 
-    				new Question("Which keyword marks an infinite loop intentionally?",
-    				    List.of("while(true)", "loop()", "for(endless)", "cycle"), 0, "Java-core"),
+    			new Question("Which keyword prevents method overriding?",
+    			        List.of("final", "super", "static", "private"), 0, "Java-core"),
 
-    				new Question("Which operator is logical AND?",
-    				    List.of("&", "&&", "||", "^"), 1, "Java-core"),
+    			new Question("Which methods cannot participate in runtime polymorphism?",
+    			        List.of("Overridden methods", "Non-static methods", "Static methods", "Abstract methods"), 2, "Java-core"),
 
-    				new Question("Which operator is logical OR?",
-    				    List.of("&&", "||", "&", "|"), 1, "Java-core"),
+    			new Question("Can constructor be overloaded?",
+    			        List.of("Yes", "No", "Only default constructor", "Only parameterized constructor"), 0, "Java-core"),
 
-    				new Question("Which loop condition determines exit?",
-    				    List.of("Loop counter", "Boolean expression", "Switch case", "Variable type"), 1, "Java-core"),
+    			new Question("Can constructor be overridden?",
+    			        List.of("Yes", "No", "Sometimes", "Only static constructors"), 1, "Java-core"),
 
-    				new Question("Which keyword forces immediate exit from switch?",
-    				    List.of("stop", "exit", "break", "close"), 2, "Java-core"),
+    			new Question("Which of the following supports compile-time polymorphism?",
+    			        List.of("Method overloading", "Method overriding", "Interfaces", "Abstract class"), 0, "Java-core"),
 
-    				new Question("What is the starting index in most loops?",
-    				    List.of("1", "0", "-1", "Depends on loop type"), 1, "Java-core"),
+    			new Question("Which concept allows multiple methods with the same name but different parameters?",
+    			        List.of("Inheritance", "Encapsulation", "Overloading", "Abstraction"), 2, "Java-core"),
 
-    				new Question("What will break do inside nested loops?",
-    				    List.of("Exit all loops", "Exit inner loop only", "Restart outer loop", "Exit program"), 1, "Java-core"),
+    			new Question("Which concept allows child class to redefine parent class method?",
+    			        List.of("Abstraction", "Overriding", "Encapsulation", "Overloading"), 1, "Java-core"),
 
-    				new Question("Which statement is used for decision making?",
-    				    List.of("for", "switch", "if-else", "loop"), 2, "Java-core"),
+    			new Question("Dynamic method dispatch is related to:",
+    			        List.of("Overloading", "Overriding", "Encapsulation", "Abstraction"), 1, "Java-core"),
 
-    				new Question("Which condition evaluates first in if-else ladder?",
-    				    List.of("else", "second if", "first if", "default"), 2, "Java-core"),
+    			new Question("Overriding method must have:",
+    			        List.of("Different name", "Different parameters", "Same signature", "No return type"), 2, "Java-core"),
 
-    				new Question("Which symbol denotes NOT operator?",
-    				    List.of("&", "|", "!", "~"), 2, "Java-core"),
+    			new Question("Which class method is called at runtime based on object reference?",
+    			        List.of("Static method", "Private method", "Overridden method", "Constructor"), 2, "Java-core"),
 
-    				new Question("What does continue do inside a loop?",
-    				    List.of("Ends loop", "Skips to next iteration", "Restarts program", "Stops JVM"), 1, "Java-core"),
+    			new Question("Which does NOT support polymorphism?",
+    			        List.of("Interfaces", "Abstract classes", "Static methods", "Virtual methods"), 2, "Java-core"),
 
-    				new Question("Which part of for loop runs after each iteration?",
-    				    List.of("Update expression", "Condition", "Initialization", "Return"), 0, "Java-core"),
+    			new Question("Which access modifier allows overriding?",
+    			        List.of("Private", "Default", "Protected", "Static"), 2, "Java-core"),
 
-    				new Question("Which part of for loop checks loop termination?",
-    				    List.of("Initialization", "Condition", "Update", "Body"), 1, "Java-core"),
+    			new Question("Can private methods be overridden?",
+    			        List.of("Yes", "No", "Only static methods", "Sometimes"), 1, "Java-core"),
 
-    				new Question("Which part of for loop runs first?",
-    				    List.of("Update", "Condition", "Initialization", "Break"), 2, "Java-core"),
+    			new Question("Polymorphism allows:",
+    			        List.of("Same method different forms", "Different name same form", "Same constructor", "Same variable"), 0, "Java-core"),
 
-    				new Question("Which code creates an infinite loop?",
-    				    List.of("for(int i=0;i<10;i++)", "while(true)", "do{}while(false)", "if(true)"), 1, "Java-core"),
+    			new Question("Which operator supports polymorphism heavily?",
+    			        List.of("this", "super", "instanceof", "new"), 2, "Java-core"),
 
-    				new Question("Which statement handles multiple fixed values?",
-    				    List.of("if", "else", "switch", "continue"), 2, "Java-core"),
+    			new Question("Which of the following is true about overriding?",
+    			        List.of("Return type must be same", "Method name can be different", "Parameters must differ", "Class name must differ"), 0, "Java-core"),
 
-    				new Question("Can switch work with char type?",
-    				    List.of("Yes", "No", "Only in Java 8+", "Only static char"), 0, "Java-core"),
+    			new Question("Which feature helps in achieving runtime polymorphism?",
+    			        List.of("Static binding", "Dynamic binding", "Final methods", "Private methods"), 1, "Java-core"),
 
-    				new Question("Which expression is valid inside for loop?",
-    				    List.of("for(;;)", "for()", "for(endless)", "for(loop)"), 0, "Java-core"),
+    			new Question("Overloaded methods must differ in:",
+    			        List.of("Return type only", "Parameter list", "Access modifier", "Package"), 1, "Java-core"),
 
-    				new Question("Which statement returns control to caller method?",
-    				    List.of("exit", "return", "stop", "break"), 1, "Java-core"),
+    			new Question("Can we overload main() method?",
+    			        List.of("Yes", "No", "Only static", "Only public"), 0, "Java-core"),
 
-    				new Question("Which loop guarantees at least one execution?",
-    				    List.of("for", "while", "do-while", "foreach"), 2, "Java-core"),
+    			new Question("Can we override main() method?",
+    			        List.of("Yes", "No", "Sometimes", "Only static"), 1, "Java-core"),
 
-    				new Question("Which block is optional in if-else?",
-    				    List.of("if", "else", "Loop counter", "Condition"), 1, "Java-core"),
+    			new Question("Overridden method return type may be:",
+    			        List.of("Different", "Covariant", "Void always", "Final"), 1, "Java-core"),
 
-    				new Question("Which is evaluated only when previous if condition fails?",
-    				    List.of("switch", "else-if", "default", "case"), 1, "Java-core"),
+    			new Question("Which keyword is used in overriding hierarchy?",
+    			        List.of("this", "super", "return", "final"), 1, "Java-core"),
 
-    				new Question("Which symbols denote conditional operator?",
-    				    List.of("?:", "??", "::", "@@"), 0, "Java-core"),
+    			new Question("Runtime polymorphism requires:",
+    			        List.of("Inheritance", "Encapsulation", "Abstraction", "Static binding"), 0, "Java-core"),
 
-    				new Question("What does i++ do?",
-    				    List.of("Decrements i", "Increments i", "Multiplies i", "Divides i"), 1, "Java-core"),
+    			new Question("Which is resolved at compile-time?",
+    			        List.of("Overloading", "Overriding", "Dynamic dispatch", "Virtual method"), 0, "Java-core"),
 
-    				new Question("Which loop is used to iterate through collections?",
-    				    List.of("while", "for-each", "switch", "jump"), 1, "Java-core"),
+    			new Question("Which is resolved at runtime?",
+    			        List.of("Overloading", "Static binding", "Overriding", "Final method"), 2, "Java-core"),
 
-    				new Question("Which operator compares both value and type?",
-    				    List.of("=", "!=", "==", "==="), 2, "Java-core"),
+    			new Question("Can abstract methods be overridden?",
+    			        List.of("No", "Yes", "Only static", "Only public"), 1, "Java-core"),
 
-    				new Question("What is the output of: while(false){System.out.println(\"A\");}?",
-    				    List.of("A", "Compilation error", "No output", "Runs infinitely"), 2, "Java-core"),
+    			new Question("Which method call depends on object type not reference type?",
+    			        List.of("Static method", "Private method", "Overridden method", "Final method"), 2, "Java-core"),
 
-    				new Question("Which variable controls loop progress?",
-    				    List.of("static variable", "loop counter", "switch label", "return value"), 1, "Java-core"),
+    			new Question("Which supports different implementation in child classes?",
+    			        List.of("Overriding", "Overloading", "Final class", "Interface constant"), 0, "Java-core"),
 
-    				new Question("Which statement ends only the current case.",
-    				    List.of("stop", "break", "return", "pass"), 1, "Java-core"),
+    			new Question("Polymorphism is a part of:",
+    			        List.of("Encapsulation", "Abstraction", "Inheritance", "All of these"), 3, "Java-core"),
 
-    				new Question("Which keyword is used in switch to define options?",
-    				    List.of("case", "if", "option", "check"), 0, "Java-core"),
+    			new Question("Which does NOT allow polymorphism?",
+    			        List.of("final class", "abstract class", "interface", "normal class"), 0, "Java-core"),
 
-    				new Question("What will while(i<0) execute?",
-    				    List.of("Always", "Never if i>=0", "Twice", "Compiles but errors"), 1, "Java-core"),
+    			new Question("Static polymorphism is also called:",
+    			        List.of("Late binding", "Early binding", "Runtime binding", "Dynamic binding"), 1, "Java-core"),
 
-    				new Question("Which loop allows skipping initialization?",
-    				    List.of("for loop", "while loop", "do-while loop", "if-else"), 0, "Java-core"),
+    			new Question("Runtime polymorphism is also called:",
+    			        List.of("Early binding", "Static binding", "Late binding", "Compile binding"), 2, "Java-core"),
 
-    				new Question("Which loop continues until condition becomes false?",
-    				    List.of("if", "while", "switch", "case"), 1, "Java-core"),
+    			new Question("Which annotation ensures overriding?",
+    			        List.of("@Override", "@Over", "@Method", "@Parent"), 0, "Java-core"),
 
-    				new Question("Which statement tests multiple ranges?",
-    				    List.of("switch", "if-else", "break", "continue"), 1, "Java-core"),
+    			new Question("If @Override is missing and method signature mismatches:",
+    			        List.of("Compile-time error", "Runtime error", "No effect", "Silent overriding"), 0, "Java-core"),
 
-    				new Question("Which case ends without break?",
-    				    List.of("fall-through", "exit-case", "next-case", "finish-case"), 0, "Java-core"),
+    			new Question("Method overriding increases:",
+    			        List.of("Memory", "Flexibility", "Execution time only", "Compilation time"), 1, "Java-core"),
 
-    				new Question("Which operator inverts boolean value?",
-    				    List.of("&", "|", "!", "%"), 2, "Java-core"),
+    			new Question("Polymorphism is implemented using:",
+    			        List.of("Virtual method table", "Stack memory", "Heap memory", "JVM cache"), 0, "Java-core"),
 
-    				new Question("Which loop syntax is correct?",
-    				    List.of("for(i=0;i<5;i++)", "for i<5()", "loop(i<5)", "for:loop"), 0, "Java-core"),
-    				new Question("Which logical operator returns true only if both conditions are true?",
-    					    List.of("||", "&&", "&", "!"), 1, "Java-core"),
+    			new Question("Which cannot be overloaded?",
+    			        List.of("Constructors", "Methods", "Operators", "Static blocks"), 3, "Java-core"),
 
-    					new Question("Which operator is used for NOT equal comparison?",
-    					    List.of("!=", "==", "=", "<>"), 0, "Java-core"),
-    					
-    					new Question("Which keyword is used to prevent a method from being overridden in Java?",
-    					        List.of("static", "final", "private", "protected"), 1, "Java-core"),
+    			new Question("Which cannot be overridden?",
+    			        List.of("Static methods", "Non-static methods", "Abstract methods", "Protected methods"), 0, "Java-core"),
 
+    			new Question("Can we override final methods?",
+    			        List.of("Yes", "No", "Sometimes", "Only static"), 1, "Java-core"),
 
-    					new Question("Which loop checks the condition before executing the block?",
-    					    List.of("do-while", "for", "switch", "if"), 1, "Java-core"),
-    					new Question("Which method is used to convert a string to an integer in Java?",
-    					        List.of("Integer.parseInt()", "String.toInt()", "Integer.toString()", "parse.Int()"), 0, "Java-core"),
+    			new Question("Which concept helps in code reusability and polymorphism?",
+    			        List.of("Inheritance", "Abstraction", "Encapsulation", "Packages"), 0, "Java-core"),
 
-    					new Question("Which operator is used to compare two object references in Java?",
-    					        List.of("equals()", "==", "compare()", "compareTo()"), 1, "Java-core"),
+    			new Question("Which method is invoked when object is referred by parent class?",
+    			        List.of("Child class overridden", "Parent class only", "Random method", "Static method always"), 0, "Java-core"),
 
+    			new Question("Can overloaded methods have different return types?",
+    			        List.of("No", "Yes", "Only static", "Only int"), 1, "Java-core"),
 
-    					new Question("Which keyword is used to define an alternative condition in if block?",
-    					    List.of("elseif", "else-if", "elif", "else if"), 1, "Java-core"),
+    			new Question("Method overriding occurs between:",
+    			        List.of("Same class", "Different unrelated classes", "Parent and child classes", "Interfaces only"), 2, "Java-core"),
 
-    					new Question("Which statement inside switch must have a constant value?",
-    					    List.of("case", "else", "if", "default"), 0, "Java-core"),
+    			new Question("Method overloading occurs within:",
+    			        List.of("Multiple classes", "Same class", "Interfaces only", "Packages only"), 1, "Java-core"),
 
-    					new Question("Which loop is best suited for reading input until user stops?",
-    					    List.of("for", "while", "switch", "case"), 1, "Java-core"),
+    			new Question("Which class defines behavior overridden in child?",
+    			        List.of("Parent class", "Child class", "Interface", "Abstract"), 0, "Java-core"),
 
-    					new Question("Which operator is used in ternary operations?",
-    					    List.of("?:", "::", "??", "::?"), 0, "Java-core"),
+    			new Question("Polymorphism helps to:",
+    			        List.of("Reduce flexibility", "Provide single form", "Provide multiple behaviors", "Remove inheritance"), 2, "Java-core"),
 
-    					new Question("In which loop can initialization be optional?",
-    					    List.of("while", "do-while", "for", "switch"), 2, "Java-core"),
+    			new Question("What happens if two methods differ only by return type?",
+    			        List.of("Overloaded", "Overridden", "Compile-time error", "Runtime error"), 2, "Java-core"),
 
-    					new Question("Which symbol is used for OR logical operation?",
-    					    List.of("&&", "||", "!", "^"), 1, "Java-core"),
+    			new Question("Which type of argument allows overloading?",
+    			        List.of("Different count", "Different type", "Both", "None"), 2, "Java-core"),
 
-    					new Question("Which statement is mandatory in a switch block?",
-    					    List.of("case", "default", "break", "none"), 3, "Java-core"),
+    			new Question("Method overriding requires:",
+    			        List.of("Different parameters", "Same parameters", "Different name", "Static modifier"), 1, "Java-core"),
 
-    					new Question("Which operator checks if both conditions are false?",
-    					    List.of("!", "||", "&&", "=="), 1, "Java-core"),
+    			new Question("Which enables multiple implementations of interface method?",
+    			        List.of("Overriding", "Overloading", "Static binding", "Private method"), 0, "Java-core"),
 
-    					new Question("Which block executes only if if-condition is false?",
-    					    List.of("else", "switch", "default", "case"), 0, "Java-core"),
+    			new Question("Which allows late binding in Java?",
+    			        List.of("Inheritance", "Method overriding", "Interfaces", "All"), 3, "Java-core"),
 
-    					new Question("What does 'break' inside a switch do?",
-    					    List.of("Ends switch", "Skips next case", "Exits program", "Restarts loop"), 0, "Java-core"),
+    			new Question("Polymorphism improves:",
+    			        List.of("Security", "Complexity", "Code flexibility", "Performance only"), 2, "Java-core"),
 
-    					new Question("Which loop is commonly used for menu-driven programs?",
-    					    List.of("for", "switch", "do-while", "foreach"), 2, "Java-core"),
+    			new Question("Which is NOT required for overriding?",
+    			        List.of("Same method name", "Same parameters", "Same access modifier", "Inheritance"), 2, "Java-core"),
 
-    					new Question("Which loop is better for reading a file until EOF?",
-    					    List.of("for", "while", "switch", "if"), 1, "Java-core"),
+    			new Question("Can we override static methods?",
+    			        List.of("Yes", "No", "Sometimes", "Only void"), 1, "Java-core"),
 
-    					new Question("What is true about nested if statements?",
-    					    List.of("Not allowed", "Allowed", "Cause compile error", "Execute in parallel"), 1, "Java-core"),
+    			new Question("What is method hiding?",
+    			        List.of("Static overriding", "Runtime hiding", "Compile-time masking of static methods", "None"), 2, "Java-core"),
 
-    					new Question("Which operator checks if two values are unequal?",
-    					    List.of("==", "!=", "<=", "="), 1, "Java-core"),
+    			new Question("Runtime polymorphism does NOT work with:",
+    			        List.of("Parent reference", "Child object", "Static method", "Overridden method"), 2, "Java-core"),
 
-    					new Question("Which is a valid switch data type?",
-    					    List.of("boolean", "String", "float", "double"), 1, "Java-core"),
+    			new Question("Which table helps JVM resolve method calls?",
+    			        List.of("Lookup table", "Virtual table", "Static table", "Bind table"), 1, "Java-core"),
 
-    					new Question("What happens if break is missing in a switch case?",
-    					    List.of("Compilation error", "Fall-through", "Exit program", "Restart JVM"), 1, "Java-core"),
+    			new Question("Which must be same in overriding?",
+    			        List.of("Method name only", "Parameter only", "Method signature", "Return type only"), 2, "Java-core"),
 
-    					new Question("Which operator returns true if any one of the conditions is true?",
-    					    List.of("&&", "||", "==", "!="), 1, "Java-core"),
+    			new Question("Overloaded methods belong to:",
+    			        List.of("Different class", "Same class", "Interface only", "Abstract class only"), 1, "Java-core"),
 
-    					new Question("Which keyword is used to continue to the next loop cycle?",
-    					    List.of("jump", "exit", "continue", "skip"), 2, "Java-core"),
+    			new Question("Overridden methods belong to:",
+    			        List.of("Same class", "Different unrelated", "Parent-child relation", "Interface only"), 2, "Java-core"),
 
-    					new Question("In for loop, which part is optional?",
-    					    List.of("Initialization", "Condition", "Update", "All of these"), 3, "Java-core"),
+    			new Question("Which cannot be polymorphic?",
+    			        List.of("Final class", "Normal class", "Interface", "Abstract class"), 0, "Java-core"),
 
-    					new Question("Which operator is used to compare values?",
-    					    List.of("=", "==", "===", "<"), 1, "Java-core"),
+    			new Question("Dynamic method dispatch chooses method based on:",
+    			        List.of("Reference type", "Object type", "Class name", "Package"), 1, "Java-core"),
 
-    					new Question("Which is a valid if syntax?",
-    					    List.of("if condition {}", "if (condition) {}", "if:condition{}", "if=>{}"), 1, "Java-core"),
+    			new Question("Which helps Java achieve runtime flexibility?",
+    			        List.of("Overloading", "Overriding", "Constructors", "Packages"), 1, "Java-core"),
 
-    					new Question("Which loop executes until a condition becomes false?",
-    					    List.of("switch", "for", "if", "case"), 1, "Java-core"),
+    			new Question("Which feature allows same method to act differently?",
+    			        List.of("Inheritance", "Polymorphism", "Encapsulation", "Abstraction"), 1, "Java-core"),
 
-    					new Question("Which statement evaluates multiple conditions sequentially?",
-    					    List.of("switch-case", "for-loop", "if-else-if ladder", "break-case"), 2, "Java-core"),
+    			new Question("Polymorphism helps in:",
+    			        List.of("Tight coupling", "Loose coupling", "No coupling", "Static execution"), 1, "Java-core"),
 
-    					new Question("Which is the entry-controlled loop?",
-    					    List.of("do-while", "foreach", "while", "switch"), 2, "Java-core"),
+    			new Question("Which improves maintainability using method overriding?",
+    			        List.of("Static binding", "Dynamic binding", "Private binding", "Constructor chaining"), 1, "Java-core"),
 
-    					new Question("Which block is optional in switch-case?",
-    					    List.of("case", "break", "default", "switch"), 2, "Java-core"),
+    			new Question("Method hiding occurs when:",
+    			        List.of("Non-static overridden", "Static method with same signature", "Final overridden", "None"), 1, "Java-core"),
 
-    					new Question("Which operator is used for short-circuit AND?",
-    					    List.of("&", "&&", "|", "||"), 1, "Java-core"),
+    			new Question("Which feature allows multiple implementations sharing same interface?",
+    			        List.of("Abstraction", "Polymorphism", "Encapsulation", "Static typing"), 1, "Java-core"),
 
-    					new Question("Which statement is executed regardless of all conditions?",
-    					    List.of("default", "case", "else", "break"), 0, "Java-core"),
+    			new Question("Which is required to override abstract method?",
+    			        List.of("Same signature", "Different name", "Static type", "Private access"), 0, "Java-core"),
 
-    					new Question("Which loop is suitable for indefinite repetitions?",
-    					    List.of("for", "while", "switch", "case"), 1, "Java-core"),
+    			new Question("Method overriding provides:",
+    			        List.of("Compile time resolution", "Runtime polymorphism", "Static polymorphism", "No polymorphism"), 1, "Java-core"),
 
-    					new Question("Which operator negates a boolean value?",
-    					    List.of("!", "~", "-", "&"), 0, "Java-core"),
+    			new Question("Which ensures correct overriding behavior?",
+    			        List.of("@Check", "@Override", "@Method", "@Verify"), 1, "Java-core"),
 
-    					new Question("What does 'i--' do?",
-    					    List.of("Increments i", "Decrements i", "Multiplies i", "Assigns i to zero"), 1, "Java-core"),
+    			new Question("Which is an example of runtime polymorphism?",
+    			        List.of("Constructor overloading", "Method overriding", "Operator overloading", "Method hiding"), 1, "Java-core"),
 
-    					new Question("Which operator checks relational comparison?",
-    					    List.of("++", "--", "<=", "%"), 2, "Java-core"),
+    			new Question("Which is an example of compile time polymorphism?",
+    			        List.of("Method overriding", "Method overloading", "Dynamic dispatch", "Inheritance"), 1, "Java-core"),
+    			
+    			new Question("Which keyword is used to refer the current object in Java?",
+    			        List.of("self", "current", "this", "object"), 2, "Java-core"),
 
-    					new Question("Which keyword is used inside loop to end its execution?",
-    					    List.of("finish", "stop", "break", "exit"), 2, "Java-core"),
+    			new Question("Which keyword is used to call the parent class constructor?",
+    			        List.of("this", "parent", "super", "base"), 2, "Java-core"),
 
-    					new Question("Which statement chooses between multiple fixed values?",
-    					    List.of("if", "switch", "else", "while"), 1, "Java-core"),
+    			new Question("Which statement is used to stop loop execution completely?",
+    			        List.of("stop", "break", "continue", "exit"), 1, "Java-core"),
 
-    					new Question("Which operator is used for XOR?",
-    					    List.of("&", "~", "^", "|"), 2, "Java-core"),
+    			new Question("Which statement skips the current iteration of loop?",
+    			        List.of("stop", "break", "skip", "continue"), 3, "Java-core"),
 
-    					new Question("Which operator checks greater than?",
-    					    List.of("<", "==", ">", "<="), 2, "Java-core"),
+    			new Question("Which loop always executes at least once?",
+    			        List.of("for", "while", "do-while", "foreach"), 2, "Java-core"),
 
-    					new Question("Which loop condition executes zero or more times?",
-    					    List.of("do-while", "while", "switch", "case"), 1, "Java-core"),
+    			new Question("Which keyword defines a constant variable in Java?",
+    			        List.of("static", "const", "final", "immutable"), 2, "Java-core"),
 
-    					new Question("Which loop condition executes one or more times?",
-    					    List.of("do-while", "while", "for", "foreach"), 0, "Java-core"),
+    			new Question("Which method is the entry point of a Java program?",
+    			        List.of("main()", "start()", "run()", "execute()"), 0, "Java-core"),
 
-    					new Question("Which loop type allows multiple variables in initialization?",
-    					    List.of("for", "while", "switch", "do-while"), 0, "Java-core"),
+    			new Question("Which operator compares two values?",
+    			        List.of("=", "==", ":=", "is"), 1, "Java-core"),
 
-    					new Question("Which part of for loop is executed after each iteration?",
-    					    List.of("Initialization", "Condition check", "Update expression", "Break"), 2, "Java-core"),
+    			new Question("Which access modifier makes members accessible everywhere?",
+    			        List.of("private", "protected", "default", "public"), 3, "Java-core"),
 
-    					new Question("Which operator verifies less than?",
-    					    List.of("<", ">", "!=", ">="), 0, "Java-core"),
+    			new Question("Which block is executed before main() method?",
+    			        List.of("constructor", "static block", "instance block", "loop block"), 1, "Java-core"),
 
-    					new Question("What is required in for loop condition?",
-    					    List.of("Integer", "Boolean expression", "String", "Float"), 1, "Java-core"),
+    			new Question("Which keyword prevents method overriding?",
+    			        List.of("static", "private", "final", "protected"), 2, "Java-core"),
 
-    					new Question("Which statement stops loop execution?",
-    					    List.of("continue", "break", "next", "switch"), 1, "Java-core"),
+    			new Question("Which keyword is used to inherit a class?",
+    			        List.of("extends", "implements", "inherit", "include"), 0, "Java-core"),
 
-    					new Question("Which allows executing a block when no if-condition is true?",
-    					    List.of("else", "switch", "default", "break"), 0, "Java-core"),
+    			new Question("Which loop is best suited for traversing arrays directly?",
+    			        List.of("while", "for", "enhanced for", "do-while"), 2, "Java-core"),
 
-    					new Question("Which statement supports fall-through behavior?",
-    					    List.of("if", "while", "switch-case", "for"), 2, "Java-core"),
+    			new Question("Which operator is used to allocate memory for objects?",
+    			        List.of("malloc", "alloc", "new", "create"), 2, "Java-core"),
 
-    					new Question("Which loop structure contains initialization, condition, update in one line?",
-    					    List.of("for", "while", "do-while", "foreach"), 0, "Java-core"),
+    			new Question("Which keyword is used to define a block that must execute?",
+    			        List.of("try", "catch", "finally", "throw"), 2, "Java-core"),
 
-    					new Question("Which statement is evaluated only when the previous condition fails?",
-    					    List.of("if", "else-if", "switch", "continue"), 1, "Java-core")
+    			new Question("Which keyword is used to handle exceptions?",
+    			        List.of("handle", "catch", "error", "try"), 1, "Java-core")
+
 
 
         			
@@ -1244,308 +1254,928 @@ public class DataLoader implements CommandLineRunner {
         		
         		courseQuestions.put("C-C++", List.of(
         			    
-        				new Question("Which keyword is used to define a class in C++?",
-        					    List.of("object", "class", "structure", "type"), 1, "C-C++"),
+        				new Question("Which operator is used for assignment in C++?",
+        				        List.of("==", "=", ":=", "::"), 1, "C-C++"),
+        				
+        				new Question("Which operator has the highest precedence in C++?",
+        				        List.of("++", "*", "=", "&&"), 0, "C-C++"),
 
-        					new Question("What is an instance of a class called?",
-        					    List.of("method", "object", "module", "package"), 1, "C-C++"),
+        				new Question("Which loop is most suitable when number of iterations is unknown?",
+        				        List.of("for loop", "while loop", "do-while loop", "switch"), 1, "C-C++"),
 
-        					new Question("Which feature binds data and functions together?",
-        					    List.of("Inheritance", "Encapsulation", "Abstraction", "Polymorphism"), 1, "C-C++"),
+        				new Question("Which keyword is used to exit from all loops in nested structure?",
+        				        List.of("stop", "exit", "break", "goto"), 3, "C-C++"),
 
-        					new Question("Which concept allows using the same function name with different parameters?",
-        					    List.of("Overloading", "Overriding", "Shadowing", "Inline function"), 0, "C-C++"),
+        				new Question("Which operator evaluates condition first in logical operations?",
+        				        List.of("||", "&&", "&", "|"), 1, "C-C++"),
 
-        					new Question("Which keyword is used to inherit a class in C++?",
-        					    List.of("inherits", "extends", "public", "base"), 2, "C-C++"),
+        				new Question("Which statement executes only one of many possible blocks?",
+        				        List.of("if", "if-else", "switch", "loop"), 2, "C-C++"),
 
-        					new Question("Which is invoked when an object is created?",
-        					    List.of("Destructor", "Constructor", "Virtual function", "Template"), 1, "C-C++"),
+        				new Question("Which loop executes body even if condition is false initially?",
+        				        List.of("for", "while", "do-while", "none"), 2, "C-C++"),
 
-        					new Question("Which symbol represents scope resolution?",
-        					    List.of("::", "->", ".", ":"), 0, "C-C++"),
+        				new Question("Which type of loop can create infinite loop easily?",
+        				        List.of("for", "while", "do-while", "all of these"), 3, "C-C++"),
 
-        					new Question("Which function automatically destroys an object?",
-        					    List.of("Destructor", "Constructor", "Free()", "Delete()"), 0, "C-C++"),
+        				new Question("Which symbol is used to access elements of 2D array?",
+        				        List.of("()", "[]", "{}", "<>"), 1, "C-C++"),
 
-        					new Question("Which access specifier allows access only inside the class?",
-        					    List.of("public", "private", "protected", "global"), 1, "C-C++"),
+        				new Question("Which statement executes when all conditions fail in if-else ladder?",
+        				        List.of("default", "else", "none", "end"), 1, "C-C++"),
 
-        					new Question("Which access specifier is used for inheritance chain?",
-        					    List.of("public", "global", "friend", "virtual"), 0, "C-C++"),
+        				new Question("Which operator performs bitwise AND?",
+        				        List.of("&", "&&", "|", "!"), 0, "C-C++"),
 
-        					new Question("What is a class?",
-        					    List.of("Variable", "Object", "User-defined data type", "Function"), 2, "C-C++"),
+        				new Question("Which statement can directly transfer control to a specific label?",
+        				        List.of("if", "goto", "switch", "break"), 1, "C-C++"),
 
-        					new Question("Which function has the same name as the class?",
-        					    List.of("Constructor", "Destructor", "Getter", "Setter"), 0, "C-C++"),
+        				new Question("Which loop condition is checked after executing loop body?",
+        				        List.of("while", "for", "do-while", "switch"), 2, "C-C++"),
 
-        					new Question("Which operator is used to access class members?",
-        					    List.of(".", ":", "::", "->"), 0, "C-C++"),
+        				new Question("Which declaration correctly initializes an array of 4 integers?",
+        				        List.of("int a[4]={1,2,3,4};", "int a[]={};", "int a(4);", "int a{4};"), 0, "C-C++"),
 
-        					new Question("Which operator accesses members using pointer object?",
-        					    List.of("::", ".", "->", ":"), 2, "C-C++"),
+        				new Question("Which keyword is optional inside switch statement?",
+        				        List.of("case", "switch", "default", "break"), 3, "C-C++"),
 
-        					new Question("Which keyword prevents inheritance?",
-        					    List.of("stop", "final", "sealed", "private"), 1, "C-C++"),
+        				new Question("Which expression is valid inside if condition?",
+        				        List.of("5=5", "a==b", "a:=b", "a===b"), 1, "C-C++"),
 
-        					new Question("Which keyword grants access to private members?",
-        					    List.of("protected", "friend", "virtual", "inline"), 1, "C-C++"),
+        				new Question("Which loop allows initialization, condition, and increment together?",
+        				        List.of("while", "do-while", "for", "none"), 2, "C-C++"),
 
-        					new Question("Which concept hides internal details?",
-        					    List.of("Encapsulation", "Abstraction", "Polymorphism", "Composition"), 1, "C-C++"),
+        				new Question("Which operator is used to check if two values are not equal?",
+        				        List.of("!=", "==", "<", ">"), 0, "C-C++"),
 
-        					new Question("C++ supports which type of inheritance?",
-        					    List.of("Single only", "Multiple only", "Hybrid", "Single, Multiple, Multilevel"), 3, "C-C++"),
 
-        					new Question("Which method is called when object goes out of scope?",
-        					    List.of("Destructor", "Constructor", "Overloaded operator", "Finalizer"), 0, "C-C++"),
+        				new Question("Which operator compares two values for equality?",
+        				        List.of("==", "=", "<>", "is"), 0, "C-C++"),
 
-        					new Question("Which symbol represents pointer to member access?",
-        					    List.of("->", ".*", "*.", "::"), 1, "C-C++"),
+        				new Question("Which operator returns remainder?",
+        				        List.of("/", "%", "//", "rem"), 1, "C-C++"),
 
-        					new Question("Which type of function is declared with virtual keyword?",
-        					    List.of("Inline", "Abstract", "Virtual", "Static"), 2, "C-C++"),
+        				new Question("Which operator performs logical AND?",
+        				        List.of("&", "&&", "and", "||"), 1, "C-C++"),
 
-        					new Question("Which OOP concept allows creating new class from existing class?",
-        					    List.of("Polymorphism", "Encapsulation", "Inheritance", "Abstraction"), 2, "C-C++"),
+        				new Question("Which operator performs logical OR?",
+        				        List.of("||", "|", "or", "&&"), 0, "C-C++"),
 
-        					new Question("Which is used for dynamic memory allocation?",
-        					    List.of("malloc()", "alloc()", "new", "create()"), 2, "C-C++"),
+        				new Question("Which operator negates condition?",
+        				        List.of("!", "~", "not", "neg"), 0, "C-C++"),
 
-        					new Question("Which is the opposite of 'new'?",
-        					    List.of("destroy", "free", "delete", "remove"), 2, "C-C++"),
+        				new Question("Which operator increments value by 1?",
+        				        List.of("++", "--", "+", "+="), 0, "C-C++"),
 
-        					new Question("Which method cannot return a value?",
-        					    List.of("Constructor", "Regular method", "Static method", "Friend function"), 0, "C-C++"),
+        				new Question("Which operator decrements value by 1?",
+        				        List.of("--", "++", "-=", "+"), 0, "C-C++"),
 
-        					new Question("Which cannot be inherited?",
-        					    List.of("Private members", "Public members", "Protected members", "Constructors"), 3, "C-C++"),
+        				new Question("Which operator shifts bits left?",
+        				        List.of(">>", "<<", "<", ">"), 1, "C-C++"),
 
-        					new Question("Which defines a blueprint for objects?",
-        					    List.of("Function", "Namespace", "Class", "Header"), 2, "C-C++"),
+        				new Question("Which operator shifts bits right?",
+        				        List.of("<<", ">>", "<", ">"), 1, "C-C++"),
 
-        					new Question("Which method is used to initialize data members?",
-        					    List.of("Destructor", "Constructor", "Operator", "Macro"), 1, "C-C++"),
+        				new Question("Which operator has highest precedence?",
+        				        List.of("+", "*", "=", "&&"), 1, "C-C++"),
 
-        					new Question("Which C++ feature enables runtime method binding?",
-        					    List.of("Static binding", "Function overloading", "Virtual functions", "Inline functions"), 2, "C-C++"),
+        				new Question("Which operator checks condition?",
+        				        List.of("&&", "||", "?:", "<>"), 2, "C-C++"),
 
-        					new Question("Which keyword is used to reuse class methods?",
-        					    List.of("inherit", "extends", "public", "virtual"), 3, "C-C++"),
+        				new Question("What is the starting index of array in C++?",
+        				        List.of("1", "0", "-1", "Depends"), 1, "C-C++"),
 
-        					new Question("Which operator can be overloaded?",
-        					    List.of("+", "=", "::", "."), 0, "C-C++"),
+        				new Question("Which syntax declares integer array?",
+        				        List.of("int arr();", "int arr[];", "int arr;", "array int;"), 1, "C-C++"),
 
-        					new Question("Which function cannot be virtual?",
-        					    List.of("Destructor", "Constructor", "Member function", "Override function"), 1, "C-C++"),
+        				new Question("Which value is stored in uninitialized array?",
+        				        List.of("0", "Garbage value", "1", "null"), 1, "C-C++"),
 
-        					new Question("What is an abstract class?",
-        					    List.of("Class with no functions", "Class with at least one pure virtual function", "Class with objects", "Class with destructor"), 1, "C-C++"),
+        				new Question("Which operator accesses array elements?",
+        				        List.of("()", "[]", "{}", "<>"), 1, "C-C++"),
 
-        					new Question("Which is used to declare pure virtual function?",
-        					    List.of("= 1", "= 0", "= null", "virtual only"), 1, "C-C++"),
+        				new Question("Which loop is used to repeat statements fixed number of times?",
+        				        List.of("while", "for", "do-while", "switch"), 1, "C-C++"),
 
-        					new Question("Which type of inheritance has one base and two derived classes?",
-        					    List.of("Hierarchical", "Multiple", "Hybrid", "Multilevel"), 0, "C-C++"),
+        				new Question("Which loop executes at least once?",
+        				        List.of("for", "while", "do-while", "goto"), 2, "C-C++"),
 
-        					new Question("What is function overloading?",
-        					    List.of("Same name, different parameters", "Same name, same parameters", "Different classes", "Multiple return types only"), 0, "C-C++"),
+        				new Question("Which statement stops loop?",
+        				        List.of("stop", "end", "break", "return"), 2, "C-C++"),
 
-        					new Question("What keyword is used for multiple inheritance?",
-        					    List.of("base", "extends", "public", "multiple"), 2, "C-C++"),
+        				new Question("Which statement skips current iteration?",
+        				        List.of("skip", "continue", "next", "pass"), 1, "C-C++"),
 
-        					new Question("Which allows object-to-object copy?",
-        					    List.of("Copy constructor", "Destructor", "Virtual method", "Static method"), 0, "C-C++"),
+        				new Question("Which keyword is used for conditional branching?",
+        				        List.of("switch", "case", "if", "goto"), 2, "C-C++"),
 
-        					new Question("Which values are private by default in C++ classes?",
-        					    List.of("Class members", "Struct members", "Namespace members", "Global variables"), 0, "C-C++"),
+        				new Question("Which keyword is used with if for alternative block?",
+        				        List.of("else", "elif", "otherwise", "next"), 0, "C-C++"),
 
-        					new Question("Which keyword restricts method modification?",
-        					    List.of("static", "final", "const", "mutable"), 2, "C-C++"),
+        				new Question("Which statement allows multiple condition checking?",
+        				        List.of("if-else", "switch", "loop", "goto"), 1, "C-C++"),
 
-        					new Question("Which operator creates object dynamically?",
-        					    List.of("new", "malloc", "alloc", "create"), 0, "C-C++"),
+        				new Question("Which keyword ends switch case?",
+        				        List.of("stop", "break", "exit", "end"), 1, "C-C++"),
 
-        					new Question("What is a destructor identifier?",
-        					    List.of("~ClassName()", "ClassName()", "!ClassName()", "deleteClass()"), 0, "C-C++"),
+        				new Question("Which case executes when no matching case?",
+        				        List.of("case 0", "default", "else", "none"), 1, "C-C++"),
 
-        					new Question("Which cannot be overloaded?",
-        					    List.of(".", "::", "->", "[]"), 0, "C-C++"),
+        				new Question("Which loop is entry controlled?",
+        				        List.of("while", "do-while", "goto", "none"), 0, "C-C++"),
 
-        					new Question("Which method copies data from one object to another?",
-        					    List.of("Constructor", "Copy constructor", "Destructor", "Static constructor"), 1, "C-C++"),
+        				new Question("Which loop is exit controlled?",
+        				        List.of("while", "do-while", "for", "goto"), 1, "C-C++"),
 
-        					new Question("Which allows same operation on different objects?",
-        					    List.of("Encapsulation", "Polymorphism", "Abstraction", "Inheritance"), 1, "C-C++"),
+        				new Question("Which operator is used to compare greater than?",
+        				        List.of("<", ">", "<=", ">="), 1, "C-C++"),
 
-        					new Question("Which operator is used in inheritance?",
-        					    List.of("::", ":", "->", "public/private/protected"), 3, "C-C++"),
+        				new Question("Which operator checks less than or equal?",
+        				        List.of("<", ">=", "<=", "=="), 2, "C-C++"),
 
-        					new Question("Which class cannot be instantiated?",
-        					    List.of("Static class", "Abstract class", "Base class", "Friend class"), 1, "C-C++"),
+        				new Question("Which operator checks not equal?",
+        				        List.of("!", "!=", "<>", "="), 1, "C-C++"),
 
-        					new Question("Which concept allows hiding implementation details?",
-        					    List.of("Abstraction", "Polymorphism", "Inheritance", "Overloading"), 0, "C-C++"),
+        				new Question("Which statement is used for repeated execution?",
+        				        List.of("repeat", "loop", "while", "run"), 2, "C-C++"),
 
-        					new Question("Which object-oriented concept means many forms?",
-        					    List.of("Encapsulation", "Polymorphism", "Abstraction", "Static binding"), 1, "C-C++"),
-        					new Question("Which feature allows multiple functions with the same name but different parameters in C++?",
-        					        List.of("Encapsulation", "Abstraction", "Function Overloading", "Operator Overloading"), 2, "C-C++"),
+        				new Question("Which loop is best when iterations known?",
+        				        List.of("while", "for", "do", "goto"), 1, "C-C++"),
 
-        					new Question("Which OOP concept is implemented using virtual functions?",
-        					        List.of("Compile-time polymorphism", "Runtime polymorphism", "Encapsulation", "Abstraction"), 1, "C-C++"),
+        				new Question("Which operator is used in conditions?",
+        				        List.of("logical", "bitwise", "relational", "assignment"), 2, "C-C++"),
 
-        					new Question("Which access specifier makes class members accessible only within the same class?",
-        					        List.of("public", "protected", "private", "global"), 2, "C-C++"),
+        				new Question("Which keyword is used to jump to labeled statement?",
+        				        List.of("goto", "jump", "move", "switch"), 0, "C-C++"),
 
-        					new Question("Which symbol is used to define scope resolution in C++?",
-        					        List.of("::", "->", ".", ":"), 0, "C-C++"),
+        				new Question("What happens if break is missing in switch?",
+        				        List.of("error", "fall-through", "exit", "stop"), 1, "C-C++"),
 
-        					new Question("What type of inheritance forms a diamond problem in C++?",
-        					        List.of("Single", "Hybrid", "Multiple", "Multilevel"), 2, "C-C++"),
+        				new Question("Which operator performs multiplication?",
+        				        List.of("+", "*", "/", "%"), 1, "C-C++"),
 
-        					new Question("Which keyword prevents a class from being inherited?",
-        					        List.of("stop", "sealed", "final", "closed"), 2, "C-C++"),
+        				new Question("Which operator performs division?",
+        				        List.of("*", "/", "%", "+"), 1, "C-C++"),
 
-        					new Question("Which function is called automatically when an object goes out of scope?",
-        					        List.of("constructor", "destructor", "initializer", "eraser"), 1, "C-C++"),
+        				new Question("Which operator is unary?",
+        				        List.of("++", "+", "-", "*"), 0, "C-C++"),
 
-        					new Question("Which constructor is invoked when an object is copied?",
-        					        List.of("Default constructor", "Copy constructor", "Move constructor", "Conversion constructor"), 1, "C-C++"),
+        				new Question("Which statement is used to decide two conditions?",
+        				        List.of("two-if", "nested if", "double-if", "multi-if"), 1, "C-C++"),
 
-        					new Question("Which keyword is used to allocate memory dynamically in C++?",
-        					        List.of("alloc", "malloc", "new", "create"), 2, "C-C++"),
+        				new Question("Which syntax is correct for if statement?",
+        				        List.of("if(condition)", "if condition", "if:condition", "if(condition);"), 0, "C-C++"),
 
-        					new Question("Which operator must be overloaded to use objects with cout?",
-        					        List.of(">>", "<<", "==", "()"), 1, "C-C++"),
+        				new Question("Which loop supports increment in header?",
+        				        List.of("for", "while", "do-while", "switch"), 0, "C-C++"),
 
-        					new Question("What is used to access members of an object when using a pointer?",
-        					        List.of(".", "::", "->", ":"), 2, "C-C++"),
+        				new Question("Which keyword defines infinite loop?",
+        				        List.of("while(true)", "for(;;)", "do forever", "loop()"), 1, "C-C++"),
 
-        					new Question("Which method is used to free memory allocated with new?",
-        					        List.of("delete", "free", "destroy", "dispose"), 0, "C-C++"),
+        				new Question("Which loop executes body before checking condition?",
+        				        List.of("while", "for", "do-while", "none"), 2, "C-C++"),
 
-        					new Question("Which class is used as a base class for all exceptions in C++?",
-        					        List.of("std::exception", "std::error", "std::runtime", "base_error"), 0, "C-C++"),
+        				new Question("Which expression is valid array declaration?",
+        				        List.of("int a[5];", "int a();", "int[] a;", "array int;"), 0, "C-C++"),
 
-        					new Question("Which concept hides internal details and exposes essential features?",
-        					        List.of("Encapsulation", "Abstraction", "Polymorphism", "Overloading"), 1, "C-C++"),
+        				new Question("Which operator is used in ternary operation?",
+        				        List.of("?:", "::", "??", "!!"), 0, "C-C++"),
 
-        					new Question("Which keyword is used to call a base class constructor?",
-        					        List.of("parent", "base", "super", "None (use initializer list)"), 3, "C-C++"),
+        				new Question("Which part is evaluated first in for loop?",
+        				        List.of("condition", "initialization", "increment", "body"), 1, "C-C++"),
 
-        					new Question("Which type of inheritance involves one base class and multiple derived classes?",
-        					        List.of("Hierarchical", "Hybrid", "Multiple", "Multilevel"), 0, "C-C++"),
+        				new Question("Which operator performs bitwise OR?",
+        				        List.of("|", "||", "&", "^"), 0, "C-C++"),
 
-        					new Question("Which keyword is used to define an abstract class in C++?",
-        					        List.of("abstract", "virtual", "pure", "sealed"), 1, "C-C++"),
+        				new Question("Which operator performs XOR?",
+        				        List.of("**", "^", "~", "&"), 1, "C-C++"),
 
-        					new Question("Which statement creates a constant object?",
-        					        List.of("const obj;", "const Class obj;", "Class const obj;", "Both B and C"), 3, "C-C++"),
+        				new Question("Which condition creates infinite while loop?",
+        				        List.of("while(false)", "while(true)", "while(0)", "while(null)"), 1, "C-C++"),
 
-        					new Question("Which member function cannot be overloaded?",
-        					        List.of("main()", "constructors", "destructors", "static functions"), 2, "C-C++"),
+        				new Question("Which statement terminates program?",
+        				        List.of("stop", "break", "exit(0)", "close"), 2, "C-C++"),
 
-        					new Question("What is used to implement late binding?",
-        					        List.of("Function overloading", "Templates", "Virtual functions", "Friend functions"), 2, "C-C++"),
+        				new Question("Which keyword is used to create nested condition?",
+        				        List.of("nested", "nested if", "if inside if", "double"), 2, "C-C++"),
 
-        					new Question("Which keyword allows access to private members of a class?",
-        					        List.of("friend", "protected", "global", "expose"), 0, "C-C++"),
+        				new Question("Which operator is relational?",
+        				        List.of("+", "==", "*", "&"), 1, "C-C++"),
 
-        					new Question("A class inside another class is called?",
-        					        List.of("Inner class", "Nested class", "Derived class", "Composite class"), 1, "C-C++"),
+        				new Question("Which operator has lowest precedence?",
+        				        List.of("&&", "||", "+", "="), 3, "C-C++"),
 
-        					new Question("Which function is used to overload the assignment operator?",
-        					        List.of("operator()", "operator=", "operator->", "operator=="), 1, "C-C++"),
+        				new Question("Which data structure stores multiple same-type values?",
+        				        List.of("array", "list", "stack", "class"), 0, "C-C++"),
 
-        					new Question("Which type of constructor takes no parameters?",
-        					        List.of("Default", "Parameterised", "Copy", "Inline"), 0, "C-C++"),
+        				new Question("Which array element access is correct?",
+        				        List.of("arr(1)", "arr{1}", "arr[1]", "arr<1>"), 2, "C-C++"),
 
-        					new Question("When does a copy constructor take place?",
-        					        List.of("Object creation", "Object assignment", "Passing object by value", "Destructor call"), 2, "C-C++"),
+        				new Question("Which value is first element of array?",
+        				        List.of("arr[0]", "arr[1]", "arr[2]", "arr[-1]"), 0, "C-C++"),
 
-        					new Question("Which keyword prevents overriding?",
-        					        List.of("nooverride", "stop", "final", "override"), 2, "C-C++"),
+        				new Question("Which type of array has same rows and columns?",
+        				        List.of("linear", "2D", "square", "matrix"), 3, "C-C++"),
 
-        					new Question("Which operator cannot be overloaded?",
-        					        List.of("=", "::", "[]", "()"), 1, "C-C++"),
+        				new Question("Which symbol defines array size?",
+        				        List.of("()", "[]", "{}", "<>"), 1, "C-C++"),
 
-        					new Question("Which class member is shared by all objects?",
-        					        List.of("static", "private", "public", "constant"), 0, "C-C++"),
+        				new Question("Which operator is modulus operator?",
+        				        List.of("/", "%", "//", "$"), 1, "C-C++"),
 
-        					new Question("Which principle binds data and methods together?",
-        					        List.of("Abstraction", "Inheritance", "Encapsulation", "Polymorphism"), 2, "C-C++"),
+        				new Question("Which operator is condition operator?",
+        				        List.of("?", ":", "?:", "::"), 2, "C-C++"),
 
-        					new Question("Which is the default access specifier for class members?",
-        					        List.of("protected", "public", "private", "internal"), 2, "C-C++"),
+        				new Question("Which keyword is used for alternative switch case?",
+        				        List.of("else", "case", "otherwise", "select"), 1, "C-C++"),
 
-        					new Question("Which OOP concept links parent and child classes?",
-        					        List.of("Abstraction", "Encapsulation", "Inheritance", "Polymorphism"), 2, "C-C++"),
+        				new Question("Which label handles unmatched switch value?",
+        				        List.of("default", "else", "none", "other"), 0, "C-C++"),
 
-        					new Question("Which function allocates contiguous memory in C++?",
-        					        List.of("new[]", "malloc()", "calloc()", "operator new"), 0, "C-C++"),
+        				new Question("Which loop is best when condition dependent?",
+        				        List.of("for", "while", "switch", "goto"), 1, "C-C++"),
 
-        					new Question("What is the type of 'this' pointer inside a class?",
-        					        List.of("Object", "Pointer to object", "Address", "Constant pointer"), 3, "C-C++"),
+        				new Question("Which control structure is selection statement?",
+        				        List.of("loop", "if-else", "array", "operator"), 1, "C-C++"),
 
-        					new Question("A destructor must have which prefix?",
-        					        List.of("~", "@", "#", "$"), 0, "C-C++"),
+        				new Question("Which loop works for collections in C++11?",
+        				        List.of("foreach", "range for", "auto loop", "enhanced loop"), 1, "C-C++"),
 
-        					new Question("Which concept allows converting one class type to another?",
-        					        List.of("Casting operators", "Friend functions", "Static members", "Inline expansion"), 0, "C-C++"),
+        				new Question("Which operator checks both sides true?",
+        				        List.of("&&", "&", "||", "!"), 0, "C-C++"),
 
-        					new Question("Which function is called first when an object is created?",
-        					        List.of("setup()", "constructor", "initializer", "start()"), 1, "C-C++"),
+        				new Question("Which operator checks any one true?",
+        				        List.of("&&", "||", "&", "!"), 1, "C-C++"),
 
-        					new Question("Which inheritance type forms a hierarchical tree?",
-        					        List.of("Multiple", "Multilevel", "Hierarchical", "Hybrid"), 2, "C-C++"),
+        				new Question("Which loop supports nested loops?",
+        				        List.of("for", "while", "do-while", "all"), 3, "C-C++"),
 
-        					new Question("Which function cannot be virtual?",
-        					        List.of("Constructors", "Destructors", "Member functions", "None"), 0, "C-C++"),
+        				new Question("Which operator checks greater or equal?",
+        				        List.of("<=", ">=", "==", "!="), 1, "C-C++"),
 
-        					new Question("Which cast is the safest in C++ OOP?",
-        					        List.of("reinterpret_cast", "const_cast", "static_cast", "dynamic_cast"), 3, "C-C++"),
+        				new Question("Which statement is correct to declare 2D array?",
+        				        List.of("int a[][];", "int a[3][3];", "int[3] a[];", "2d int a;"), 1, "C-C++"),
 
-        					new Question("Which operators are automatically available for classes without overloading?",
-        					        List.of("=", "()", "->", "<<"), 0, "C-C++"),
+        				new Question("Which operator performs unary minus?",
+        				        List.of("+", "-", "*", "/"), 1, "C-C++"),
 
-        					new Question("Which concept supports code reusability?",
-        					        List.of("Inheritance", "Polymorphism", "Abstraction", "Encapsulation"), 0, "C-C++"),
+        				new Question("Which loop uses initialization, condition, increment?",
+        				        List.of("while", "for", "do-while", "none"), 1, "C-C++"),
 
-        					new Question("Which operator allocates memory but does NOT call constructors?",
-        					        List.of("new", "malloc()", "calloc()", "operator new"), 1, "C-C++"),
-        					new Question("Which type of function cannot be declared as virtual in C++?",
-        					        List.of("Destructor", "Constructor", "Member function", "Operator function"), 1, "C-C++"),
+        				new Question("Which execution stops switch instantly?",
+        				        List.of("exit", "stop", "break", "return"), 2, "C-C++"),
 
-        					new Question("Which keyword is used to resolve ambiguity during multiple inheritance?",
-        					        List.of("resolve", "scope", "virtual", "link"), 2, "C-C++"),
+        				new Question("Which operator is used in increment condition?",
+        				        List.of("+", "++", "+=", "add"), 1, "C-C++"),
 
+        				new Question("Which statement is NOT looping?",
+        				        List.of("for", "while", "switch", "do-while"), 2, "C-C++"),
 
-        					new Question("Which feature enables one interface but multiple implementations?",
-        					        List.of("Encapsulation", "Polymorphism", "Inheritance", "Abstraction"), 1, "C-C++"),
+        				new Question("Which operator is bitwise NOT?",
+        				        List.of("!", "~", "^", "&"), 1, "C-C++"),
 
-        					new Question("What does overriding require?",
-        					        List.of("Different return type", "Same signature", "More parameters", "Static keyword"), 1, "C-C++"),
+        				new Question("Which element is last element of arr[5]?",
+        				        List.of("arr[5]", "arr[4]", "arr[3]", "arr[6]"), 1, "C-C++"),
 
-        					new Question("Which cannot be inherited?",
-        					        List.of("Constructors", "Methods", "Variables", "Protected members"), 0, "C-C++"),
+        				new Question("Which method checks condition repeatedly?",
+        				        List.of("looping", "iteration", "recursion", "both"), 1, "C-C++"),
 
-        					new Question("Which operator returns the size of an object?",
-        					        List.of("sizeof", "lengthof", "countof", "measure"), 0, "C-C++"),
+        				new Question("Which statement is used in decision making?",
+        				        List.of("if", "switch", "?:", "all"), 3, "C-C++"),
 
-        					new Question("Which method is used to initialize constant data members?",
-        					        List.of("constructor", "init()", "initializer list", "setup()"), 2, "C-C++"),
+        				new Question("Which loop executes block repeatedly until false?",
+        				        List.of("while", "for", "do", "repeat"), 0, "C-C++"),
 
-        					new Question("What type of function accesses both private and protected members of two classes?",
-        					        List.of("Inline", "Virtual", "Friend", "Template"), 2, "C-C++"),
+        				new Question("Which operator compares value and type not needed?",
+        				        List.of("==", "=", "!=", ">"), 0, "C-C++"),
 
-        					new Question("A class that contains only pure virtual functions is called?",
-        					        List.of("Static class", "Abstract class", "Concrete class", "Friend class"), 1, "C-C++")
+        				new Question("Which control structure jumps inside labels?",
+        				        List.of("if", "goto", "switch", "loop"), 1, "C-C++"),
+
+        				new Question("Which array access leads to runtime bug?",
+        				        List.of("arr[0]", "arr[5]", "arr[10]", "arr[-1]"), 2, "C-C++")
+
+
 
 
         			            ));
 
+        		
+	courseQuestions.put("Python-Basic", List.of(
+        			    
+			// THESE QUESTIONS ARE FOR 3:00 BATCH
+			
+//			new Question("Which operator is used for exponentiation in Python?",
+//			        List.of("^", "**", "pow", "exp"), 1, "Python-basic"),
+//
+//			new Question("Which operator is used for floor division?",
+//			        List.of("//", "/", "%", "**"), 0, "Python-basic"),
+//
+//			new Question("Which operator compares two values for equality?",
+//			        List.of("=", "==", "===", "equals"), 1, "Python-basic"),
+//
+//			new Question("Which operator returns remainder in division?",
+//			        List.of("%", "/", "//", "&"), 0, "Python-basic"),
+//
+//			new Question("Which operator checks identity?",
+//			        List.of("is", "==", "equals", "same"), 0, "Python-basic"),
+//
+//			new Question("Which operator checks membership?",
+//			        List.of("in", "is", "==", "has"), 0, "Python-basic"),
+//
+//			new Question("Which logical operator represents AND?",
+//			        List.of("and", "&", "&&", "both"), 0, "Python-basic"),
+//
+//			new Question("Which logical operator represents OR?",
+//			        List.of("or", "|", "||", "either"), 0, "Python-basic"),
+//
+//			new Question("Which logical operator represents NOT?",
+//			        List.of("!", "not", "~", "^"), 1, "Python-basic"),
+//
+//			new Question("Which operator is used for bitwise AND?",
+//			        List.of("&", "|", "^", "~"), 0, "Python-basic"),
+//
+//			new Question("Which operator is used for bitwise OR?",
+//			        List.of("|", "&", "^", "||"), 0, "Python-basic"),
+//
+//			new Question("Which operator shifts bits left?",
+//			        List.of("<<", ">>", "<", ">"), 0, "Python-basic"),
+//
+//			new Question("Which operator shifts bits right?",
+//			        List.of(">>", "<<", ">", "<"), 0, "Python-basic"),
+//
+//			new Question("Which assignment operator adds and assigns?",
+//			        List.of("+=", "=+", "add=", "&="), 0, "Python-basic"),
+//
+//			new Question("Which assignment operator subtracts and assigns?",
+//			        List.of("-=", "=-", "--", "-assign"), 0, "Python-basic"),
+//
+//			new Question("Which assignment operator multiplies and assigns?",
+//			        List.of("*=", "x=", "&*", "times="), 0, "Python-basic"),
+//
+//			new Question("Which assignment operator divides and assigns?",
+//			        List.of("/=", "div=", "=/", "assign/"), 0, "Python-basic"),
+//
+//			new Question("Which function returns the absolute value?",
+//			        List.of("abs()", "absolute()", "absValue()", "val()"), 0, "Python-basic"),
+//
+//			new Question("Which function gives maximum value?",
+//			        List.of("max()", "maxvalue()", "largest()", "big()"), 0, "Python-basic"),
+//
+//			new Question("Which function gives minimum value?",
+//			        List.of("low()", "least()", "min()", "small()"), 2, "Python-basic"),
+//
+//			new Question("Which data type stores decimal numbers?",
+//			        List.of("int", "float", "str", "bool"), 1, "Python-basic"),
+//
+//			new Question("Which data type stores whole numbers?",
+//			        List.of("float", "bool", "int", "str"), 2, "Python-basic"),
+//
+//			new Question("Which data type stores True or False?",
+//			        List.of("logic", "boolean", "bool", "binary"), 2, "Python-basic"),
+//
+//			new Question("Which function converts value to integer?",
+//			        List.of("int()", "integer()", "toInt()", "convert()"), 0, "Python-basic"),
+//
+//			new Question("Which function converts value to float?",
+//			        List.of("float()", "toFloat()", "decimal()", "number()"), 0, "Python-basic"),
+//
+//			new Question("Which function converts to string?",
+//			        List.of("string()", "char()", "text()", "str()"), 3, "Python-basic"),
+//
+//			new Question("Which datatype represents text?",
+//			        List.of("int", "float", "str", "bool"), 2, "Python-basic"),
+//
+//			new Question("Which datatype stores multiple values?",
+//			        List.of("list", "int", "float", "bool"), 0, "Python-basic"),
+//
+//			new Question("Which datatype stores key-value pairs?",
+//			        List.of("tuple", "dict", "set", "list"), 1, "Python-basic"),
+//
+//			new Question("Which datatype does not allow duplicates?",
+//			        List.of("list", "tuple", "set", "dict"), 2, "Python-basic"),
+//
+//			new Question("Which datatype is immutable?",
+//			        List.of("list", "dict", "tuple", "set"), 2, "Python-basic"),
+//
+//			new Question("Which value represents empty value?",
+//			        List.of("0", "False", "None", "Empty"), 2, "Python-basic"),
+//
+//			new Question("Which function returns datatype?",
+//			        List.of("datatype()", "typeof()", "type()", "dtype()"), 2, "Python-basic"),
+//
+//			new Question("Which function returns length?",
+//			        List.of("size()", "len()", "length()", "count()"), 1, "Python-basic"),
+//
+//			new Question("What is indexing start position in Python?",
+//			        List.of("1", "0", "-1", "2"), 1, "Python-basic"),
+//
+//			new Question("Which slicing prints first 3 characters?",
+//			        List.of("str[1:3]", "str[0:2]", "str[0:3]", "str[:2]"), 2, "Python-basic"),
+//
+//			new Question("Which operator concatenates strings?",
+//			        List.of("+", "&", "*", "%"), 0, "Python-basic"),
+//
+//			new Question("Which operator repeats string?",
+//			        List.of("+", "&", "*", "%"), 2, "Python-basic"),
+//
+//			new Question("Which method converts string to uppercase?",
+//			        List.of("upper()", "uppercase()", "caps()", "toUpper()"), 0, "Python-basic"),
+//
+//			new Question("Which method converts string to lowercase?",
+//			        List.of("down()", "small()", "lower()", "low()"), 2, "Python-basic"),
+//
+//			new Question("Which method removes spaces from both sides?",
+//			        List.of("trim()", "strip()", "clean()", "remove()"), 1, "Python-basic"),
+//
+//			new Question("Which method replaces substring?",
+//			        List.of("replace()", "change()", "swap()", "edit()"), 0, "Python-basic"),
+//
+//			new Question("Which method splits string?",
+//			        List.of("divide()", "cut()", "split()", "break()"), 2, "Python-basic"),
+//
+//			new Question("Which keyword starts a loop?",
+//			        List.of("for", "loop", "iterate", "repeat"), 0, "Python-basic"),
+//
+//			new Question("Which loop runs until condition false?",
+//			        List.of("for", "while", "do", "repeat"), 1, "Python-basic"),
+//
+//			new Question("Which statement exits loop?",
+//			        List.of("stop", "exit", "break", "end"), 2, "Python-basic"),
+//
+//			new Question("Which statement skips current loop iteration?",
+//			        List.of("skip", "continue", "pass", "next"), 1, "Python-basic"),
+//
+//			new Question("Which statement does nothing?",
+//			        List.of("leave", "none", "pass", "skip"), 2, "Python-basic"),
+//
+//			new Question("Which keyword is used for decision making?",
+//			        List.of("switch", "if", "when", "case"), 1, "Python-basic"),
+//
+//			new Question("Which block executes when if condition is false?",
+//			        List.of("else", "elif", "otherwise", "none"), 0, "Python-basic"),
+//
+//			new Question("Which keyword is used for multiple conditions?",
+//			        List.of("elseif", "elif", "else if", "when"), 1, "Python-basic"),
+//
+//			new Question("Which comparison means greater than?",
+//			        List.of("<", ">", "<=", ">="), 1, "Python-basic"),
+//
+//			new Question("Which comparison means greater or equal?",
+//			        List.of("<=", ">=", "==", "!="), 1, "Python-basic"),
+//
+//			new Question("Which comparison checks not equal?",
+//			        List.of("!=", "==", "=", "<>"), 0, "Python-basic"),
+//
+//			new Question("Which loop iterates fixed number of times?",
+//			        List.of("while", "repeat", "for", "loop"), 2, "Python-basic"),
+//
+//			new Question("Which function generates sequence in loop?",
+//			        List.of("list()", "range()", "seq()", "numbers()"), 1, "Python-basic"),
+//
+//			new Question("Which condition makes infinite loop?",
+//			        List.of("while False", "for()", "while True", "loop forever"), 2, "Python-basic"),
+//
+//			new Question("Which function takes user input?",
+//			        List.of("scan()", "get()", "read()", "input()"), 3, "Python-basic"),
+//
+//			new Question("What is return type of input()?",
+//			        List.of("int", "float", "str", "bool"), 2, "Python-basic"),
+//
+//			new Question("Which operator is used in conditions?",
+//			        List.of("logic", "comparison", "boolean", "math"), 1, "Python-basic"),
+//
+//			new Question("Which function checks maximum in list?",
+//			        List.of("big()", "max()", "largest()", "top()"), 1, "Python-basic"),
+//
+//			new Question("Which function checks minimum in list?",
+//			        List.of("min()", "least()", "low()", "tiny()"), 0, "Python-basic"),
+//
+//			new Question("Which datatype is returned by true condition?",
+//			        List.of("int", "bool", "str", "float"), 1, "Python-basic"),
+//
+//			new Question("Which value represents false logic?",
+//			        List.of("1", "None", "True", "nonzero"), 1, "Python-basic"),
+//
+//			new Question("Which keyword executes only when condition true?",
+//			        List.of("if", "while", "for", "else"), 0, "Python-basic"),
+//
+//			new Question("Which loop is best for lists?",
+//			        List.of("while", "for", "do", "repeat"), 1, "Python-basic"),
+//
+//			new Question("Which operator checks if value exists in list?",
+//			        List.of("in", "is", "==", "contains"), 0, "Python-basic"),
+//
+//			new Question("Which operator checks if value not in list?",
+//			        List.of("!in", "notin", "not in", "none"), 2, "Python-basic"),
+//
+//			new Question("Which statement handles multiple elif conditions?",
+//			        List.of("switch", "multiple if", "if-elif-else", "case"), 2, "Python-basic"),
+//
+//			new Question("Which loop supports else block?",
+//			        List.of("while", "for", "both", "none"), 2, "Python-basic"),
+//
+//			new Question("Which statement runs when loop finishes normally?",
+//			        List.of("else in loop", "end", "complete", "stop"), 0, "Python-basic"),
+//
+//			new Question("Which operator checks both conditions true?",
+//			        List.of("and", "or", "not", "&"), 0, "Python-basic"),
+//
+//			new Question("Which operator checks at least one true?",
+//			        List.of("not", "or", "and", "|"), 1, "Python-basic"),
+//
+//			new Question("Which statement handles nested conditions?",
+//			        List.of("nested if", "switch", "case", "loop if"), 0, "Python-basic"),
+//
+//			new Question("Which loop is best for infinite execution?",
+//			        List.of("for", "while True", "repeat", "loop forever"), 1, "Python-basic"),
+//
+//			new Question("Which datatype supports slicing?",
+//			        List.of("int", "float", "str", "bool"), 2, "Python-basic"),
+//
+//			new Question("Which function reverses string?",
+//			        List.of("reverse()", "reversed()", "slice", "no direct function"), 3, "Python-basic"),
+//
+//			new Question("Which function counts characters?",
+//			        List.of("count()", "len()", "length()", "size()"), 1, "Python-basic"),
+//
+//			new Question("Which method checks alphabetic characters?",
+//			        List.of("isalpha()", "isletter()", "alpha()", "letters()"), 0, "Python-basic"),
+//
+//			new Question("Which datatype supports indexing?",
+//			        List.of("int", "float", "str", "bool"), 2, "Python-basic"),
+//
+//			new Question("Which datatype supports repetition?",
+//			        List.of("str", "int", "float", "bool"), 0, "Python-basic"),
+//
+//			new Question("Which datatype supports concatenation?",
+//			        List.of("str", "bool", "int", "float"), 0, "Python-basic"),
+//			
+//			new Question("Which keyword is used to define a function in Python?",
+//			        List.of("func", "define", "def", "function"), 2, "Python-basic"),
+//
+//			new Question("Which function returns the square root of a number?",
+//			        List.of("sqrt()", "square()", "root()", "powroot()"), 0, "Python-basic"),
+//
+//			new Question("Which operator is used for equality comparison?",
+//			        List.of("==", "=", "===", "::"), 0, "Python-basic"),
+//
+//			new Question("Which function converts a number to binary?",
+//			        List.of("binary()", "bin()", "toBinary()", "convert()"), 1, "Python-basic"),
+//
+//			new Question("Which symbol is used for commenting a single line?",
+//			        List.of("//", "#", "/*", "--"), 1, "Python-basic"),
+//
+//			new Question("Which method removes an item from a list by value?",
+//			        List.of("delete()", "remove()", "pop()", "discard()"), 1, "Python-basic"),
+//
+//			new Question("Which method removes the last item from a list?",
+//			        List.of("delete()", "remove()", "pop()", "discard()"), 2, "Python-basic"),
+//
+//			new Question("Which keyword is used to handle exceptions?",
+//			        List.of("error", "except", "catch", "handle"), 1, "Python-basic"),
+//
+//			new Question("Which loop is preferred when number of iterations is known?",
+//			        List.of("while", "for", "do", "repeat"), 1, "Python-basic"),
+//
+//			new Question("Which loop continues until condition becomes false?",
+//			        List.of("for", "while", "repeat", "loop"), 1, "Python-basic"),
+//
+//			new Question("Which keyword is used to start an else block?",
+//			        List.of("else", "other", "otherwise", "next"), 0, "Python-basic"),
+//
+//			new Question("Which data structure is mutable?",
+//			        List.of("tuple", "list", "str", "bytes"), 1, "Python-basic"),
+//
+//			new Question("Which data type is returned by input() function?",
+//			        List.of("int", "float", "str", "bool"), 2, "Python-basic"),
+//
+//			new Question("Which keyword is used to define a class?",
+//			        List.of("define", "object", "class", "create"), 2, "Python-basic"),
+//
+//			new Question("Which built-in function converts a string to uppercase?",
+//			        List.of("upper()", "uppercase()", "caps()", "toUpper()"), 0, "Python-basic"),
+//
+//			new Question("Which logical operator represents NOT operation?",
+//			        List.of("!", "not", "~", "<>"), 1, "Python-basic"),
+//
+//			new Question("Which function converts a string into a list of words?",
+//			        List.of("split()", "divide()", "words()", "separate()"), 0, "Python-basic"),
+//
+//			new Question("Which keyword is used for multiple conditional checks?",
+//			        List.of("elseif", "elif", "else if", "when"), 1, "Python-basic")
+//			
+//			
+			
+			
+			
+			/// THESE QUESTIONS FOR THE 12:30 AND 7:00 BATCH
+
+
+			new Question("Which keyword is used for decision making in Python?",
+			        List.of("switch", "if", "case", "when"), 1, "Python-basic"),
+
+			new Question("Which block runs when if condition is false?",
+			        List.of("elif", "else", "otherwise", "default"), 1, "Python-basic"),
+
+			new Question("Which keyword checks multiple conditions?",
+			        List.of("elseif", "elif", "else if", "when"), 1, "Python-basic"),
+
+			new Question("Which loop runs while condition is true?",
+			        List.of("for", "while", "repeat", "do"), 1, "Python-basic"),
+
+			new Question("Which loop runs fixed number of times?",
+			        List.of("while", "repeat", "for", "loop"), 2, "Python-basic"),
+
+			new Question("Which keyword skips current iteration?",
+			        List.of("skip", "pass", "continue", "break"), 2, "Python-basic"),
+
+			new Question("Which keyword exits a loop?",
+			        List.of("exit", "stop", "break", "end"), 2, "Python-basic"),
+
+			new Question("Which keyword does nothing?",
+			        List.of("none", "skip", "pass", "leave"), 2, "Python-basic"),
+
+			new Question("Which keyword creates infinite loop?",
+			        List.of("for()", "while True", "loop()", "repeat"), 1, "Python-basic"),
+
+			new Question("Which statement checks two conditions?",
+			        List.of("if-else", "nested if", "loop if", "switch"), 1, "Python-basic"),
+
+			new Question("Which block runs when loop finishes normally?",
+			        List.of("end", "stop", "else", "done"), 2, "Python-basic"),
+
+			new Question("Which loop supports else block?",
+			        List.of("for", "while", "both", "none"), 2, "Python-basic"),
+
+			new Question("Which comparison checks equality?",
+			        List.of("=", "==", "===", "<>"), 1, "Python-basic"),
+
+			new Question("Which comparison checks not equal?",
+			        List.of("!=", "==", "=", "<"), 0, "Python-basic"),
+
+			new Question("Which comparison means greater than?",
+			        List.of("<", ">", "<=", ">="), 1, "Python-basic"),
+
+			new Question("Which comparison means less than or equal?",
+			        List.of("<=", ">=", "==", "!="), 0, "Python-basic"),
+
+			new Question("Which logical operator checks both true?",
+			        List.of("or", "and", "not", "&"), 1, "Python-basic"),
+
+			new Question("Which logical operator checks any one true?",
+			        List.of("and", "or", "not", "|"), 1, "Python-basic"),
+
+			new Question("Which logical operator negates condition?",
+			        List.of("!", "not", "~", "^"), 1, "Python-basic"),
+
+			new Question("Which statement handles many choices?",
+			        List.of("if", "if-else", "if-elif-else", "loop"), 2, "Python-basic"),
+
+			new Question("Which loop checks condition after running body?",
+			        List.of("for", "while", "do-while", "none"), 3, "Python-basic"),
+
+			new Question("Which loop is best for lists?",
+			        List.of("while", "repeat", "for", "do"), 2, "Python-basic"),
+
+			new Question("Which keyword is used for nested condition?",
+			        List.of("nested", "if inside if", "elif", "double if"), 1, "Python-basic"),
+
+			new Question("Which keyword tests condition?",
+			        List.of("when", "if", "case", "switch"), 1, "Python-basic"),
+
+			new Question("Which loop repeats until condition false?",
+			        List.of("for", "while", "repeat", "do"), 1, "Python-basic"),
+
+			new Question("Which statement skips to next iteration?",
+			        List.of("break", "pass", "continue", "exit"), 2, "Python-basic"),
+
+			new Question("Which block runs if no elif is true?",
+			        List.of("default", "else", "none", "end"), 1, "Python-basic"),
+
+			new Question("Which creates infinite for loop?",
+			        List.of("for i in range(5)", "for i in []", "for i in range(0)", "for i in iter(int,1)"), 3, "Python-basic"),
+
+			new Question("Which loop is entry controlled?",
+			        List.of("for", "while", "both", "none"), 2, "Python-basic"),
+
+			new Question("Which condition is always false?",
+			        List.of("1>0", "5==5", "0>1", "True"), 2, "Python-basic"),
+
+			new Question("Which condition is always true?",
+			        List.of("0", "False", "5>1", "None"), 2, "Python-basic"),
+			
+			new Question("Which keyword is used to test a condition?",
+			        List.of("test", "if", "check", "when"), 1, "Python-basic"),
+
+			new Question("Which block runs when if condition is true?",
+			        List.of("else", "elif", "if", "default"), 2, "Python-basic"),
+
+			new Question("Which keyword is used for alternative condition?",
+			        List.of("else", "elif", "when", "case"), 1, "Python-basic"),
+
+			new Question("Which statement is used for multiple conditions?",
+			        List.of("if", "if-else", "if-elif-else", "switch"), 2, "Python-basic"),
+
+			new Question("Which loop runs while condition is true?",
+			        List.of("for", "while", "repeat", "do"), 1, "Python-basic"),
+
+			new Question("Which loop is used for iterating sequences?",
+			        List.of("while", "for", "do", "repeat"), 1, "Python-basic"),
+
+			new Question("Which keyword stops a loop completely?",
+			        List.of("stop", "exit", "break", "end"), 2, "Python-basic"),
+
+			new Question("Which keyword skips current iteration?",
+			        List.of("pass", "skip", "continue", "next"), 2, "Python-basic"),
+
+			new Question("Which keyword is used for empty block?",
+			        List.of("null", "empty", "pass", "none"), 2, "Python-basic"),
+
+			new Question("Which creates infinite loop?",
+			        List.of("while False", "while True", "for i in []", "if True"), 1, "Python-basic"),
+
+			new Question("Which loop executes at least once?",
+			        List.of("for", "while", "do-while", "none"), 3, "Python-basic"),
+
+			new Question("Which block runs if all conditions fail?",
+			        List.of("elif", "default", "else", "none"), 2, "Python-basic"),
+
+			new Question("Which statement is used inside loops?",
+			        List.of("if", "break", "continue", "both 2 and 3"), 3, "Python-basic"),
+
+			new Question("Which condition checks equality?",
+			        List.of("=", "==", "===", "!="), 1, "Python-basic"),
+
+			new Question("Which condition checks not equal?",
+			        List.of("!=", "==", "=", "<>"), 0, "Python-basic"),
+
+			new Question("Which operator checks greater than?",
+			        List.of("<", ">", "<=", ">="), 1, "Python-basic"),
+
+			new Question("Which operator checks less than?",
+			        List.of("<", ">", "<=", ">="), 0, "Python-basic"),
+
+			new Question("Which logical operator checks both true?",
+			        List.of("or", "and", "not", "&"), 1, "Python-basic"),
+
+			new Question("Which logical operator checks any one true?",
+			        List.of("and", "or", "not", "|"), 1, "Python-basic"),
+
+			new Question("Which logical operator negates condition?",
+			        List.of("!", "not", "~", "^"), 1, "Python-basic"),
+
+			new Question("Which loop uses range()?",
+			        List.of("while", "for", "repeat", "do"), 1, "Python-basic"),
+
+			new Question("Which block is optional in if?",
+			        List.of("if", "else", "condition", "colon"), 1, "Python-basic"),
+
+			new Question("Which keyword exits a function?",
+			        List.of("break", "stop", "return", "exit"), 2, "Python-basic"),
+
+			new Question("Which statement checks multiple elif?",
+			        List.of("if", "if-else", "if-elif-else", "loop"), 2, "Python-basic"),
+
+
+			new Question("Which loop uses range()?",
+			        List.of("while", "for", "repeat", "do"), 1, "Python-basic"),
+
+			new Question("Which block is optional in if?",
+			        List.of("if", "else", "condition", "colon"), 1, "Python-basic"),
+
+			new Question("Which keyword stops function execution?",
+			        List.of("exit", "stop", "return", "break"), 2, "Python-basic"),
+
+			new Question("Which is valid if syntax?",
+			        List.of("if a>5", "if(a>5)", "if a>5:", "if: a>5"), 2, "Python-basic"),
+
+			new Question("Which is valid while syntax?",
+			        List.of("while a<5", "while(a<5)", "while a<5:", "while: a<5"), 2, "Python-basic"),
+
+			new Question("Which is valid for syntax?",
+			        List.of("for i range(5)", "for i in range(5)", "for(i=0;i<5;i++)", "for i:5"), 1, "Python-basic"),
+
+			new Question("Which loop runs minimum once?",
+			        List.of("for", "while", "do-while", "none"), 3, "Python-basic"),
+
+			new Question("Which condition uses membership test?",
+			        List.of("a==b", "a is b", "a in b", "a>b"), 2, "Python-basic"),
+
+			new Question("Which condition checks identity?",
+			        List.of("==", "is", "in", ">"), 1, "Python-basic"),
+
+			new Question("Which logical operator has highest priority?",
+			        List.of("or", "and", "not", "&"), 2, "Python-basic"),
+
+			new Question("Which loop works with iterables?",
+			        List.of("while", "for", "repeat", "goto"), 1, "Python-basic"),
+
+			new Question("Which loop is used for unknown iterations?",
+			        List.of("for", "while", "repeat", "do"), 1, "Python-basic"),
+
+			new Question("Which keyword makes empty loop body?",
+			        List.of("pass", "skip", "none", "leave"), 0, "Python-basic"),
+
+			new Question("Which statement exits only current loop?",
+			        List.of("exit", "return", "break", "stop"), 2, "Python-basic"),
+
+			new Question("Which condition uses logical operators?",
+			        List.of("a+b", "a>b", "a and b", "a*2"), 2, "Python-basic"),
+
+			new Question("Which if checks two conditions?",
+			        List.of("if", "if-else", "nested if", "elif"), 2, "Python-basic"),
+
+			new Question("Which keyword handles second condition?",
+			        List.of("else", "elif", "when", "case"), 1, "Python-basic"),
+
+			new Question("Which creates empty loop?",
+			        List.of("while False", "while True", "for i in []", "both 1 and 3"), 3, "Python-basic"),
+
+			new Question("Which loop has no condition?",
+			        List.of("for(;;)", "while True", "do forever", "none"), 1, "Python-basic"),
+
+			new Question("Which is correct nested if?",
+			        List.of("if a>0 if b>0:", "if a>0: if b>0:", "if(a>0){if(b>0)}", "if a>0 then if b>0"), 1, "Python-basic"),
+
+			new Question("Which loop can use break?",
+			        List.of("for", "while", "both", "none"), 2, "Python-basic"),
+
+			new Question("Which loop can use continue?",
+			        List.of("for", "while", "both", "none"), 2, "Python-basic"),
+
+			new Question("Which condition tests list emptiness?",
+			        List.of("if list==None", "if list", "if len==0", "if empty"), 1, "Python-basic"),
+
+			new Question("Which loop checks iterable length automatically?",
+			        List.of("while", "for", "repeat", "do"), 1, "Python-basic"),
+
+			new Question("Which condition uses chaining?",
+			        List.of("a>b and b>c", "a>b>c", "a>b & b>c", "a>b,b>c"), 1, "Python-basic"),
+
+			new Question("Which is correct multiple elif?",
+			        List.of("if, else, elif", "if-elif-elif-else", "if-else-elif", "elif-if"), 1, "Python-basic"),
+
+			new Question("Which statement ends program?",
+			        List.of("break", "exit()", "pass", "continue"), 1, "Python-basic"),
+
+			new Question("Which loop repeats until false?",
+			        List.of("for", "while", "do", "repeat"), 1, "Python-basic"),
+
+			new Question("Which condition checks not in?",
+			        List.of("!in", "not in", "in not", "none"), 1, "Python-basic"),
+
+			new Question("Which keyword tests boolean?",
+			        List.of("if", "check", "bool", "test"), 0, "Python-basic"),
+
+			new Question("Which loop has index variable?",
+			        List.of("for", "while", "repeat", "do"), 0, "Python-basic"),
+
+			new Question("Which block executes when all if conditions fail?",
+			        List.of("elif", "default", "else", "none"), 2, "Python-basic"),
+
+			new Question("Which condition checks greater or equal?",
+			        List.of(">=", "<=", "==", "!="), 0, "Python-basic"),
+
+			new Question("Which condition checks less than?",
+			        List.of("<", ">", "<=", ">="), 0, "Python-basic"),
+
+			new Question("Which loop supports range?",
+			        List.of("while", "for", "repeat", "do"), 1, "Python-basic"),
+
+			new Question("Which keyword exits function?",
+			        List.of("break", "stop", "return", "exit"), 2, "Python-basic"),
+
+			new Question("Which condition checks membership?",
+			        List.of("is", "in", "==", ">"), 1, "Python-basic"),
+
+			new Question("Which statement is selection structure?",
+			        List.of("loop", "if-else", "array", "operator"), 1, "Python-basic"),
+
+			new Question("Which loop is best for sequences?",
+			        List.of("while", "for", "do", "repeat"), 1, "Python-basic"),
+
+			new Question("Which loop uses condition first?",
+			        List.of("for", "while", "do", "repeat"), 1, "Python-basic"),
+
+			new Question("Which if has another if inside?",
+			        List.of("double if", "nested if", "elif", "switch"), 1, "Python-basic"),
+
+			new Question("Which condition uses logical OR?",
+			        List.of("a and b", "a or b", "a & b", "a+b"), 1, "Python-basic"),
+
+			new Question("Which loop is easiest for counting?",
+			        List.of("while", "for", "repeat", "do"), 1, "Python-basic"),
+
+			new Question("Which block is not mandatory in if?",
+			        List.of("condition", "colon", "else", "indentation"), 2, "Python-basic"),
+
+			new Question("Which statement is not loop?",
+			        List.of("for", "while", "if", "repeat"), 2, "Python-basic")
+
+
+
+        				));
 
         		
 

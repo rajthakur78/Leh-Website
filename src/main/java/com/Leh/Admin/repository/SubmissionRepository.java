@@ -11,6 +11,6 @@ public interface SubmissionRepository extends JpaRepository<Submission, Long> {
 	Submission findByReferenceId(String referenceId);
 	   
 	    
-	    // ✅ Optional: Find all submissions by referenceId
+	    //  Optional: Find all submissions by referenceId
 	    List<Submission> findAllByReferenceId(String referenceId);
 }

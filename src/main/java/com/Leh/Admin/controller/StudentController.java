@@ -1,7 +1,9 @@
 package com.Leh.Admin.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -27,6 +29,15 @@ public class StudentController {
     
     @Autowired
     private AppointmentService appointmentService;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Value("${admin.username}")
+    private String adminUsername;
+
+    @Value("${admin.password-hash}")
+    private String adminPasswordHash;
     
     @GetMapping("/")
     public String home() {
@@ -112,8 +123,8 @@ public class StudentController {
 
         System.out.println("🔐 Login attempt - ReferenceId: " + referenceId);
 
-        // ✅ FIXED: Admin login check
-        if (referenceId.equals("Leh") && password.equals("Leh123")) {
+        // Admin login check (BCrypt)
+        if (referenceId.equals(adminUsername) && passwordEncoder.matches(password, adminPasswordHash)) {
             session.setAttribute("admin", true);
             System.out.println("✅ Admin login successful");
             return "redirect:/admin-certificates"; 
@@ -177,7 +188,7 @@ public class StudentController {
                              @RequestParam String dob,
                              HttpSession session) {
 
-        // ✅ Admin access check
+        //  Admin access check
         if (session.getAttribute("admin") == null) {
             return "redirect:/student-login";
         }
@@ -186,17 +197,17 @@ public class StudentController {
         Student student = new Student();
         student.setReferenceId(referenceId);
         student.setUsername(username);
-        student.setPassword(password);
+        student.setPassword(passwordEncoder.encode(password));
         student.setCourse(course);
         student.setDuration(duration);
         student.setBatchTime(batchTime);
         student.setDob(dob);
         student.setCertificateAllowed(false); // default value
 
-        // ✅ Save to database
+        // Save to database
         service.saveStudent(student);
 
-        // ✅ Redirect with success flag
+        // Redirect with success flag
         return "redirect:/add-member?success=true";
     }
     
@@ -237,7 +248,7 @@ public class StudentController {
         session.setAttribute("student", updatedStudent);
         model.addAttribute("student", updatedStudent);
         
-        // ✅ ADD THIS: Get global quiz settings
+        // ADD THIS: Get global quiz settings
         boolean isQuizEnabled = configService.isQuizEnabled();
         String quizMessage = configService.getQuizMessage();
         
@@ -257,7 +268,7 @@ public class StudentController {
         try {
             Student student = service.getStudent(referenceId);
             if (student != null) {
-                // ✅ Validate and format URLs
+                // Validate and format URLs
                 if (linkedInLink != null && !linkedInLink.trim().isEmpty()) {
                     if (!linkedInLink.startsWith("http")) {
                         linkedInLink = "https://" + linkedInLink;
@@ -277,7 +288,7 @@ public class StudentController {
                 // Update session with latest data
                 session.setAttribute("student", student);
                 
-                // ✅ Add success message
+                //  Add success message
                 model.addAttribute("success", "Links updated successfully!");
             } else {
                 model.addAttribute("error", "Student not found!");

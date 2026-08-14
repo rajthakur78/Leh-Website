@@ -25,12 +25,12 @@ public class Submission {
     @Column(name = "selected_option")
     private Map<Long, Integer> answers;
 
-    // ✅ Constructors
+    // Constructors
     public Submission() {
         this.submissionDate = LocalDateTime.now();
     }
 
-    // ✅ Getters and Setters
+    //  Getters and Setters
     public Long getId() {
         return id;
     }

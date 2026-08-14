@@ -9,7 +9,7 @@ public class AppConfig {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    // ✅ Add version field for optimistic locking
+    // Add version field for optimistic locking
     @Version
     private Integer version;
     

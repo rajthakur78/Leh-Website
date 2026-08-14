@@ -3,6 +3,7 @@ package com.Leh.Admin.service;
 import com.Leh.Admin.model.Student;
 import com.Leh.Admin.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,12 +14,15 @@ public class StudentService {
     @Autowired
     private StudentRepository repo;
 
-    // ✅ Get all students
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    //  Get all students
     public List<Student> getAllStudents() {
         return repo.findAll();
     }
 
-    // ✅ Get student by referenceId (direct)
+    //  Get student by referenceId (direct)
     public Student getStudent(String referenceId) {
         Student student = repo.findByReferenceId(referenceId);
         if (student == null) {
@@ -27,12 +31,12 @@ public class StudentService {
         return student;
     }
 
-    // ✅ Save student
+    //  Save student
     public Student saveStudent(Student student) {
         return repo.save(student);
     }
 
-    // ✅ Login using referenceId and password
+    //  Login using referenceId and password
     public Student login(String referenceId, String password) {
         System.out.println("🔍 Searching for student with referenceId: " + referenceId);
 
@@ -43,10 +47,8 @@ public class StudentService {
         }
 
         System.out.println("✅ Student found: " + student.getReferenceId());
-        System.out.println("🔑 Stored password: " + student.getPassword());
-        System.out.println("🔑 Entered password: " + password);
 
-        if (student.getPassword().equals(password)) {
+        if (passwordEncoder.matches(password, student.getPassword())) {
             System.out.println("🎉 Password matched! Login successful");
             return student;
         } else {
@@ -55,19 +57,19 @@ public class StudentService {
         }
     }
 
-    // ✅ Check if student exists
+    //  Check if student exists
     public boolean studentExists(String referenceId) {
         return repo.findByReferenceId(referenceId) != null;
     }
 
-    // ✅ Update certificate permission
+    //  Update certificate permission
     public void updateCertificatePermission(String referenceId, boolean certificateAllowed) {
         Student student = getStudent(referenceId);
         student.setCertificateAllowed(certificateAllowed);
         repo.save(student);
     }
 
-    // ✅ Update quiz result
+    //  Update quiz result
     public void updateQuizResult(String referenceId, Integer score) {
         Student student = getStudent(referenceId);
         student.setQuizScore(score);
@@ -75,17 +77,17 @@ public class StudentService {
         repo.save(student);
     }
 
-    // ✅ Get students by course
+    //  Get students by course
     public List<Student> getStudentsByCourse(String course) {
         return repo.findByCourse(course);
     }
 
-    // ✅ Get students with pending quiz
+    //  Get students with pending quiz
     public List<Student> getStudentsWithPendingQuiz() {
         return repo.findByQuizCompletedFalse();
     }
 
-    // ✅ Get students who completed quiz
+    //  Get students who completed quiz
     public List<Student> getStudentsWithCompletedQuiz() {
         return repo.findByQuizCompletedTrue();
     }

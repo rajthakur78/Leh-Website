@@ -22,10 +22,10 @@ public class Question {
 
     private String course;
 
-    // ✅ Default constructor
+    //  Default constructor
     public Question() {}
 
-    // ✅ Parameterized constructor
+    //  Parameterized constructor
     public Question(String questionText, List<String> options, int correctOptionIndex, String course) {
         this.questionText = questionText;
         this.options = options;
@@ -33,7 +33,7 @@ public class Question {
         this.course = course;
     }
 
-    // ✅ Getters and Setters
+    // Getters and Setters
 
     public Long getId() {
         return id;

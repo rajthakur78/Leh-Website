@@ -7,7 +7,7 @@ import java.util.Optional;
 
 public interface AppConfigRepository extends JpaRepository<AppConfig, Long> {
     
-    // ✅ Simple query without manual ID reference
+    //  Simple query without manual ID reference
     @Query("SELECT c FROM AppConfig c ORDER BY c.id")
     Optional<AppConfig> findFirst();
 }

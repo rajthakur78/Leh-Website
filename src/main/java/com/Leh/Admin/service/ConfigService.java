@@ -15,12 +15,12 @@ public class ConfigService {
     
     private AppConfig appConfig;
     
-    // ✅ Fixed initialization without manual ID
+    //  Fixed initialization without manual ID
     @PostConstruct
     public void init() {
         Optional<AppConfig> configOpt = configRepo.findFirst();
         if (configOpt.isEmpty()) {
-            // ✅ Don't set ID manually, let JPA handle it
+            //  Don't set ID manually, let JPA handle it
             appConfig = new AppConfig(false, "Quiz is currently disabled by admin");
             appConfig = configRepo.save(appConfig); // Save and get managed entity
         } else {

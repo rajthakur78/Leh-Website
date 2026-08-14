@@ -23,7 +23,7 @@ public class QuizService {
     @Autowired
     private StudentService studentService;
 
-    // ✅ Get questions by student's course
+    //  Get questions by student's course
     public List<Question> getQuestionsForStudent(String referenceId) {
         try {
             Student student = studentService.getStudent(referenceId);
@@ -40,7 +40,7 @@ public class QuizService {
         }
     }
 
-    // ✅ Evaluate quiz and overwrite submission
+    //  Evaluate quiz and overwrite submission
     public Integer evaluateQuiz(String referenceId, Map<Long, Integer> answers) {
         try {
             Student student = studentService.getStudent(referenceId);
@@ -74,7 +74,7 @@ public class QuizService {
                 }
             }
 
-            // ✅ Overwrite or create submission
+            //  Overwrite or create submission
             Submission submission = submissionRepo.findByReferenceId(referenceId);
             if (submission == null) {
                 submission = new Submission();
@@ -104,7 +104,7 @@ public class QuizService {
         }
     }
 
-    // ✅ Generate feedback for admin/student view
+    // Generate feedback for admin/student view
     public List<Map<String, Object>> getFeedbackForStudent(String referenceId) {
         List<Question> questions = getQuestionsForStudent(referenceId);
         Submission submission = submissionRepo.findByReferenceId(referenceId);

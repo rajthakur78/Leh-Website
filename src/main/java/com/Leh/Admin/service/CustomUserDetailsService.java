@@ -25,7 +25,7 @@
 //
 //    @Override
 //    public UserDetails loadUserByUsername(String referenceId) throws UsernameNotFoundException {
-//        // ✅ Hardcoded Admin check
+//        //  Hardcoded Admin check
 //        if ("Leh".equals(referenceId)) {
 //            return User.builder()
 //                    .username("Leh")
@@ -34,7 +34,7 @@
 //                    .build();
 //        }
 //
-//        // ✅ Student database lookup
+//        //  Student database lookup
 //        Optional<Student> studentOpt = studentRepository.findByReferenceId(referenceId);
 //        if (studentOpt.isEmpty()) {
 //            throw new UsernameNotFoundException("Student not found: " + referenceId);

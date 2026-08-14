@@ -29,7 +29,7 @@ public class AdminController {
     private ConfigService configService;
 
     @Autowired
-    private QuizService quizService; // ✅ Inject quizService
+    private QuizService quizService; //  Inject quizService
 
     // Certificate Management
     @GetMapping("/admin-certificates")
@@ -115,10 +115,10 @@ public class AdminController {
         return "redirect:/admin-quiz";
     }
 
-    // ✅ View Student Quiz History
+    // View Student Quiz History
     @GetMapping("/admin/view-history")
     public String viewStudentHistory(@RequestParam String referenceId, Model model) {
-        Student student = service.getStudent(referenceId); // ✅ Use correct service name
+        Student student = service.getStudent(referenceId); // Use correct service name
         List<Map<String, Object>> feedback = quizService.getFeedbackForStudent(referenceId);
         if (feedback.isEmpty()) {
             model.addAttribute("error", "No submission found for this student.");
